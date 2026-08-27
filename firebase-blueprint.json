@@ -1,0 +1,232 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and settings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "format": "email" },
+        "smsBalance": { "type": "number" }
+      },
+      "required": ["id", "name", "phone"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Event definition",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string", "maxLength": 200 },
+        "eventType": { "type": "string" },
+        "date": { "type": "string" },
+        "location": { "type": "string", "maxLength": 200 },
+        "targetAmount": { "type": "number" },
+        "currency": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "name", "targetAmount"]
+    },
+    "Contributor": {
+      "title": "Contributor",
+      "description": "Contributor record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "eventId": { "type": "string" },
+        "name": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "category": { "type": "string" },
+        "pledgedAmount": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "eventId", "name", "phone", "pledgedAmount"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment transaction record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "eventId": { "type": "string" },
+        "contributorId": { "type": "string" },
+        "amount": { "type": "number" },
+        "method": { "type": "string" },
+        "reference": { "type": "string", "maxLength": 100 },
+        "date": { "type": "string" },
+        "recordedBy": { "type": "string" }
+      },
+      "required": ["id", "eventId", "contributorId", "amount", "method", "date"]
+    },
+    "CommitteeMember": {
+      "title": "CommitteeMember",
+      "description": "Committee member",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "eventId": { "type": "string" },
+        "name": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "role": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "eventId", "name", "role"]
+    },
+    "Meeting": {
+      "title": "Meeting",
+      "description": "Committee meeting",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "eventId": { "type": "string" },
+        "title": { "type": "string", "maxLength": 200 },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "location": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "eventId", "title", "date"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Task assignment",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "eventId": { "type": "string" },
+        "title": { "type": "string", "maxLength": 200 },
+        "assignedTo": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "priority": { "type": "string" },
+        "status": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "eventId", "title", "priority", "status"]
+    },
+    "BudgetItem": {
+      "title": "BudgetItem",
+      "description": "Budget expense item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "eventId": { "type": "string" },
+        "category": { "type": "string" },
+        "title": { "type": "string", "maxLength": 200 },
+        "plannedAmount": { "type": "number" },
+        "actualAmount": { "type": "number" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "eventId", "category", "title", "plannedAmount"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Announcement broadcast",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "eventId": { "type": "string" },
+        "title": { "type": "string", "maxLength": 200 },
+        "content": { "type": "string" },
+        "targetAudience": { "type": "string" },
+        "author": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "eventId", "title", "content"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Audit trail log",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "eventId": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "userName": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "eventId", "action", "timestamp"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app notification",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "eventId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "read": { "type": "boolean" },
+        "type": { "type": "string" }
+      },
+      "required": ["id", "eventId", "title", "message"]
+    },
+    "SmsCampaign": {
+      "title": "SmsCampaign",
+      "description": "SMS campaign log",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "eventId": { "type": "string" },
+        "title": { "type": "string" },
+        "recipientCount": { "type": "number" },
+        "status": { "type": "string" },
+        "sentDate": { "type": "string" },
+        "message": { "type": "string" }
+      },
+      "required": ["id", "eventId", "title", "recipientCount"]
+    }
+  },
+  "firestore": {
+    "/events/{eventId}": {
+      "schema": "Event",
+      "description": "Event documents"
+    },
+    "/events/{eventId}/contributors/{contributorId}": {
+      "schema": "Contributor",
+      "description": "Event contributors"
+    },
+    "/events/{eventId}/payments/{paymentId}": {
+      "schema": "Payment",
+      "description": "Event payment transactions"
+    },
+    "/events/{eventId}/committee/{memberId}": {
+      "schema": "CommitteeMember",
+      "description": "Event committee members"
+    },
+    "/events/{eventId}/meetings/{meetingId}": {
+      "schema": "Meeting",
+      "description": "Event meetings"
+    },
+    "/events/{eventId}/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Event tasks"
+    },
+    "/events/{eventId}/budget/{budgetId}": {
+      "schema": "BudgetItem",
+      "description": "Event budget items"
+    },
+    "/events/{eventId}/announcements/{announcementId}": {
+      "schema": "Announcement",
+      "description": "Event announcements"
+    },
+    "/events/{eventId}/audit_logs/{logId}": {
+      "schema": "AuditLog",
+      "description": "Event audit logs"
+    },
+    "/events/{eventId}/notifications/{notifId}": {
+      "schema": "AppNotification",
+      "description": "Event notifications"
+    },
+    "/events/{eventId}/sms_campaigns/{campId}": {
+      "schema": "SmsCampaign",
+      "description": "Event SMS campaigns"
+    }
+  }
+}

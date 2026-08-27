@@ -1,0 +1,6 @@
+{
+  "name": "Kadi Express Mchango",
+  "description": "Simamia michango, kamati na maendeleo ya tukio lako.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
