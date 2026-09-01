@@ -38,6 +38,7 @@ export interface User {
 
 export interface EventModel {
   id: string;
+  qrCodeUrl?: string;
   tenantId: string;
   userId: string;
   name: string;
@@ -72,12 +73,14 @@ export interface Payment {
   tenantId: string;
   eventId: string;
   contributorId: string;
+  contributorName?: string;
   amount: number;
   date: string;
   method: PaymentMethod;
   reference?: string;
   notes?: string;
   recordedBy: string;
+  createdAt?: string;
 }
 
 export interface PledgeHistory {
@@ -158,6 +161,18 @@ export interface Announcement {
   targetAudience: 'Committee' | 'Contributors' | 'Everyone';
   date: string;
   author: string;
+}
+
+export interface CustomSmsTemplate {
+  id: string;
+  tenantId?: string;
+  eventId?: string;
+  key: string;
+  label: string;
+  title: string;
+  text: string;
+  isCustom?: boolean;
+  createdAt?: string;
 }
 
 export interface SmsCampaign {

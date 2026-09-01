@@ -25,8 +25,8 @@ export const SuperAdminDashboardView: React.FC<SuperAdminDashboardViewProps> = (
   const totalPledged = contributors.reduce((sum, c) => sum + c.pledgedAmount, 0);
   const totalCollected = payments.reduce((sum, p) => sum + p.amount, 0);
   const totalOutstanding = Math.max(0, totalPledged - totalCollected);
-  const activeTenants = tenants.filter(t => t.status === 'ACTIVE').length;
-  const activeEvents = events.filter(e => e.status === 'ACTIVE').length;
+  const activeTenants = (tenants || []).filter(t => t.status === 'ACTIVE').length;
+  const activeEvents = (events || []).filter(e => e.status === 'ACTIVE').length;
   const totalSmsSent = smsCampaigns.reduce((sum, s) => sum + s.sentCount, 0);
 
   return (
@@ -128,8 +128,8 @@ export const SuperAdminDashboardView: React.FC<SuperAdminDashboardViewProps> = (
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-800/60">
-                {tenants.map(tenant => {
-                  const tenantEvents = events.filter(e => e.tenantId === tenant.id);
+                {(tenants || []).map(tenant => {
+                  const tenantEvents = (events || []).filter(e => e.tenantId === tenant.id);
                   return (
                     <tr key={tenant.id} className="hover:bg-gray-800/30 transition">
                       <td className="py-3.5 px-3 font-semibold text-white">
@@ -171,7 +171,7 @@ export const SuperAdminDashboardView: React.FC<SuperAdminDashboardViewProps> = (
           </h2>
 
           <div className="space-y-3 flex-1 overflow-y-auto max-h-[380px] pr-1">
-            {auditLogs.slice(0, 6).map(log => (
+            {(auditLogs || []).slice(0, 6).map(log => (
               <div key={log.id} className="bg-[#07111F] border border-gray-800/80 rounded-xl p-3">
                 <div className="flex items-center justify-between text-[11px] mb-1">
                   <span className="font-bold text-[#F58220]">{log.action}</span>

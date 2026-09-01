@@ -51,7 +51,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = (props) => {
   };
 
   const handleRemoveAgenda = (index: number) => {
-    setAgendaList(agendaList.filter((_, idx) => idx !== index));
+    setAgendaList((agendaList || []).filter((_, idx) => idx !== index));
   };
 
   const handleMoveAgenda = (index: number, direction: 'up' | 'down') => {
@@ -111,7 +111,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = (props) => {
             Hakuna mikutano iliyopangwa kwa sasa. Bonyeza "Panga Mkutano Mpya" kuanza.
           </div>
         ) : (
-          meetings.map(meet => (
+          (meetings || []).map(meet => (
             <div key={meet.id} className="bg-[#0B1B2D] border border-gray-800 p-6 rounded-3xl shadow-xl space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
@@ -146,7 +146,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = (props) => {
                     <CheckCircle2 className="w-4 h-4 text-[#D8AA45]" /> Ajenda za Mkutano:
                   </p>
                   <ul className="space-y-1.5 text-xs text-gray-300 pl-6 list-disc">
-                    {meet.agenda.map((item, idx) => (
+                    {(meet.agenda || []).map((item, idx) => (
                       <li key={idx} className="leading-relaxed">{item}</li>
                     ))}
                   </ul>
@@ -159,10 +159,10 @@ export const MeetingsView: React.FC<MeetingsViewProps> = (props) => {
 
       {/* Schedule Meeting Modal */}
       {(showModal || isOpenModal) && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#0B1B2D] border border-gray-700 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-            <h3 className="text-lg font-bold text-white mb-1">Panga Mkutano Mpya wa Kamati</h3>
-            <p className="text-xs text-gray-400 mb-6">Weka tarehe, wakati na panga ajenda za mkutano kwa urahisi.</p>
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          <div className="bg-[#0B1B2D] border border-gray-700/80 rounded-2xl sm:rounded-3xl max-w-xl w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
+            <h3 className="text-base sm:text-lg font-bold text-white mb-1">Panga Mkutano Mpya wa Kamati</h3>
+            <p className="text-xs text-gray-400 mb-5 sm:mb-6">Weka tarehe, wakati na panga ajenda za mkutano kwa urahisi.</p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
@@ -245,7 +245,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = (props) => {
                 </div>
 
                 <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1 pt-1">
-                  {agendaList.map((item, idx) => (
+                  {(agendaList || []).map((item, idx) => (
                     <div key={idx} className="bg-[#07111F] p-2.5 rounded-xl border border-gray-800 flex items-center justify-between text-xs">
                       <span className="text-gray-200 truncate pr-2"><strong className="text-[#D8AA45] mr-2">{idx + 1}.</strong>{item}</span>
                       <div className="flex items-center gap-1 shrink-0">
@@ -278,20 +278,20 @@ export const MeetingsView: React.FC<MeetingsViewProps> = (props) => {
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-800">
+              <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 sm:gap-3 pt-4 border-t border-gray-800">
                 <button
                   type="button"
                   onClick={() => {
                     setShowModal(false);
                     if (onCloseModal) onCloseModal();
                   }}
-                  className="bg-[#07111F] hover:bg-gray-800 text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition"
+                  className="w-full sm:w-auto bg-[#07111F] hover:bg-gray-800 text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition text-center"
                 >
                   Ghairi
                 </button>
                 <button
                   type="submit"
-                  className="bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition"
+                  className="w-full sm:w-auto bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition text-center"
                 >
                   Hifadhi Mkutano
                 </button>

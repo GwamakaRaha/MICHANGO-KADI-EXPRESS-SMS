@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Contributor, Payment, ContributorCategory, EventModel } from '../types';
 import { formatTZS, calculateContributorStats, formatPhoneNumber } from '../utils';
-import { Search, Plus, Upload, Download, FileSpreadsheet, CheckCircle2, AlertTriangle, ChevronRight, Filter, Phone, Mail, MapPin } from 'lucide-react';
+import { Search, Plus, Upload, Download, FileSpreadsheet, CheckCircle2, AlertTriangle, ChevronRight, Filter, Phone, Mail, MapPin, X } from 'lucide-react';
 
 interface ContributorsViewProps {
   contributors: Contributor[];
@@ -11,6 +11,8 @@ interface ContributorsViewProps {
   onAddContributor: (contributor: Omit<Contributor, 'id' | 'eventId' | 'createdAt'>) => void;
   onImportContributors: (imported: any[]) => void;
   onSelectContributor: (contributor: Contributor) => void;
+  onUpdateContributor?: (contributor: Contributor) => void;
+  onDeleteContributor?: (id: string) => void;
 }
 
 export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
@@ -29,6 +31,7 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
   
   // Modals state
   const [showAddModal, setShowAddModal] = useState(false);
+  const [editingContributor, setEditingContributor] = useState<Contributor | null>(null);
   const [showImportModal, setShowImportModal] = useState(false);
   
   // New Contributor Form
@@ -41,18 +44,43 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
   const [newNotes, setNewNotes] = useState('');
   const [duplicateWarning, setDuplicateWarning] = useState(false);
 
+  React.useEffect(() => {
+    if (editingContributor) {
+      setNewName(editingContributor.name);
+      setNewPhone(editingContributor.phone);
+      setNewEmail(editingContributor.email || '');
+      setNewLocation(editingContributor.location || '');
+      setNewCategory(editingContributor.category);
+      setNewPledgedAmount(editingContributor.pledgedAmount.toString());
+      setNewNotes(editingContributor.notes || '');
+    } else {
+      setNewName('');
+      setNewPhone('');
+      setNewEmail('');
+      setNewLocation('');
+      setNewCategory('Friends');
+      setNewPledgedAmount('');
+      setNewNotes('');
+    }
+  }, [editingContributor]);
+
+
   // Import text / CSV
   const [importText, setImportText] = useState('');
   const [importPreview, setImportPreview] = useState<any[]>([]);
 
   // Filtered contributors
-  const filteredContributors = contributors.filter(c => {
+  const filteredContributors = (contributors || []).filter(c => {
     const stats = calculateContributorStats(c.id, payments, c.pledgedAmount);
     
-    const matchesSearch = c.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
-                          c.phone.includes(searchTerm) || 
-                          (c.location && c.location.toLowerCase().includes(searchTerm.toLowerCase()));
+    const searchLower = searchTerm.trim().toLowerCase();
+    const searchDigits = searchTerm.replace(/\D/g, '');
     
+    const matchesName = c.name.toLowerCase().includes(searchLower);
+    const matchesPhone = searchDigits ? c.phone.replace(/\D/g, '').includes(searchDigits) : c.phone.toLowerCase().includes(searchLower);
+    const matchesLocation = Boolean(c.location && c.location.toLowerCase().includes(searchLower));
+    
+    const matchesSearch = !searchLower || matchesName || matchesPhone || matchesLocation;
     const matchesCategory = categoryFilter === 'All' || c.category === categoryFilter;
     
     let matchesStatus = true;
@@ -63,9 +91,16 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
     return matchesSearch && matchesCategory && matchesStatus;
   });
 
+  const [saveError, setSaveError] = useState<string | null>(null);
+
   const handlePhoneChange = (phone: string) => {
     setNewPhone(phone);
-    const exists = contributors.some(c => c.phone.replace(/\s+/g, '') === phone.replace(/\s+/g, ''));
+    const cleanInput = phone.replace(/\s+/g, '').replace(/[-+]/g, '');
+    const exists = contributors.some(c => {
+      if (editingContributor && c.id === editingContributor.id) return false;
+      const cPhone = c.phone ? c.phone.replace(/\s+/g, '').replace(/[-+]/g, '') : '';
+      return cleanInput && cPhone && (cPhone === cleanInput || cPhone.includes(cleanInput) || cleanInput.includes(cPhone));
+    });
     setDuplicateWarning(exists);
   };
 
@@ -73,15 +108,49 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
     e.preventDefault();
     if (!newName || !newPhone) return;
 
-    onAddContributor({
-      name: newName,
-      phone: newPhone,
-      email: newEmail || undefined,
-      location: newLocation || undefined,
-      category: newCategory,
-      pledgedAmount: Number(newPledgedAmount) || 0,
-      notes: newNotes || undefined,
+    const cleanPhone = newPhone.replace(/\s+/g, '').replace(/[-+]/g, '');
+    const cleanName = newName.trim().toLowerCase();
+
+    // Strict validation step to prevent duplicate contributor record for current event
+    const duplicateConflict = contributors.find(c => {
+      if (editingContributor && c.id === editingContributor.id) return false;
+      const cPhone = c.phone ? c.phone.replace(/\s+/g, '').replace(/[-+]/g, '') : '';
+      const cName = c.name ? c.name.trim().toLowerCase() : '';
+      const phoneMatch = cleanPhone && cPhone && (cPhone === cleanPhone || cPhone.includes(cleanPhone) || cleanPhone.includes(cPhone));
+      const nameMatch = cleanName && cName && cName === cleanName;
+      return phoneMatch || nameMatch;
     });
+
+    if (duplicateConflict) {
+      setSaveError(`Mchangiaji mwenye namba ya simu (${duplicateConflict.phone}) au jina (${duplicateConflict.name}) tayari yupo katika tukio hili. Tafadhali tumia taarifa za kipekee au sasisha aliyepo.`);
+      return;
+    }
+    setSaveError(null);
+
+    if (editingContributor) {
+      if (props.onUpdateContributor) {
+        props.onUpdateContributor({
+          ...editingContributor,
+          name: newName,
+          phone: newPhone,
+          email: newEmail || undefined,
+          location: newLocation || undefined,
+          category: newCategory,
+          pledgedAmount: Number(newPledgedAmount) || 0,
+          notes: newNotes || undefined,
+        });
+      }
+    } else {
+      onAddContributor({
+        name: newName,
+        phone: newPhone,
+        email: newEmail || undefined,
+        location: newLocation || undefined,
+        category: newCategory,
+        pledgedAmount: Number(newPledgedAmount) || 0,
+        notes: newNotes || undefined,
+      });
+    }
 
     // Reset form
     setNewName('');
@@ -92,12 +161,14 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
     setNewPledgedAmount('');
     setNewNotes('');
     setDuplicateWarning(false);
+    setSaveError(null);
     setShowAddModal(false);
+    setEditingContributor(null);
   };
 
   const handleParseImport = () => {
     const lines = importText.split('\n').filter(l => l.trim().length > 0);
-    const parsed = lines.map((line, idx) => {
+    const parsed = (lines || []).map((line, idx) => {
       const parts = line.split(',').map(p => p.trim());
       const name = parts[0] || '';
       const phone = parts[1] || '';
@@ -128,7 +199,7 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
   };
 
   const handleConfirmImport = () => {
-    const validRows = importPreview.filter(p => p && p.valid).map(p => ({
+    const validRows = (importPreview || []).filter(p => p && p.valid).map(p => ({
       name: p.name,
       phone: p.phone,
       category: p.category,
@@ -148,7 +219,7 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-white">Wachangiaji (Contributors)</h1>
-          <p className="text-xs text-gray-400 mt-1">Simamia orodha ya wote waliotoa ahadi na michango kwa {currentEvent.name}.</p>
+          <p className="text-xs text-gray-400 mt-1">Simamia orodha ya wote waliotoa ahadi na michango kwa {currentEvent?.name || 'Tukio'}.</p>
         </div>
 
         <div className="flex items-center gap-3">
@@ -169,44 +240,61 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
 
       {/* Search & Filters */}
       <div className="bg-[#0B1B2D] border border-gray-800 rounded-2xl p-4 flex flex-col md:flex-row gap-4 items-center justify-between shadow-lg">
-        <div className="relative w-full md:w-80">
-          <Search className="absolute left-3.5 top-3 w-4 h-4 text-gray-400" />
+        <div className="relative w-full md:w-96 flex items-center">
+          <Search className="absolute left-3.5 w-4 h-4 text-gray-400 pointer-events-none" />
           <input
             type="text"
-            placeholder="Tafuta kwa jina, simu, mahali..."
+            placeholder="Tafuta kwa jina, simu, au mahali..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-[#07111F] border border-gray-700/80 rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#F58220]"
+            className="w-full bg-[#07111F] border border-gray-700/80 rounded-xl pl-10 pr-9 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#F58220] transition"
           />
+          {searchTerm && (
+            <button
+              onClick={() => setSearchTerm('')}
+              className="absolute right-3 p-1 text-gray-400 hover:text-white transition rounded-full hover:bg-gray-800"
+              title="Futa utafutaji"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
-          {/* Status Filter */}
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-[#07111F] border border-gray-700/80 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#F58220]"
-          >
-            <option value="All">Hali Zote (All Status)</option>
-            <option value="Paid">Waliomaliza (Paid)</option>
-            <option value="Partial">Waliolipa Nusu (Partial)</option>
-            <option value="Not Paid">Hawajalipa (Not Paid)</option>
-          </select>
+        <div className="flex flex-wrap items-center gap-3 w-full md:w-auto justify-between md:justify-end">
+          {(searchTerm || statusFilter !== 'All' || categoryFilter !== 'All') && (
+            <span className="text-[11px] font-medium text-gray-400 bg-[#07111F] px-2.5 py-1.5 rounded-lg border border-gray-800">
+              Matokeo: <strong className="text-[#F58220] font-mono">{filteredContributors.length}</strong> / {contributors.length}
+            </span>
+          )}
 
-          {/* Category Filter */}
-          <select
-            value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value)}
-            className="bg-[#07111F] border border-gray-700/80 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#F58220]"
-          >
-            <option value="All">Makundi Yote (Categories)</option>
-            <option value="Family">Family (Familia)</option>
-            <option value="Friends">Friends (Marafiki)</option>
-            <option value="Work">Work (Kazini)</option>
-            <option value="Church">Church (Kanisani)</option>
-            <option value="Community">Community</option>
-            <option value="Other">Other</option>
-          </select>
+          <div className="flex items-center gap-2">
+            {/* Status Filter */}
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              className="bg-[#07111F] border border-gray-700/80 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#F58220]"
+            >
+              <option value="All">Hali Zote (All Status)</option>
+              <option value="Paid">Waliomaliza (Paid)</option>
+              <option value="Partial">Waliolipa Nusu (Partial)</option>
+              <option value="Not Paid">Hawajalipa (Not Paid)</option>
+            </select>
+
+            {/* Category Filter */}
+            <select
+              value={categoryFilter}
+              onChange={(e) => setCategoryFilter(e.target.value)}
+              className="bg-[#07111F] border border-gray-700/80 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#F58220]"
+            >
+              <option value="All">Makundi Yote (Categories)</option>
+              <option value="Family">Family (Familia)</option>
+              <option value="Friends">Friends (Marafiki)</option>
+              <option value="Work">Work (Kazini)</option>
+              <option value="Church">Church (Kanisani)</option>
+              <option value="Community">Community</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -233,18 +321,18 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
                   </td>
                 </tr>
               ) : (
-                filteredContributors.map(c => {
+                (filteredContributors || []).map((c, idx) => {
                   const stats = calculateContributorStats(c.id, payments, c.pledgedAmount);
                   return (
                     <tr 
-                      key={c.id} 
+                      key={c.id || `fallback-con-${idx}-${Math.random()}`} 
                       onClick={() => onSelectContributor(c)}
                       className="hover:bg-gray-800/40 transition cursor-pointer group"
                     >
                       <td className="py-4 px-6">
                         <div className="flex items-center gap-3">
                           <div className="w-9 h-9 rounded-xl bg-[#F58220]/10 text-[#F58220] font-bold flex items-center justify-center text-xs shrink-0">
-                            {c.name.charAt(0)}
+                            {c?.name?.charAt(0) || "?"}
                           </div>
                           <div>
                             <p className="font-semibold text-white group-hover:text-[#F58220] transition">{c.name}</p>
@@ -281,9 +369,17 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
                         </span>
                       </td>
                       <td className="py-4 px-6 text-right">
-                        <button className="p-2 rounded-lg bg-[#07111F] text-gray-400 group-hover:text-white group-hover:bg-[#F58220] transition">
-                          <ChevronRight className="w-4 h-4" />
-                        </button>
+                        <div className="flex items-center justify-end gap-2">
+                          <button onClick={(e) => { e.stopPropagation(); setEditingContributor(c); setShowAddModal(true); }} className="p-2 rounded-lg bg-[#07111F] text-gray-400 hover:text-white hover:bg-blue-600 transition" title="Hariri">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                          </button>
+                          <button onClick={(e) => { e.stopPropagation(); if (props.onDeleteContributor) props.onDeleteContributor(c.id); }} className="p-2 rounded-lg bg-[#07111F] text-gray-400 hover:text-white hover:bg-red-600 transition" title="Futa">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                          </button>
+                          <button className="p-2 rounded-lg bg-[#07111F] text-gray-400 group-hover:text-white group-hover:bg-[#F58220] transition">
+                            <ChevronRight className="w-4 h-4" />
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   );
@@ -296,12 +392,20 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
 
       {/* Add Contributor Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#0B1B2D] border border-gray-700 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
-            <h3 className="text-lg font-bold text-white mb-1">Ongeza Mchangiaji Mpya</h3>
-            <p className="text-xs text-gray-400 mb-6">Weka taarifa za mchangiaji na ahadi yake kwa {currentEvent.name}.</p>
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          <div className="bg-[#0B1B2D] border border-gray-700/80 rounded-2xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
+            <h3 className="text-base sm:text-lg font-bold text-white mb-1">
+              {editingContributor ? 'Hariri Mchangiaji' : 'Ongeza Mchangiaji Mpya'}
+            </h3>
+            <p className="text-xs text-gray-400 mb-5 sm:mb-6">Weka taarifa za mchangiaji na ahadi yake kwa {currentEvent?.name || 'Tukio'}.</p>
 
             <form onSubmit={handleSaveContributor} className="space-y-4">
+              {saveError && (
+                <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl flex items-center gap-2 text-xs text-rose-300">
+                  <AlertTriangle className="w-4 h-4 shrink-0 text-rose-400" />
+                  <span>{saveError}</span>
+                </div>
+              )}
               <div>
                 <label className="block text-xs font-semibold text-gray-300 mb-1">Jina Kamili *</label>
                 <input
@@ -393,17 +497,17 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
                 ></textarea>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4">
+              <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 sm:gap-3 pt-4 border-t border-gray-800">
                 <button
                   type="button"
-                  onClick={() => setShowAddModal(false)}
-                  className="bg-[#07111F] hover:bg-gray-800 text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition"
+                  onClick={() => { setShowAddModal(false); setEditingContributor(null); }}
+                  className="w-full sm:w-auto bg-[#07111F] hover:bg-gray-800 text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition text-center"
                 >
                   Ghairi
                 </button>
                 <button
                   type="submit"
-                  className="bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg shadow-[#F58220]/25 transition"
+                  className="w-full sm:w-auto bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg shadow-[#F58220]/25 transition text-center"
                 >
                   Hifadhi Mchangiaji
                 </button>
@@ -447,17 +551,17 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
                     </div>
                     <div className="bg-[#0B1B2D] p-2 rounded-lg">
                       <p className="text-gray-400 text-[10px]">Valid</p>
-                      <p className="font-bold text-emerald-400">{importPreview.filter(p => p.valid && !p.duplicate).length}</p>
+                      <p className="font-bold text-emerald-400">{(importPreview || []).filter(p => p.valid && !p.duplicate).length}</p>
                     </div>
                     <div className="bg-[#0B1B2D] p-2 rounded-lg">
                       <p className="text-gray-400 text-[10px]">Requires Attention</p>
-                      <p className="font-bold text-amber-400">{importPreview.filter(p => p.requiresAttention).length}</p>
+                      <p className="font-bold text-amber-400">{(importPreview || []).filter(p => p.requiresAttention).length}</p>
                     </div>
                   </div>
 
                   <div className="max-h-40 overflow-y-auto space-y-1.5">
-                    {importPreview.map((row, idx) => (
-                      <div key={idx} className="flex items-center justify-between text-xs text-gray-300 py-1.5 px-2 bg-[#0B1B2D]/50 rounded-lg border border-gray-800/80">
+                    {(importPreview || []).map((row, idx) => (
+                      <div key={`preview-${idx}`} className="flex items-center justify-between text-xs text-gray-300 py-1.5 px-2 bg-[#0B1B2D]/50 rounded-lg border border-gray-800/80">
                         <div>
                           <p className="font-semibold text-white flex items-center gap-1.5">
                             {row.name || '<Jina Halipo>'} 

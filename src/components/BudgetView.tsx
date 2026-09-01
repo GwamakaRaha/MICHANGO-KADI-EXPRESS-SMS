@@ -100,7 +100,7 @@ export const BudgetView: React.FC<BudgetViewProps> = (props) => {
                   </td>
                 </tr>
               ) : (
-                budget.map(item => (
+                (budget || []).map(item => (
                   <tr key={item.id} className="hover:bg-gray-800/40 transition">
                     <td className="py-4 px-6 font-semibold text-white">
                       <span className="px-2.5 py-1 bg-[#07111F] border border-gray-800 rounded-lg text-[11px] text-[#D8AA45]">
@@ -128,10 +128,10 @@ export const BudgetView: React.FC<BudgetViewProps> = (props) => {
 
       {/* Add Budget Item Modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#0B1B2D] border border-gray-700 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
-            <h3 className="text-lg font-bold text-white mb-1">Ongeza Matumizi Mapya kwenye Bajeti</h3>
-            <p className="text-xs text-gray-400 mb-6">Weka makadirio ya gharama za tukio.</p>
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          <div className="bg-[#0B1B2D] border border-gray-700/80 rounded-2xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
+            <h3 className="text-base sm:text-lg font-bold text-white mb-1">Ongeza Matumizi Mapya kwenye Bajeti</h3>
+            <p className="text-xs text-gray-400 mb-5 sm:mb-6">Weka makadirio ya gharama za tukio.</p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -188,17 +188,17 @@ export const BudgetView: React.FC<BudgetViewProps> = (props) => {
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4">
+              <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 sm:gap-3 pt-4 border-t border-gray-800">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="bg-[#07111F] hover:bg-gray-800 text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition"
+                  className="w-full sm:w-auto bg-[#07111F] hover:bg-gray-800 text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition text-center"
                 >
                   Ghairi
                 </button>
                 <button
                   type="submit"
-                  className="bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition"
+                  className="w-full sm:w-auto bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition text-center"
                 >
                   Hifadhi Bajeti
                 </button>

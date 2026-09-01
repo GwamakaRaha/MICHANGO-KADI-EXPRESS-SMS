@@ -28,7 +28,7 @@ export const SettingsView: React.FC<SettingsViewProps> = (props) => {
   const toggleMethod = (method: PaymentMethod) => {
     if (paymentMethods.includes(method)) {
       if (paymentMethods.length > 1) {
-        setPaymentMethods(paymentMethods.filter(m => m !== method));
+        setPaymentMethods((paymentMethods || []).filter(m => m !== method));
       }
     } else {
       setPaymentMethods([...paymentMethods, method]);
@@ -152,7 +152,7 @@ export const SettingsView: React.FC<SettingsViewProps> = (props) => {
                 <CreditCard className="w-3.5 h-3.5 text-[#F58220]" /> Njia za Malipo Zinazokubaliwa (Payment Methods)
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                {ALL_PAYMENT_METHODS.map((method) => {
+                {(ALL_PAYMENT_METHODS || []).map((method) => {
                   const enabled = paymentMethods.includes(method);
                   return (
                     <button

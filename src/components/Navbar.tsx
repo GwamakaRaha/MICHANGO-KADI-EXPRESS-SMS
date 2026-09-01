@@ -1,44 +1,65 @@
 import React, { useState } from 'react';
 import { EventModel, AppNotification } from '../types';
-import { ChevronDown, Plus, Bell, MessageSquare, User, LogOut, CheckCircle, Calendar, Sparkles } from 'lucide-react';
+import { ChevronDown, Plus, Bell, MessageSquare, User, LogOut, CheckCircle, Calendar, Sparkles, Menu } from 'lucide-react';
 
 interface NavbarProps {
-  events: EventModel[];
-  currentEvent: EventModel;
-  onSelectEvent: (eventId: string) => void;
-  onCreateEventClick: () => void;
-  notifications: AppNotification[];
-  onMarkNotificationRead: (id: string) => void;
-  smsBalance: number;
-  userName: string;
-  onLogout: () => void;
+  events?: EventModel[];
+  currentEvent?: EventModel;
+  onSelectEvent?: (eventId: string) => void;
+  onCreateEventClick?: () => void;
+  onOpenCreateEvent?: () => void;
+  notifications?: AppNotification[];
+  onMarkNotificationRead?: (id: string) => void;
+  smsBalance?: number;
+  userName?: string;
+  user?: any;
+  userMode?: 'TENANT' | 'SUPER_ADMIN';
+  setUserMode?: (mode: 'TENANT' | 'SUPER_ADMIN') => void;
+  onLogout?: () => void;
+  onToggleMobileMenu?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
-  events,
+  events = [],
   currentEvent,
   onSelectEvent,
   onCreateEventClick,
-  notifications,
+  onOpenCreateEvent,
+  notifications = [],
   onMarkNotificationRead,
-  smsBalance,
+  smsBalance = 0,
   userName,
+  user,
   onLogout,
+  onToggleMobileMenu,
 }) => {
   const [showEventDropdown, setShowEventDropdown] = useState(false);
   const [showNotifDropdown, setShowNotifDropdown] = useState(false);
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
 
-  const unreadNotifs = notifications.filter(n => !n.read);
+  const displayUserName = userName || user?.name || 'Mtumiaji';
+  const handleCreateEvent = onCreateEventClick || onOpenCreateEvent;
+  const unreadNotifs = (notifications || []).filter(n => !n.read);
 
   return (
-    <header className="bg-[#07111F] border-b border-gray-800 sticky top-0 z-40 px-4 lg:px-8 py-3">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
+    <header className="bg-[#07111F] border-b border-gray-800 sticky top-0 z-40 px-3 sm:px-6 lg:px-8 py-2.5">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
         
-        {/* Logo & Event Switcher */}
-        <div className="flex items-center gap-6">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#F58220] to-[#FF9A3D] flex items-center justify-center shadow-md font-bold text-lg text-white">
+        {/* Mobile Toggle + Logo & Event Switcher */}
+        <div className="flex items-center gap-2 sm:gap-4 min-w-0">
+          {/* Mobile Hamburger Button */}
+          {onToggleMobileMenu && (
+            <button
+              onClick={onToggleMobileMenu}
+              className="p-2 text-gray-400 hover:text-white lg:hidden rounded-xl hover:bg-gray-800 transition focus:outline-none"
+              aria-label="Toggle navigation menu"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+          )}
+
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-[#F58220] to-[#FF9A3D] flex items-center justify-center shadow-md font-bold text-base sm:text-lg text-white shrink-0">
               K
             </div>
             <div className="hidden sm:block">
@@ -50,18 +71,18 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="h-6 w-px bg-gray-800 hidden md:block"></div>
 
           {/* Event Switcher Dropdown */}
-          <div className="relative">
+          <div className="relative min-w-0">
             <button
               onClick={() => {
                 setShowEventDropdown(!showEventDropdown);
                 setShowNotifDropdown(false);
                 setShowProfileDropdown(false);
               }}
-              className="flex items-center gap-2 bg-[#0B1B2D] hover:bg-[#122740] border border-gray-700/80 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-white transition shadow-sm"
+              className="flex items-center gap-1.5 sm:gap-2 bg-[#0B1B2D] hover:bg-[#122740] border border-gray-700/80 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium text-white transition shadow-sm max-w-[140px] xs:max-w-[180px] sm:max-w-[240px]"
             >
-              <div className="w-2 h-2 rounded-full bg-emerald-400"></div>
-              <span className="max-w-[150px] sm:max-w-[220px] truncate">{currentEvent.name}</span>
-              <ChevronDown className="w-4 h-4 text-gray-400" />
+              <div className="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></div>
+              <span className="truncate">{currentEvent?.name || 'Tukio'}</span>
+              <ChevronDown className="w-3.5 h-3.5 text-gray-400 shrink-0" />
             </button>
 
             {showEventDropdown && (
@@ -70,22 +91,22 @@ export const Navbar: React.FC<NavbarProps> = ({
                   Matukio Yako (Events)
                 </div>
                 <div className="max-h-60 overflow-y-auto py-1">
-                  {events.map(evt => (
+                  {(events || []).map(evt => (
                     <button
                       key={evt.id}
                       onClick={() => {
-                        onSelectEvent(evt.id);
+                        onSelectEvent?.(evt.id);
                         setShowEventDropdown(false);
                       }}
                       className={`w-full text-left px-4 py-2.5 text-xs sm:text-sm flex items-center justify-between hover:bg-gray-800/60 transition ${
-                        evt.id === currentEvent.id ? 'text-[#F58220] font-semibold bg-[#F58220]/5' : 'text-gray-300'
+                        evt.id === currentEvent?.id ? 'text-[#F58220] font-semibold bg-[#F58220]/5' : 'text-gray-300'
                       }`}
                     >
                       <div>
                         <p className="font-medium truncate">{evt.name}</p>
                         <p className="text-[11px] text-gray-400">{evt.eventType} • {evt.date}</p>
                       </div>
-                      {evt.id === currentEvent.id && <CheckCircle className="w-4 h-4 text-[#F58220]" />}
+                      {evt.id === currentEvent?.id && <CheckCircle className="w-4 h-4 text-[#F58220]" />}
                     </button>
                   ))}
                 </div>
@@ -93,7 +114,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <button
                     onClick={() => {
                       setShowEventDropdown(false);
-                      onCreateEventClick();
+                      handleCreateEvent?.();
                     }}
                     className="w-full text-left px-3 py-2 text-xs font-medium text-[#F58220] hover:bg-[#F58220]/10 rounded-lg flex items-center gap-2 transition"
                   >
@@ -111,7 +132,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* SMS Wallet Badge */}
           <div className="hidden md:flex items-center gap-2 bg-[#0B1B2D] border border-gray-800 px-3 py-1.5 rounded-xl text-xs">
             <MessageSquare className="w-3.5 h-3.5 text-[#D8AA45]" />
-            <span className="text-gray-300 font-medium">{smsBalance.toLocaleString()} SMS</span>
+            <span className="text-gray-300 font-medium">{((smsBalance) ?? 0).toLocaleString()} SMS</span>
           </div>
 
           {/* Notifications Dropdown */}
@@ -143,10 +164,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   {notifications.length === 0 ? (
                     <div className="py-6 text-center text-xs text-gray-500">Hakuna taarifa kwa sasa.</div>
                   ) : (
-                    notifications.map(notif => (
+                    (notifications || []).map(notif => (
                       <div
                         key={notif.id}
-                        onClick={() => onMarkNotificationRead(notif.id)}
+                        onClick={() => onMarkNotificationRead?.(notif.id)}
                         className={`p-3.5 hover:bg-gray-800/40 transition cursor-pointer flex gap-3 ${
                           !notif.read ? 'bg-[#F58220]/5' : ''
                         }`}
@@ -178,16 +199,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="flex items-center gap-2 bg-[#0B1B2D] hover:bg-[#122740] border border-gray-700/80 px-3 py-1.5 rounded-xl text-xs text-white transition"
             >
               <div className="w-7 h-7 rounded-lg bg-[#F58220] font-bold text-white flex items-center justify-center text-xs">
-                {userName.charAt(0)}
+                {(displayUserName || "?").charAt(0)}
               </div>
-              <span className="hidden sm:inline font-medium">{userName}</span>
+              <span className="hidden sm:inline font-medium">{displayUserName}</span>
               <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
             </button>
 
             {showProfileDropdown && (
               <div className="absolute right-0 mt-2 w-56 bg-[#0B1B2D] border border-gray-700 rounded-xl shadow-2xl py-2 z-50">
                 <div className="px-4 py-2 border-b border-gray-800">
-                  <p className="text-xs font-semibold text-white">{userName}</p>
+                  <p className="text-xs font-semibold text-white">{displayUserName}</p>
                   <p className="text-[11px] text-gray-400 mt-0.5">Msimamizi Mkuu</p>
                 </div>
                 <div className="py-1">
@@ -198,7 +219,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
                 <div className="border-t border-gray-800 pt-1">
                   <button
-                    onClick={onLogout}
+                    onClick={() => onLogout?.()}
                     className="w-full text-left px-4 py-2 text-xs text-rose-400 hover:bg-rose-500/10 flex items-center gap-2 transition font-medium"
                   >
                     <LogOut className="w-4 h-4" /> Toka (Logout)

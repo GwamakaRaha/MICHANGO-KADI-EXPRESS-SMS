@@ -86,7 +86,7 @@ export const CalendarView: React.FC<CalendarViewProps> = (props) => {
   // Sort by date
   calendarItems.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 
-  const filteredItems = calendarItems.filter(item => {
+  const filteredItems = (calendarItems || []).filter(item => {
     if (filterType === 'Meetings') return item.type === 'Meeting';
     if (filterType === 'Tasks') return item.type === 'Task';
     if (filterType === 'Milestones') return item.type === 'EventDate' || item.type === 'Deadline';
@@ -127,7 +127,7 @@ export const CalendarView: React.FC<CalendarViewProps> = (props) => {
             Hakuna matukio yaliyopangwa kwenye kalenda kwa sasa.
           </div>
         ) : (
-          filteredItems.map((item, idx) => (
+          (filteredItems || []).map((item, idx) => (
             <div key={item.id} className="bg-[#0B1B2D] border border-gray-800 p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg hover:border-gray-700 transition">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-2xl bg-[#07111F] border border-gray-800 flex items-center justify-center shrink-0">

@@ -6,10 +6,11 @@ import { X, Phone, Mail, MapPin, Receipt, MessageSquare, TrendingUp, Calendar, C
 interface ContributorDetailModalProps {
   contributor: Contributor;
   payments: Payment[];
-  currentEvent: EventModel;
+  currentEvent?: EventModel;
   onClose: () => void;
-  onRecordPaymentClick: (contributorId: string) => void;
-  onSendSmsClick: (contributor: Contributor) => void;
+  onRecordPaymentClick?: (contributorId: string) => void;
+  onSendSmsClick?: (contributor: Contributor) => void;
+  onUpdate?: (updated: Contributor) => void;
 }
 
 export const ContributorDetailModal: React.FC<ContributorDetailModalProps> = ({
@@ -17,14 +18,14 @@ export const ContributorDetailModal: React.FC<ContributorDetailModalProps> = ({
   payments,
   currentEvent,
   onClose,
-  onRecordPaymentClick,
-  onSendSmsClick,
+  onRecordPaymentClick = (_id?: string) => {},
+  onSendSmsClick = (_c?: Contributor) => {},
 }) => {
   const stats = calculateContributorStats(contributor.id, payments, contributor.pledgedAmount);
-  const contributorPayments = payments.filter(p => p.contributorId === contributor.id);
+  const contributorPayments = (payments || []).filter(p => p.contributorId === contributor.id);
 
   const handleWhatsAppShare = () => {
-    const text = `Habari ${contributor.name}, tunakukumbusha kuhusu ahadi yako ya TSh ${contributor.pledgedAmount.toLocaleString()} kwa ${currentEvent.name}. Umeshalipa TSh ${stats.totalPaid.toLocaleString()}, salio ni TSh ${stats.balance.toLocaleString()}. Asante sana! 🙏`;
+    const text = `Habari ${contributor?.name || 'Mchangiaji'}, tunakukumbusha kuhusu ahadi yako ya TSh ${((contributor?.pledgedAmount) ?? 0).toLocaleString()} kwa ${currentEvent?.name || 'Tukio'}. Umeshalipa TSh ${((stats.totalPaid) ?? 0).toLocaleString()}, salio ni TSh ${((stats.balance) ?? 0).toLocaleString()}. Asante sana! 🙏`;
     const url = `https://wa.me/${contributor.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank');
   };
@@ -44,7 +45,7 @@ export const ContributorDetailModal: React.FC<ContributorDetailModalProps> = ({
         {/* Header Profile */}
         <div className="flex items-start gap-4 mb-6 pb-6 border-b border-gray-800">
           <div className="w-14 h-14 rounded-2xl bg-[#F58220] text-white font-extrabold flex items-center justify-center text-2xl shadow-lg">
-            {contributor.name.charAt(0)}
+            {contributor?.name?.charAt(0) || "?"}
           </div>
           <div>
             <div className="flex items-center gap-2">
@@ -112,7 +113,7 @@ export const ContributorDetailModal: React.FC<ContributorDetailModalProps> = ({
             {contributorPayments.length === 0 ? (
               <p className="text-xs text-gray-500 italic py-4 text-center bg-[#07111F] rounded-xl">Hakuna malipo yaliyorekodiwa bado kwa mchangiaji huyu.</p>
             ) : (
-              contributorPayments.map(pay => (
+              (contributorPayments || []).map(pay => (
                 <div key={pay.id} className="bg-[#07111F] p-4 rounded-2xl border border-gray-800 flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">

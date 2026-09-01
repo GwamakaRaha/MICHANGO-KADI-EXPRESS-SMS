@@ -1,77 +1,28 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    
-    // Global safety net
-    match /{document=**} {
-      allow read, write: if false;
-    }
-
     function isSignedIn() {
       return request.auth != null;
     }
 
-    function isValidId(id) {
-      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    match /users/{userId} {
+      allow read, write: if isSignedIn();
     }
 
-    // Events match
+    match /tenants/{tenantId} {
+      allow read, write: if isSignedIn();
+    }
+
     match /events/{eventId} {
-      allow read, list: if isSignedIn();
-      allow create: if isSignedIn() && isValidId(eventId) && request.resource.data.name is string && request.resource.data.name.size() <= 200;
-      allow update: if isSignedIn() && isValidId(eventId) && request.resource.data.name is string && request.resource.data.name.size() <= 200;
-      allow delete: if isSignedIn();
-
-      // Subcollections
-      match /contributors/{contributorId} {
-        allow read, list: if isSignedIn();
-        allow create, update, delete: if isSignedIn() && isValidId(contributorId);
+      allow read, write: if isSignedIn();
+      
+      match /{allPaths=**} {
+        allow read, write: if isSignedIn();
       }
+    }
 
-      match /payments/{paymentId} {
-        allow read, list: if isSignedIn();
-        allow create, update, delete: if isSignedIn() && isValidId(paymentId);
-      }
-
-      match /committee/{memberId} {
-        allow read, list: if isSignedIn();
-        allow create, update, delete: if isSignedIn() && isValidId(memberId);
-      }
-
-      match /meetings/{meetingId} {
-        allow read, list: if isSignedIn();
-        allow create, update, delete: if isSignedIn() && isValidId(meetingId);
-      }
-
-      match /tasks/{taskId} {
-        allow read, list: if isSignedIn();
-        allow create, update, delete: if isSignedIn() && isValidId(taskId);
-      }
-
-      match /budget/{budgetId} {
-        allow read, list: if isSignedIn();
-        allow create, update, delete: if isSignedIn() && isValidId(budgetId);
-      }
-
-      match /announcements/{announcementId} {
-        allow read, list: if isSignedIn();
-        allow create, update, delete: if isSignedIn() && isValidId(announcementId);
-      }
-
-      match /audit_logs/{logId} {
-        allow read, list: if isSignedIn();
-        allow create, update, delete: if isSignedIn() && isValidId(logId);
-      }
-
-      match /notifications/{notifId} {
-        allow read, list: if isSignedIn();
-        allow create, update, delete: if isSignedIn() && isValidId(notifId);
-      }
-
-      match /sms_campaigns/{campId} {
-        allow read, list: if isSignedIn();
-        allow create, update, delete: if isSignedIn() && isValidId(campId);
-      }
+    match /{document=**} {
+      allow read, write: if isSignedIn();
     }
   }
 }

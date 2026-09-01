@@ -17,7 +17,7 @@ export const SuperAdminTenantsView: React.FC<SuperAdminTenantsViewProps> = ({
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
 
-  const filteredTenants = tenants.filter(t => 
+  const filteredTenants = (tenants || []).filter(t => 
     t.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     t.ownerName.toLowerCase().includes(searchTerm.toLowerCase()) ||
     t.email.toLowerCase().includes(searchTerm.toLowerCase())
@@ -67,8 +67,8 @@ export const SuperAdminTenantsView: React.FC<SuperAdminTenantsViewProps> = ({
                   </td>
                 </tr>
               ) : (
-                filteredTenants.map(tenant => {
-                  const count = events.filter(e => e.tenantId === tenant.id).length;
+                (filteredTenants || []).map(tenant => {
+                  const count = (events || []).filter(e => e.tenantId === tenant.id).length;
                   return (
                     <tr key={tenant.id} className="hover:bg-gray-800/30 transition">
                       <td className="py-4 px-4 font-bold text-white">

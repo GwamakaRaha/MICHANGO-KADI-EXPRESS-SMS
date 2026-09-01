@@ -23,8 +23,8 @@ export const CommitteeView: React.FC<CommitteeViewProps> = (props) => {
   const [role, setRole] = useState<CommitteeRole>('Committee Member');
   const [responsibilities, setResponsibilities] = useState('');
 
-  const activeCount = committee.filter(m => m.status === 'Active' || !m.status).length;
-  const pendingCount = committee.filter(m => m.status === 'Pending').length;
+  const activeCount = (committee || []).filter(m => m.status === 'Active' || !m.status).length;
+  const pendingCount = (committee || []).filter(m => m.status === 'Pending').length;
   const totalMembers = committee.length > 0 ? committee.length : 12;
 
   const rolesDefinition: { role: CommitteeRole; titleSw: string; desc: string }[] = [
@@ -119,12 +119,12 @@ export const CommitteeView: React.FC<CommitteeViewProps> = (props) => {
 
       {/* Committee Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {committee.map(member => (
+        {(committee || []).map(member => (
           <div key={member.id} className="bg-[#0B1B2D] border border-gray-800 p-6 rounded-3xl shadow-xl flex flex-col justify-between space-y-4">
             <div>
               <div className="flex items-start justify-between mb-4">
                 <div className="w-12 h-12 rounded-2xl bg-[#F58220]/10 text-[#F58220] font-bold flex items-center justify-center text-lg">
-                  {member.name.charAt(0)}
+                  {member?.name?.charAt(0) || "?"}
                 </div>
                 <div className="flex items-center gap-2">
                   <span className={`px-3 py-1 text-[10px] font-bold rounded-full border ${member.status === 'Pending' ? 'bg-amber-500/10 text-amber-400 border-amber-500/20' : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'}`}>
@@ -156,18 +156,18 @@ export const CommitteeView: React.FC<CommitteeViewProps> = (props) => {
 
       {/* Roles Definition Modal */}
       {showRolesModal && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#0B1B2D] border border-gray-700 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative space-y-6">
-            <div className="flex items-center justify-between border-b border-gray-800 pb-4">
-              <h3 className="text-lg font-bold text-white flex items-center gap-2">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          <div className="bg-[#0B1B2D] border border-gray-700/80 rounded-2xl sm:rounded-3xl max-w-xl w-full p-5 sm:p-7 shadow-2xl relative space-y-5 my-auto max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-gray-800 pb-3">
+              <h3 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
                 <Shield className="w-5 h-5 text-[#D8AA45]" /> Mamlaka ya Kamati & Roles
               </h3>
-              <button onClick={() => setShowRolesModal(false)} className="text-gray-400 hover:text-white font-bold">✕</button>
+              <button onClick={() => setShowRolesModal(false)} className="text-gray-400 hover:text-white font-bold p-1">✕</button>
             </div>
 
-            <div className="space-y-3 max-h-[60vh] overflow-y-auto pr-2">
-              {rolesDefinition.map((rd, idx) => (
-                <div key={idx} className="bg-[#07111F] p-4 rounded-2xl border border-gray-800 space-y-1">
+            <div className="space-y-3 max-h-[50vh] overflow-y-auto pr-1">
+              {(rolesDefinition || []).map((rd, idx) => (
+                <div key={idx} className="bg-[#07111F] p-3.5 rounded-2xl border border-gray-800 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-extrabold text-[#F58220]">{rd.titleSw}</span>
                     <span className="text-[10px] px-2 py-0.5 bg-[#0B1B2D] rounded text-gray-400 font-mono">{rd.role}</span>
@@ -184,7 +184,7 @@ export const CommitteeView: React.FC<CommitteeViewProps> = (props) => {
 
             <button
               onClick={() => setShowRolesModal(false)}
-              className="w-full bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold py-3 rounded-xl transition"
+              className="w-full bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold py-3 rounded-xl transition text-center"
             >
               Funga
             </button>
@@ -194,10 +194,10 @@ export const CommitteeView: React.FC<CommitteeViewProps> = (props) => {
 
       {/* Add Member Modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#0B1B2D] border border-gray-700 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
-            <h3 className="text-lg font-bold text-white mb-1">Ongeza Mjumbe wa Kamati</h3>
-            <p className="text-xs text-gray-400 mb-6">Weka taarifa za mjumbe na nafasi yake katika kamati.</p>
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          <div className="bg-[#0B1B2D] border border-gray-700/80 rounded-2xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
+            <h3 className="text-base sm:text-lg font-bold text-white mb-1">Ongeza Mjumbe wa Kamati</h3>
+            <p className="text-xs text-gray-400 mb-5 sm:mb-6">Weka taarifa za mjumbe na nafasi yake katika kamati.</p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
@@ -253,17 +253,17 @@ export const CommitteeView: React.FC<CommitteeViewProps> = (props) => {
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4">
+              <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 sm:gap-3 pt-4 border-t border-gray-800">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="bg-[#07111F] hover:bg-gray-800 text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition"
+                  className="w-full sm:w-auto bg-[#07111F] hover:bg-gray-800 text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition text-center"
                 >
                   Ghairi
                 </button>
                 <button
                   type="submit"
-                  className="bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition"
+                  className="w-full sm:w-auto bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition text-center"
                 >
                   Hifadhi Mjumbe
                 </button>

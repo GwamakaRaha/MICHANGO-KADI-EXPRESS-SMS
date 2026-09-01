@@ -73,7 +73,7 @@ export const TasksView: React.FC<TasksViewProps> = (props) => {
             Hakuna majukumu yaliyowekwa bado.
           </div>
         ) : (
-          tasks.map(task => (
+          (tasks || []).map(task => (
             <div key={task.id} className="bg-[#0B1B2D] border border-gray-800 p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
               <div className="flex items-start gap-3.5">
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
@@ -118,10 +118,10 @@ export const TasksView: React.FC<TasksViewProps> = (props) => {
 
       {/* Add Task Modal */}
       {(showModal || isOpenModal) && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#0B1B2D] border border-gray-700 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
-            <h3 className="text-lg font-bold text-white mb-1">Ongeza Jukumu Jipya</h3>
-            <p className="text-xs text-gray-400 mb-6">Mkabidhi mjumbe wa kamati jukumu la kutekeleza.</p>
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          <div className="bg-[#0B1B2D] border border-gray-700/80 rounded-2xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
+            <h3 className="text-base sm:text-lg font-bold text-white mb-1">Ongeza Jukumu Jipya</h3>
+            <p className="text-xs text-gray-400 mb-5 sm:mb-6">Mkabidhi mjumbe wa kamati jukumu la kutekeleza.</p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
@@ -183,20 +183,20 @@ export const TasksView: React.FC<TasksViewProps> = (props) => {
                 ></textarea>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4">
+              <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 sm:gap-3 pt-4 border-t border-gray-800">
                 <button
                   type="button"
                   onClick={() => {
                     setShowModal(false);
                     if (onCloseModal) onCloseModal();
                   }}
-                  className="bg-[#07111F] hover:bg-gray-800 text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition"
+                  className="w-full sm:w-auto bg-[#07111F] hover:bg-gray-800 text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition text-center"
                 >
                   Ghairi
                 </button>
                 <button
                   type="submit"
-                  className="bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition"
+                  className="w-full sm:w-auto bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition text-center"
                 >
                   Hifadhi Jukumu
                 </button>

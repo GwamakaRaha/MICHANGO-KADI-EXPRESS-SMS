@@ -62,7 +62,7 @@ export const AnnouncementsView: React.FC<AnnouncementsViewProps> = (props) => {
             Hakuna matangazo yaliyochapishwa bado.
           </div>
         ) : (
-          announcements.map(ann => (
+          (announcements || []).map(ann => (
             <div key={ann.id} className="bg-[#0B1B2D] border border-gray-800 p-6 rounded-3xl shadow-xl space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
@@ -95,10 +95,10 @@ export const AnnouncementsView: React.FC<AnnouncementsViewProps> = (props) => {
 
       {/* Add Modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#0B1B2D] border border-gray-700 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
-            <h3 className="text-lg font-bold text-white mb-1">Andika Tangazo Jipya</h3>
-            <p className="text-xs text-gray-400 mb-6">Tangazo litasomwa na wanakamati au wachangiaji.</p>
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          <div className="bg-[#0B1B2D] border border-gray-700/80 rounded-2xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
+            <h3 className="text-base sm:text-lg font-bold text-white mb-1">Andika Tangazo Jipya</h3>
+            <p className="text-xs text-gray-400 mb-5 sm:mb-6">Tangazo litasomwa na wanakamati au wachangiaji.</p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
@@ -138,17 +138,17 @@ export const AnnouncementsView: React.FC<AnnouncementsViewProps> = (props) => {
                 ></textarea>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4">
+              <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 sm:gap-3 pt-4 border-t border-gray-800">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="bg-[#07111F] hover:bg-gray-800 text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition"
+                  className="w-full sm:w-auto bg-[#07111F] hover:bg-gray-800 text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition text-center"
                 >
                   Ghairi
                 </button>
                 <button
                   type="submit"
-                  className="bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition"
+                  className="w-full sm:w-auto bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition text-center"
                 >
                   Chapisha Tangazo
                 </button>

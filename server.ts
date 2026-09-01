@@ -35,12 +35,14 @@ function normalizePhone(phone: string): string | null {
 // API: Send SMS via Meseji
 app.post("/api/sms/send", async (req, res) => {
   try {
-    const { sender_id, message, contacts, recipient_list } = req.body;
+    const { sender_id, message, contacts, recipient_list, personalized_messages } = req.body;
     const apiKey = process.env.MESEJI_API_KEY;
 
     if (!apiKey) {
       console.warn("MESEJI_API_KEY is not configured. Mocking success for development preview.");
-      const recipientCount = Array.isArray(recipient_list) ? recipient_list.length : (contacts ? contacts.split(',').length : 1);
+      const recipientCount = Array.isArray(personalized_messages)
+        ? personalized_messages.length
+        : (Array.isArray(recipient_list) ? recipient_list.length : (contacts ? contacts.split(',').length : 1));
       return res.json({
         batch_id: `batch_mock_${Date.now()}`,
         total_recipients: recipientCount,
@@ -49,54 +51,71 @@ app.post("/api/sms/send", async (req, res) => {
       });
     }
 
-    let rawContacts: string[] = [];
-    if (Array.isArray(recipient_list)) {
-      rawContacts = recipient_list;
-    } else if (typeof contacts === 'string') {
-      rawContacts = contacts.split(',');
+    let itemsToSend: { phone: string; message: string }[] = [];
+
+    if (Array.isArray(personalized_messages) && personalized_messages.length > 0) {
+      itemsToSend = personalized_messages
+        .map((item: any) => ({
+          phone: normalizePhone(item.phone),
+          message: typeof item.message === 'string' ? item.message.trim() : (message || '').trim()
+        }))
+        .filter((item): item is { phone: string; message: string } => item.phone !== null && item.message !== '');
+    } else {
+      let rawContacts: string[] = [];
+      if (Array.isArray(recipient_list)) {
+        rawContacts = recipient_list;
+      } else if (typeof contacts === 'string') {
+        rawContacts = contacts.split(',');
+      }
+      const defaultMsg = (message || '').trim();
+      itemsToSend = rawContacts
+        .map(c => ({ phone: normalizePhone(c), message: defaultMsg }))
+        .filter((item): item is { phone: string; message: string } => item.phone !== null && item.message !== '');
     }
 
-    // Normalize and remove duplicates
-    const normalized = rawContacts
-      .map(c => normalizePhone(c))
-      .filter((p): p is string => p !== null);
-
-    const uniqueContacts = Array.from(new Set(normalized));
-
-    if (!message || message.trim() === '') {
-      return res.status(400).json({ error: "Message content cannot be empty." });
+    if (itemsToSend.length === 0) {
+      return res.status(400).json({ error: "No valid recipient phone numbers or messages found." });
     }
 
-    if (uniqueContacts.length === 0) {
-      return res.status(400).json({ error: "No valid recipient phone numbers found." });
+    let successfulCount = 0;
+    let failedCount = 0;
+    const batchId = `batch_${Date.now()}`;
+
+    for (const item of itemsToSend) {
+      try {
+        const payload = {
+          sender_id: sender_id || MESEJI_SENDER_ID,
+          message: item.message,
+          contacts: item.phone
+        };
+
+        const response = await fetch(`${MESEJI_BASE_URL}/sms/send`, {
+          method: "POST",
+          headers: {
+            "x-api-key": apiKey,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+          successfulCount++;
+        } else {
+          failedCount++;
+        }
+      } catch (err) {
+        failedCount++;
+      }
     }
 
-    const payload = {
-      sender_id: sender_id || MESEJI_SENDER_ID,
-      message: message.trim(),
-      contacts: uniqueContacts.join(",")
-    };
-
-    const response = await fetch(`${MESEJI_BASE_URL}/sms/send`, {
-      method: "POST",
-      headers: {
-        "x-api-key": apiKey,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(payload)
+    res.json({
+      batch_id: batchId,
+      total_recipients: itemsToSend.length,
+      successful_count: successfulCount,
+      failed_count: failedCount,
+      estimated_cost: itemsToSend.length * SMS_COST_PER_MESSAGE,
+      status: "completed"
     });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      console.error("Meseji API error response:", data);
-      return res.status(response.status).json({
-        error: data.message || "Failed to send SMS via Meseji API",
-        details: data
-      });
-    }
-
-    res.json(data);
   } catch (error: any) {
     console.error("Server error sending SMS:", error);
     res.status(500).json({ error: "Internal server error while sending SMS." });

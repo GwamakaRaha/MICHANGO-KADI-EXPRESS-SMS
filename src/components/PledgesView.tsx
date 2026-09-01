@@ -24,7 +24,7 @@ export const PledgesView: React.FC<PledgesViewProps> = (props) => {
   const totalCollected = payments.reduce((sum, p) => sum + p.amount, 0);
   const outstandingPledges = Math.max(0, totalPledged - totalCollected);
 
-  const filtered = contributors.filter(c => 
+  const filtered = (contributors || []).filter(c => 
     c.name.toLowerCase().includes(searchTerm.toLowerCase()) || c.phone.includes(searchTerm)
   );
 
@@ -97,7 +97,7 @@ export const PledgesView: React.FC<PledgesViewProps> = (props) => {
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-800/60 text-xs">
-              {filtered.map(c => {
+              {(filtered || []).map(c => {
                 const stats = calculateContributorStats(c.id, payments, c.pledgedAmount);
                 return (
                   <tr key={c.id} className="hover:bg-gray-800/40 transition">
@@ -130,10 +130,10 @@ export const PledgesView: React.FC<PledgesViewProps> = (props) => {
 
       {/* Edit Pledge Modal */}
       {editingContributor && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#0B1B2D] border border-gray-700 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
-            <h3 className="text-lg font-bold text-white mb-1">Badilisha Ahadi ya {editingContributor.name}</h3>
-            <p className="text-xs text-gray-400 mb-6">Mabadiliko yote ya ahadi yatawekwa kwenye kumbukumbu ya ukaguzi (audit trail).</p>
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          <div className="bg-[#0B1B2D] border border-gray-700/80 rounded-2xl sm:rounded-3xl max-w-md w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
+            <h3 className="text-base sm:text-lg font-bold text-white mb-1">Badilisha Ahadi ya {editingContributor.name}</h3>
+            <p className="text-xs text-gray-400 mb-5 sm:mb-6">Mabadiliko yote ya ahadi yatawekwa kwenye kumbukumbu ya ukaguzi (audit trail).</p>
 
             <form onSubmit={handleSaveEdit} className="space-y-4">
               <div>
@@ -159,17 +159,17 @@ export const PledgesView: React.FC<PledgesViewProps> = (props) => {
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4">
+              <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 sm:gap-3 pt-4 border-t border-gray-800">
                 <button
                   type="button"
                   onClick={() => setEditingContributor(null)}
-                  className="bg-[#07111F] hover:bg-gray-800 text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition"
+                  className="w-full sm:w-auto bg-[#07111F] hover:bg-gray-800 text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition text-center"
                 >
                   Ghairi
                 </button>
                 <button
                   type="submit"
-                  className="bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition"
+                  className="w-full sm:w-auto bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition text-center"
                 >
                   Hifadhi Mabadiliko
                 </button>
