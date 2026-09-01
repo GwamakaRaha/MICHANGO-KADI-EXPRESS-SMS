@@ -29,7 +29,7 @@ export const INITIAL_USER = {
   phone: '+255 712 345 678',
   email: 'makajoseph97@gmail.com',
   smsBalance: 4250,
-  systemRole: 'TENANT' as SystemRole,
+  systemRole: 'SUPER_ADMIN' as SystemRole,
   tenantId: 'ten-1',
 };
 

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { db, handleFirestoreError, OperationType } from './firebase';
-import { collection, query, where, onSnapshot, addDoc, updateDoc, deleteDoc, doc, setDoc } from 'firebase/firestore';
+import { collection, collectionGroup, query, where, onSnapshot, addDoc, updateDoc, deleteDoc, doc, setDoc } from 'firebase/firestore';
 import { useAuth } from './AuthContext';
 
 function cleanFirestoreData(data: any): any {
@@ -20,7 +20,7 @@ function cleanFirestoreData(data: any): any {
   return cleaned;
 }
 
-export function useSubcollection<T>(collectionName: string, eventId?: string | null) {
+export function useSubcollection<T>(collectionName: string, eventId?: string | null, isSuperAdmin: boolean = false) {
   const [data, setData] = useState<T[]>([]);
   const [loading, setLoading] = useState(true);
   const { tenantId: authTenantId, user } = useAuth();
@@ -29,16 +29,29 @@ export function useSubcollection<T>(collectionName: string, eventId?: string | n
   const activeEventId = eventId || null;
 
   useEffect(() => {
-    // Only subscribe to Firestore if user is authenticated and tenant/event IDs exist
-    if (!user || !activeTenantId || !activeEventId) {
+    // Only subscribe to Firestore if user is authenticated
+    if (!user) {
       setData([]);
       setLoading(false);
       return;
     }
 
-    const collectionPath = `events/${activeEventId}/${collectionName}`;
-    const collRef = collection(db, 'events', activeEventId, collectionName);
-    const q = query(collRef);
+    let q;
+    let collectionPath = '';
+
+    if (activeEventId && activeEventId !== 'ALL') {
+      collectionPath = `events/${activeEventId}/${collectionName}`;
+      const collRef = collection(db, 'events', activeEventId, collectionName);
+      q = query(collRef);
+    } else if (isSuperAdmin || activeEventId === 'ALL') {
+      // Super admin or ALL mode fetches subcollection documents across all events
+      collectionPath = `[collectionGroup]/${collectionName}`;
+      q = query(collectionGroup(db, collectionName));
+    } else {
+      setData([]);
+      setLoading(false);
+      return;
+    }
     
     const unsubscribe = onSnapshot(q, (snapshot) => {
       const items: T[] = [];
@@ -58,7 +71,9 @@ export function useSubcollection<T>(collectionName: string, eventId?: string | n
           seenKeys.add(storedId);
         }
 
-        items.push({ ...data, id: docId } as T);
+        const parentEventId = docSnapshot.ref.parent.parent?.id || data.eventId || activeEventId;
+
+        items.push({ ...data, id: docId, eventId: parentEventId } as T);
       }
 
       setData(items);
@@ -74,22 +89,23 @@ export function useSubcollection<T>(collectionName: string, eventId?: string | n
     });
 
     return () => unsubscribe();
-  }, [user, activeTenantId, activeEventId, collectionName]);
+  }, [user, activeTenantId, activeEventId, collectionName, isSuperAdmin]);
 
   const add = async (item: Omit<T, 'id'> | any) => {
-    if (!activeEventId) throw new Error("Tukio halijachaguliwa");
-    const collectionPath = `events/${activeEventId}/${collectionName}`;
+    const targetEventId = item?.eventId || (activeEventId !== 'ALL' ? activeEventId : null);
+    if (!targetEventId) throw new Error("Tukio halijachaguliwa");
+    const collectionPath = `events/${targetEventId}/${collectionName}`;
     try {
       if (item && (item as any).id) {
         const { id, ...rest } = item as any;
-        await addWithId(id, rest);
+        await addWithId(id, rest, targetEventId);
         return id;
       }
-      const collRef = collection(db, 'events', activeEventId, collectionName);
+      const collRef = collection(db, 'events', targetEventId, collectionName);
       const docData = cleanFirestoreData({
         ...item,
-        tenantId: activeTenantId,
-        eventId: activeEventId,
+        tenantId: item.tenantId || activeTenantId,
+        eventId: targetEventId,
         createdAt: new Date().toISOString()
       });
       const docRef = await addDoc(collRef, docData);
@@ -100,15 +116,16 @@ export function useSubcollection<T>(collectionName: string, eventId?: string | n
     }
   };
 
-  const addWithId = async (id: string, item: Omit<T, 'id'>) => {
-    if (!activeEventId) throw new Error("Tukio halijachaguliwa");
-    const docPath = `events/${activeEventId}/${collectionName}/${id}`;
+  const addWithId = async (id: string, item: Omit<T, 'id'> | any, eventIdOverride?: string) => {
+    const targetEventId = eventIdOverride || (item as any)?.eventId || (activeEventId !== 'ALL' ? activeEventId : null);
+    if (!targetEventId) throw new Error("Tukio halijachaguliwa");
+    const docPath = `events/${targetEventId}/${collectionName}/${id}`;
     try {
-      const docRef = doc(db, 'events', activeEventId, collectionName, id);
+      const docRef = doc(db, 'events', targetEventId, collectionName, id);
       const docData = cleanFirestoreData({
         ...item,
-        tenantId: activeTenantId,
-        eventId: activeEventId,
+        tenantId: (item as any).tenantId || activeTenantId,
+        eventId: targetEventId,
         createdAt: new Date().toISOString()
       });
       await setDoc(docRef, docData, { merge: true });
@@ -118,11 +135,12 @@ export function useSubcollection<T>(collectionName: string, eventId?: string | n
     }
   };
 
-  const update = async (id: string, item: Partial<T>) => {
-    if (!activeEventId) throw new Error("Tukio halijachaguliwa");
-    const docPath = `events/${activeEventId}/${collectionName}/${id}`;
+  const update = async (id: string, item: Partial<T> | any, eventIdOverride?: string) => {
+    const targetEventId = eventIdOverride || (item as any)?.eventId || (activeEventId !== 'ALL' ? activeEventId : null);
+    if (!targetEventId) throw new Error("Tukio halijachaguliwa kuweka mabadiliko");
+    const docPath = `events/${targetEventId}/${collectionName}/${id}`;
     try {
-      const docRef = doc(db, 'events', activeEventId, collectionName, id);
+      const docRef = doc(db, 'events', targetEventId, collectionName, id);
       const docData = cleanFirestoreData({
         ...item,
         updatedAt: new Date().toISOString()
@@ -134,11 +152,12 @@ export function useSubcollection<T>(collectionName: string, eventId?: string | n
     }
   };
 
-  const remove = async (id: string) => {
-    if (!activeEventId) throw new Error("Tukio halijachaguliwa");
-    const docPath = `events/${activeEventId}/${collectionName}/${id}`;
+  const remove = async (id: string, eventIdOverride?: string) => {
+    const targetEventId = eventIdOverride || (activeEventId !== 'ALL' ? activeEventId : null);
+    if (!targetEventId) throw new Error("Tukio halijachaguliwa kufuta data");
+    const docPath = `events/${targetEventId}/${collectionName}/${id}`;
     try {
-      const docRef = doc(db, 'events', activeEventId, collectionName, id);
+      const docRef = doc(db, 'events', targetEventId, collectionName, id);
       await deleteDoc(docRef);
     } catch (error) {
       handleFirestoreError(error, OperationType.DELETE, docPath);
@@ -149,7 +168,7 @@ export function useSubcollection<T>(collectionName: string, eventId?: string | n
   return { data, loading, add, addWithId, update, remove };
 }
 
-export function useEvents() {
+export function useEvents(isSuperAdmin: boolean = false) {
   const [data, setData] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const { tenantId: authTenantId, user } = useAuth();
@@ -157,15 +176,25 @@ export function useEvents() {
   const activeTenantId = authTenantId || (user ? `tenant-${user.uid}` : null);
 
   useEffect(() => {
-    // Only subscribe to Firestore if user is authenticated and tenant ID exists
-    if (!user || !activeTenantId) {
+    if (!user) {
       setData([]);
       setLoading(false);
       return;
     }
 
     const collectionPath = 'events';
-    const q = query(collection(db, 'events'), where("tenantId", "==", activeTenantId));
+    let q;
+
+    if (isSuperAdmin) {
+      // Super Admin bypasses tenantId filter to fetch all events
+      q = query(collection(db, 'events'));
+    } else if (activeTenantId) {
+      q = query(collection(db, 'events'), where("tenantId", "==", activeTenantId));
+    } else {
+      setData([]);
+      setLoading(false);
+      return;
+    }
     
     const unsubscribe = onSnapshot(q, (snapshot) => {
       const items: any[] = [];
@@ -201,7 +230,7 @@ export function useEvents() {
     });
 
     return () => unsubscribe();
-  }, [user, activeTenantId]);
+  }, [user, activeTenantId, isSuperAdmin]);
 
   const add = async (item: any) => {
     try {
@@ -212,7 +241,7 @@ export function useEvents() {
       }
       const docData = cleanFirestoreData({
         ...item,
-        tenantId: activeTenantId,
+        tenantId: item.tenantId || activeTenantId,
         createdAt: new Date().toISOString()
       });
       const docRef = await addDoc(collection(db, 'events'), docData);
@@ -227,7 +256,7 @@ export function useEvents() {
     try {
       const docData = cleanFirestoreData({
         ...item,
-        tenantId: activeTenantId,
+        tenantId: item.tenantId || activeTenantId,
         createdAt: new Date().toISOString()
       });
       await setDoc(doc(db, 'events', id), docData, { merge: true });

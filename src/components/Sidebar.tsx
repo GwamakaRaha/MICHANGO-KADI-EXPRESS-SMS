@@ -18,6 +18,7 @@ import {
   Building2,
   ShieldCheck,
   Briefcase,
+  RefreshCw,
   X
 } from 'lucide-react';
 
@@ -39,7 +40,7 @@ export type ActiveTab =
   | 'settings'
   | 'kadi-express';
 
-export type SuperAdminTab = 'dashboard' | 'tenants' | 'events' | 'audit';
+export type SuperAdminTab = 'dashboard' | 'tenants' | 'events' | 'sync-report' | 'audit';
 
 interface SidebarProps {
   activeTab: ActiveTab;
@@ -113,6 +114,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     { id: 'dashboard', label: 'Platform Dashboard', icon: <LayoutDashboard className="w-4 h-4" /> },
     { id: 'tenants', label: 'Tenants Management', icon: <Building2 className="w-4 h-4" /> },
     { id: 'events', label: 'All Platform Events', icon: <Calendar className="w-4 h-4" /> },
+    { id: 'sync-report', label: 'Sync & Audit Report', icon: <RefreshCw className="w-4 h-4 text-[#D8AA45]" /> },
     { id: 'audit', label: 'Platform Audit Logs', icon: <History className="w-4 h-4" /> },
   ];
 

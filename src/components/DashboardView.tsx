@@ -14,7 +14,9 @@ import {
   ArrowRight, 
   Clock, 
   CheckCircle2, 
-  AlertCircle 
+  AlertCircle,
+  Activity,
+  Zap
 } from 'lucide-react';
 
 interface DashboardViewProps {
@@ -75,6 +77,73 @@ export const DashboardView: React.FC<DashboardViewProps> = (props) => {
 
   const overdueTasks = (tasks || []).filter(t => t.status !== 'Completed' && t.status !== 'Cancelled');
   const upcomingMeetings = (meetings || []).filter(m => m.status === 'Upcoming');
+
+  // Live feed of the last 5 financial actions (payments, contributions)
+  const recentFinancialActions = React.useMemo(() => {
+    interface ActionItem {
+      id: string;
+      type: 'PAYMENT' | 'CONTRIBUTION';
+      title: string;
+      contributorName: string;
+      amount: number;
+      date: string;
+      timestamp: number;
+      detail?: string;
+      reference?: string;
+    }
+
+    const list: ActionItem[] = [];
+
+    // Process payments
+    (payments || []).forEach(p => {
+      const contributor = (contributors || []).find(c => c.id === p.contributorId);
+      const name = p.contributorName || contributor?.name || 'Mchangiaji';
+      let tMs = 0;
+      if (p.createdAt) {
+        tMs = new Date(p.createdAt).getTime();
+      } else if (p.date) {
+        tMs = new Date(p.date).getTime();
+      }
+      if (isNaN(tMs) || tMs === 0) tMs = Date.now();
+
+      list.push({
+        id: `pay-${p.id}`,
+        type: 'PAYMENT',
+        title: 'Malipo ya Mchango',
+        contributorName: name,
+        amount: p.amount || 0,
+        date: p.date || 'Hivi Karibuni',
+        timestamp: tMs,
+        detail: p.method,
+        reference: p.reference
+      });
+    });
+
+    // Process contributions (pledges)
+    (contributors || []).forEach(c => {
+      if (c.pledgedAmount > 0) {
+        let tMs = 0;
+        if (c.createdAt) {
+          tMs = new Date(c.createdAt).getTime();
+        }
+        if (isNaN(tMs) || tMs === 0) tMs = Date.now() - 5000;
+
+        list.push({
+          id: `pledge-${c.id}`,
+          type: 'CONTRIBUTION',
+          title: 'Ahadi Mpya ya Mchango',
+          contributorName: c.name,
+          amount: c.pledgedAmount,
+          date: c.createdAt ? new Date(c.createdAt).toLocaleDateString() : 'Hivi Karibuni',
+          timestamp: tMs,
+          detail: c.category
+        });
+      }
+    });
+
+    list.sort((a, b) => b.timestamp - a.timestamp);
+    return list.slice(0, 5);
+  }, [payments, contributors]);
 
   return (
     <div className="space-y-6 sm:space-y-8 pb-12">
@@ -226,6 +295,81 @@ export const DashboardView: React.FC<DashboardViewProps> = (props) => {
           </div>
         </div>
       )}
+
+      {/* Recent Activity Widget */}
+      <div className="bg-[#0B1B2D] border border-gray-800 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
+        <div className="flex items-center justify-between border-b border-gray-800 pb-3 flex-wrap gap-2">
+          <div className="flex items-center gap-2.5">
+            <div className="relative flex items-center justify-center">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 block"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 block absolute inset-0 animate-ping opacity-75"></span>
+            </div>
+            <div>
+              <h3 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                <Activity className="w-4 h-4 text-[#F58220]" /> Shughuli za Hivi Karibuni (Recent Activity)
+              </h3>
+              <p className="text-[11px] text-gray-400">Live feed ya vitendo 5 vya mwisho vya kifedha (malipo & ahadi)</p>
+            </div>
+          </div>
+          <span className="text-[10px] sm:text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5">
+            <Zap className="w-3 h-3 text-emerald-400" /> Live Feed (5 Last)
+          </span>
+        </div>
+
+        {recentFinancialActions.length === 0 ? (
+          <div className="py-8 text-center text-xs text-gray-400 bg-[#07111F] rounded-2xl border border-gray-800">
+            Hakuna shughuli mpya za kifedha zilizorekodiwa kwa sasa.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {recentFinancialActions.map(action => (
+              <div 
+                key={action.id} 
+                className="bg-[#07111F] p-3.5 rounded-2xl border border-gray-800/90 hover:border-gray-700 transition flex flex-col justify-between space-y-2 group shadow-sm"
+              >
+                <div className="flex items-center justify-between gap-1.5">
+                  <div className={`w-8 h-8 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 ${
+                    action.type === 'PAYMENT' 
+                      ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' 
+                      : 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
+                  }`}>
+                    {action.type === 'PAYMENT' ? (
+                      <Receipt className="w-4 h-4" />
+                    ) : (
+                      <HandCoins className="w-4 h-4" />
+                    )}
+                  </div>
+                  <span className={`text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider ${
+                    action.type === 'PAYMENT'
+                      ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/20'
+                      : 'bg-amber-500/15 text-amber-300 border border-amber-500/20'
+                  }`}>
+                    {action.type === 'PAYMENT' ? 'Malipo' : 'Ahadi'}
+                  </span>
+                </div>
+
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-white truncate group-hover:text-[#F58220] transition">{action.contributorName}</p>
+                  <p className="text-[10px] text-gray-400 truncate mt-0.5">
+                    {action.detail ? `${action.detail} • ` : ''}{action.date}
+                  </p>
+                </div>
+
+                <div className="pt-2 border-t border-gray-800/80 flex items-center justify-between">
+                  <span className="text-[10px] text-gray-500 uppercase tracking-wider font-semibold">
+                    {action.type === 'PAYMENT' ? 'Iliyolipwa' : 'Ahadi'}
+                  </span>
+                  <p className={`text-xs sm:text-sm font-extrabold font-mono ${
+                    action.type === 'PAYMENT' ? 'text-emerald-400' : 'text-amber-400'
+                  }`}>
+                    {action.type === 'PAYMENT' ? '+' : ''}{formatTZS(action.amount)}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
 
       {/* Main Contribution Progress & Stats */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">

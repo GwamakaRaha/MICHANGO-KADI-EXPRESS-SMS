@@ -1,1 +1,122 @@
 @import "tailwindcss";
+
+/* Base Root Styles */
+:root {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+/* Light Mode Overrides */
+html.light, 
+html.light body {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+/* Background containers */
+html.light div[class*="bg-[#07111F]"],
+html.light section[class*="bg-[#07111F]"],
+html.light main[class*="bg-[#07111F]"] {
+  background-color: #f8fafc !important;
+}
+
+html.light header[class*="bg-[#07111F]"] {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.light aside[class*="bg-[#07111F]"] {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.light div[class*="bg-[#0B1B2D]"] {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important;
+}
+
+html.light div[class*="bg-[#07111F]"].border-gray-800,
+html.light div[class*="bg-[#07111F]"].border {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.light button[class*="bg-[#0B1B2D]"],
+html.light button[class*="bg-[#07111F]"] {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html.light button[class*="bg-[#0B1B2D]"]:hover,
+html.light button[class*="bg-[#07111F]"]:hover {
+  background-color: #e2e8f0 !important;
+}
+
+/* Keep primary buttons orange/accent */
+html.light button.bg-\[\#F58220\],
+html.light button[class*="bg-[#F58220]"] {
+  background-color: #F58220 !important;
+  color: #ffffff !important;
+}
+
+/* Typography overrides in light mode */
+html.light .text-white {
+  color: #0f172a !important;
+}
+
+html.light .text-gray-100,
+html.light .text-gray-200,
+html.light .text-gray-300 {
+  color: #334155 !important;
+}
+
+html.light .text-gray-400 {
+  color: #64748b !important;
+}
+
+html.light .text-gray-500 {
+  color: #64748b !important;
+}
+
+/* Borders & Dividers */
+html.light .border-gray-800,
+html.light .border-gray-700\/80,
+html.light .border-gray-700 {
+  border-color: #e2e8f0 !important;
+}
+
+html.light .divide-gray-800 > * + *,
+html.light .divide-gray-800\/60 > * + * {
+  border-color: #f1f5f9 !important;
+}
+
+/* Form Inputs */
+html.light input[type="text"],
+html.light input[type="number"],
+html.light input[type="date"],
+html.light input[type="email"],
+html.light select,
+html.light textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Dropdown menus & Modals */
+html.light div[class*="bg-[#0B1B2D]"].shadow-2xl,
+html.light div[class*="bg-[#0B1B2D]"].shadow-xl {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+}
+

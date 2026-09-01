@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { EventModel, AppNotification } from '../types';
-import { ChevronDown, Plus, Bell, MessageSquare, User, LogOut, CheckCircle, Calendar, Sparkles, Menu } from 'lucide-react';
+import { EventModel, AppNotification, Tenant } from '../types';
+import { ChevronDown, Plus, Bell, MessageSquare, User, LogOut, CheckCircle, Calendar, Sparkles, Menu, ShieldCheck, Sun, Moon } from 'lucide-react';
 
 interface NavbarProps {
   events?: EventModel[];
+  tenants?: Tenant[];
   currentEvent?: EventModel;
   onSelectEvent?: (eventId: string) => void;
   onCreateEventClick?: () => void;
@@ -17,10 +18,13 @@ interface NavbarProps {
   setUserMode?: (mode: 'TENANT' | 'SUPER_ADMIN') => void;
   onLogout?: () => void;
   onToggleMobileMenu?: () => void;
+  theme?: 'dark' | 'light';
+  onToggleTheme?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   events = [],
+  tenants = [],
   currentEvent,
   onSelectEvent,
   onCreateEventClick,
@@ -30,8 +34,12 @@ export const Navbar: React.FC<NavbarProps> = ({
   smsBalance = 0,
   userName,
   user,
+  userMode,
+  setUserMode,
   onLogout,
   onToggleMobileMenu,
+  theme = 'dark',
+  onToggleTheme,
 }) => {
   const [showEventDropdown, setShowEventDropdown] = useState(false);
   const [showNotifDropdown, setShowNotifDropdown] = useState(false);
@@ -40,6 +48,11 @@ export const Navbar: React.FC<NavbarProps> = ({
   const displayUserName = userName || user?.name || 'Mtumiaji';
   const handleCreateEvent = onCreateEventClick || onOpenCreateEvent;
   const unreadNotifs = (notifications || []).filter(n => !n.read);
+
+  const getTenantName = (tenantId: string) => {
+    const t = (tenants || []).find(item => item.id === tenantId);
+    return t ? t.name : '';
+  };
 
   return (
     <header className="bg-[#07111F] border-b border-gray-800 sticky top-0 z-40 px-3 sm:px-6 lg:px-8 py-2.5">
@@ -86,29 +99,38 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             {showEventDropdown && (
-              <div className="absolute left-0 mt-2 w-72 bg-[#0B1B2D] border border-gray-700 rounded-xl shadow-2xl py-2 z-50">
-                <div className="px-3 py-1.5 text-[11px] font-semibold text-gray-400 uppercase tracking-wider border-b border-gray-800">
-                  Matukio Yako (Events)
+              <div className="absolute left-0 mt-2 w-80 bg-[#0B1B2D] border border-gray-700 rounded-xl shadow-2xl py-2 z-50">
+                <div className="px-3 py-1.5 text-[11px] font-semibold text-gray-400 uppercase tracking-wider border-b border-gray-800 flex items-center justify-between">
+                  <span>{user?.systemRole === 'SUPER_ADMIN' ? 'Matukio Yote (Platform Events)' : 'Matukio Yako (Events)'}</span>
+                  {user?.systemRole === 'SUPER_ADMIN' && (
+                    <span className="text-[10px] bg-[#F58220]/20 text-[#F58220] px-2 py-0.5 rounded font-bold">Admin View</span>
+                  )}
                 </div>
-                <div className="max-h-60 overflow-y-auto py-1">
-                  {(events || []).map(evt => (
-                    <button
-                      key={evt.id}
-                      onClick={() => {
-                        onSelectEvent?.(evt.id);
-                        setShowEventDropdown(false);
-                      }}
-                      className={`w-full text-left px-4 py-2.5 text-xs sm:text-sm flex items-center justify-between hover:bg-gray-800/60 transition ${
-                        evt.id === currentEvent?.id ? 'text-[#F58220] font-semibold bg-[#F58220]/5' : 'text-gray-300'
-                      }`}
-                    >
-                      <div>
-                        <p className="font-medium truncate">{evt.name}</p>
-                        <p className="text-[11px] text-gray-400">{evt.eventType} • {evt.date}</p>
-                      </div>
-                      {evt.id === currentEvent?.id && <CheckCircle className="w-4 h-4 text-[#F58220]" />}
-                    </button>
-                  ))}
+                <div className="max-h-64 overflow-y-auto py-1">
+                  {(events || []).map(evt => {
+                    const tenantName = getTenantName(evt.tenantId);
+                    return (
+                      <button
+                        key={evt.id}
+                        onClick={() => {
+                          onSelectEvent?.(evt.id);
+                          setShowEventDropdown(false);
+                        }}
+                        className={`w-full text-left px-4 py-2.5 text-xs sm:text-sm flex items-center justify-between hover:bg-gray-800/60 transition ${
+                          evt.id === currentEvent?.id ? 'text-[#F58220] font-semibold bg-[#F58220]/10' : 'text-gray-300'
+                        }`}
+                      >
+                        <div className="min-w-0 flex-1 pr-2">
+                          <p className="font-medium truncate">{evt.name}</p>
+                          <p className="text-[11px] text-gray-400 truncate">
+                            {user?.systemRole === 'SUPER_ADMIN' && tenantName ? `${tenantName} • ` : ''}
+                            {evt.eventType} • {evt.date}
+                          </p>
+                        </div>
+                        {evt.id === currentEvent?.id && <CheckCircle className="w-4 h-4 text-[#F58220] shrink-0" />}
+                      </button>
+                    );
+                  })}
                 </div>
                 <div className="border-t border-gray-800 pt-1 mt-1 px-2">
                   <button
@@ -126,9 +148,31 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
 
-        {/* Right Nav: SMS Wallet, Notifications, Profile */}
-        <div className="flex items-center gap-3">
-          
+        {/* Right Nav: Theme Toggle, SMS Wallet, Notifications, Profile */}
+        <div className="flex items-center gap-2.5 sm:gap-3">
+
+          {/* Theme Toggle Button */}
+          {onToggleTheme && (
+            <button
+              onClick={onToggleTheme}
+              className="p-2 sm:p-2.5 rounded-xl bg-[#0B1B2D] hover:bg-[#122740] border border-gray-700/80 text-gray-300 hover:text-white transition flex items-center gap-1.5"
+              title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+              aria-label="Toggle Theme"
+            >
+              {theme === 'light' ? (
+                <>
+                  <Moon className="w-4 h-4 text-indigo-400" />
+                  <span className="hidden lg:inline text-xs font-semibold">Dark Mode</span>
+                </>
+              ) : (
+                <>
+                  <Sun className="w-4 h-4 text-amber-400" />
+                  <span className="hidden lg:inline text-xs font-semibold">Light Mode</span>
+                </>
+              )}
+            </button>
+          )}
+
           {/* SMS Wallet Badge */}
           <div className="hidden md:flex items-center gap-2 bg-[#0B1B2D] border border-gray-800 px-3 py-1.5 rounded-xl text-xs">
             <MessageSquare className="w-3.5 h-3.5 text-[#D8AA45]" />
