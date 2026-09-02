@@ -48,11 +48,29 @@ export function calculateContributorStats(
   };
 }
 
-export function formatPhoneNumber(phone: string): string {
-  // Clean phone number or format nicely
-  const cleaned = (phone || '').replace(/\s+/g, '');
+export function normalizePhoneNumber(phone: string): string {
+  if (!phone) return '';
+  let cleaned = phone.trim();
+  if (cleaned.startsWith('+')) {
+    cleaned = cleaned.substring(1);
+  }
+  cleaned = cleaned.replace(/\D/g, '');
+  if (!cleaned) return '';
+
   if (cleaned.startsWith('0')) {
-    return `+255 ${cleaned.slice(1, 4)} ${cleaned.slice(4, 7)} ${cleaned.slice(7)}`;
+    cleaned = '255' + cleaned.substring(1);
+  } else if (!cleaned.startsWith('255') && cleaned.length === 9) {
+    cleaned = '255' + cleaned;
+  }
+
+  return cleaned;
+}
+
+export function formatPhoneNumber(phone: string): string {
+  if (!phone) return '';
+  const cleaned = normalizePhoneNumber(phone);
+  if (cleaned.startsWith('255') && cleaned.length === 12) {
+    return `255 ${cleaned.slice(3, 6)} ${cleaned.slice(6, 9)} ${cleaned.slice(9)}`;
   }
   return cleaned;
 }

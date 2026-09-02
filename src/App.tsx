@@ -55,6 +55,7 @@ import { SyncReportView } from './components/SyncReportView';
 import { ContributorDetailModal } from './components/ContributorDetailModal';
 import { Plus, X, Calendar, Receipt, CheckSquare, ShieldCheck, Briefcase } from 'lucide-react';
 
+import { normalizePhoneNumber } from './utils';
 import { useAuth } from "./lib/AuthContext";
 import { useEvents, useSubcollection } from "./lib/useFirestore";
 import { LoginScreen } from "./components/LoginScreen";
@@ -562,7 +563,7 @@ export default function App() {
                   validRows.forEach(c => {
                     addContributor({
                       name: c.name,
-                      phone: c.phone || '',
+                      phone: normalizePhoneNumber(c.phone || ''),
                       email: c.email || '',
                       category: c.category || 'Mchangiaji Mwema',
                       pledgedAmount: Number(c.pledgedAmount) || 0,
@@ -574,12 +575,13 @@ export default function App() {
                 }}
                 onImportBatch={(newContributors) => {
                   newContributors.forEach(c => {
+                    const normPhone = normalizePhoneNumber(c.phone || '');
                     if (c.id) {
-                      addContributorWithId(c.id, { ...c, tenantId: currentTenantId, eventId: currentEvent.id });
+                      addContributorWithId(c.id, { ...c, phone: normPhone, tenantId: currentTenantId, eventId: currentEvent.id });
                     } else {
                       addContributor({
                         name: c.name,
-                        phone: c.phone || '',
+                        phone: normPhone,
                         email: c.email || '',
                         category: c.category || 'Mchangiaji Mwema',
                         pledgedAmount: Number(c.pledgedAmount) || 0,
@@ -949,16 +951,17 @@ export default function App() {
                 const contributorName = (formData.get('contributorName') as string || '').trim();
                 const amount = Number(formData.get('amount'));
                 const paymentMethod = formData.get('paymentMethod') as PaymentMethod;
-                const phone = (formData.get('phone') as string || '').trim();
+                const rawPhone = (formData.get('phone') as string || '').trim();
+                const phone = normalizePhoneNumber(rawPhone);
 
                 if (!contributorName || !amount) return;
 
                 // Strict lookup check by phone number or normalized name to prevent duplicate creation
-                const cleanInputPhone = phone ? phone.replace(/\s+/g, '').replace(/[-+]/g, '') : '';
+                const cleanInputPhone = phone ? normalizePhoneNumber(phone) : '';
                 const cleanInputName = contributorName.toLowerCase();
 
                 let existingCon = tenantContributors.find(c => {
-                  const cPhone = c.phone ? c.phone.replace(/\s+/g, '').replace(/[-+]/g, '') : '';
+                  const cPhone = c.phone ? normalizePhoneNumber(c.phone) : '';
                   const cName = c.name ? c.name.toLowerCase() : '';
                   const phoneMatch = cleanInputPhone && cPhone && (cPhone === cleanInputPhone || cPhone.includes(cleanInputPhone) || cleanInputPhone.includes(cPhone));
                   const nameMatch = cName === cleanInputName;
@@ -972,7 +975,7 @@ export default function App() {
                     tenantId: currentTenantId,
                     eventId: currentEvent.id,
                     name: contributorName,
-                    phone: phone || '+255 700 000 000',
+                    phone: phone || '255700000000',
                     category: 'Family',
                     pledgedAmount: amount,
                     createdAt: new Date().toISOString()

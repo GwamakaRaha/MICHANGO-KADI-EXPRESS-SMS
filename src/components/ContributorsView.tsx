@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Contributor, Payment, ContributorCategory, EventModel } from '../types';
-import { formatTZS, calculateContributorStats, formatPhoneNumber } from '../utils';
+import { formatTZS, calculateContributorStats, formatPhoneNumber, normalizePhoneNumber } from '../utils';
 import { Search, Plus, Upload, Download, FileSpreadsheet, CheckCircle2, AlertTriangle, ChevronRight, Filter, Phone, Mail, MapPin, X } from 'lucide-react';
 
 interface ContributorsViewProps {
@@ -97,10 +97,10 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
 
   const handlePhoneChange = (phone: string) => {
     setNewPhone(phone);
-    const cleanInput = phone.replace(/\s+/g, '').replace(/[-+]/g, '');
+    const cleanInput = normalizePhoneNumber(phone);
     const exists = contributors.some(c => {
       if (editingContributor && c.id === editingContributor.id) return false;
-      const cPhone = c.phone ? c.phone.replace(/\s+/g, '').replace(/[-+]/g, '') : '';
+      const cPhone = c.phone ? normalizePhoneNumber(c.phone) : '';
       return cleanInput && cPhone && (cPhone === cleanInput || cPhone.includes(cleanInput) || cleanInput.includes(cPhone));
     });
     setDuplicateWarning(exists);
@@ -110,15 +110,15 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
     e.preventDefault();
     if (!newName || !newPhone) return;
 
-    const cleanPhone = newPhone.replace(/\s+/g, '').replace(/[-+]/g, '');
+    const normalizedPhone = normalizePhoneNumber(newPhone);
     const cleanName = newName.trim().toLowerCase();
 
     // Strict validation step to prevent duplicate contributor record for current event
     const duplicateConflict = contributors.find(c => {
       if (editingContributor && c.id === editingContributor.id) return false;
-      const cPhone = c.phone ? c.phone.replace(/\s+/g, '').replace(/[-+]/g, '') : '';
+      const cPhone = c.phone ? normalizePhoneNumber(c.phone) : '';
       const cName = c.name ? c.name.trim().toLowerCase() : '';
-      const phoneMatch = cleanPhone && cPhone && (cPhone === cleanPhone || cPhone.includes(cleanPhone) || cleanPhone.includes(cPhone));
+      const phoneMatch = normalizedPhone && cPhone && (cPhone === normalizedPhone || cPhone.includes(normalizedPhone) || normalizedPhone.includes(cPhone));
       const nameMatch = cleanName && cName && cName === cleanName;
       return phoneMatch || nameMatch;
     });
@@ -134,7 +134,7 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
         props.onUpdateContributor({
           ...editingContributor,
           name: newName,
-          phone: newPhone,
+          phone: normalizedPhone,
           email: newEmail || undefined,
           location: newLocation || undefined,
           category: newCategory,
@@ -145,7 +145,7 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
     } else {
       onAddContributor({
         name: newName,
-        phone: newPhone,
+        phone: normalizedPhone,
         email: newEmail || undefined,
         location: newLocation || undefined,
         category: newCategory,
@@ -173,13 +173,14 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
     const parsed = (lines || []).map((line, idx) => {
       const parts = line.split(',').map(p => p.trim());
       const name = parts[0] || '';
-      const phone = parts[1] || '';
+      const rawPhone = parts[1] || '';
+      const phone = normalizePhoneNumber(rawPhone);
       const pledgedAmount = Number(parts[2]) || 0;
       const paidAmount = Number(parts[3]) || 0;
       const category = (parts[4] as ContributorCategory) || 'Community';
       const notes = parts[5] || '';
 
-      const isDuplicate = contributors.some(c => c.phone.replace(/\s+/g, '') === phone.replace(/\s+/g, ''));
+      const isDuplicate = contributors.some(c => normalizePhoneNumber(c.phone) === phone);
       const isValid = Boolean(name && phone);
       const requiresAttention = !isValid || isDuplicate;
 
@@ -203,7 +204,7 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
   const handleConfirmImport = () => {
     const validRows = (importPreview || []).filter(p => p && p.valid).map(p => ({
       name: p.name,
-      phone: p.phone,
+      phone: normalizePhoneNumber(p.phone),
       category: p.category,
       pledgedAmount: p.pledgedAmount,
       notes: 'Imported via CSV'

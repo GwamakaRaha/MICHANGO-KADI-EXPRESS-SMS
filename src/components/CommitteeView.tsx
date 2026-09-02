@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CommitteeMember, CommitteeRole, EventModel } from '../types';
 import { ShieldUser, Plus, Phone, Mail, CheckCircle2, UserCheck, Shield, Users, Clock, AlertCircle } from 'lucide-react';
+import { normalizePhoneNumber } from '../utils';
 
 interface CommitteeViewProps {
   committee: CommitteeMember[];
@@ -43,7 +44,7 @@ export const CommitteeView: React.FC<CommitteeViewProps> = (props) => {
 
     onAddMember({
       name,
-      phone,
+      phone: normalizePhoneNumber(phone),
       email: email || undefined,
       role,
       responsibilities: responsibilities || 'Kusaidia shughuli za maandalizi ya tukio',
