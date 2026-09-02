@@ -558,9 +558,36 @@ export default function App() {
                   setShowRecordPaymentModal(true);
                 }}
                 onSelectContributor={(con) => setSelectedContributor(con)}
+                onImportContributors={(validRows) => {
+                  validRows.forEach(c => {
+                    addContributor({
+                      name: c.name,
+                      phone: c.phone || '',
+                      email: c.email || '',
+                      category: c.category || 'Mchangiaji Mwema',
+                      pledgedAmount: Number(c.pledgedAmount) || 0,
+                      notes: c.notes || 'Imported via CSV',
+                      tenantId: currentTenantId,
+                      eventId: currentEvent.id
+                    });
+                  });
+                }}
                 onImportBatch={(newContributors) => {
                   newContributors.forEach(c => {
-                    addContributorWithId(c.id, { ...c, tenantId: currentTenantId, eventId: currentEvent.id });
+                    if (c.id) {
+                      addContributorWithId(c.id, { ...c, tenantId: currentTenantId, eventId: currentEvent.id });
+                    } else {
+                      addContributor({
+                        name: c.name,
+                        phone: c.phone || '',
+                        email: c.email || '',
+                        category: c.category || 'Mchangiaji Mwema',
+                        pledgedAmount: Number(c.pledgedAmount) || 0,
+                        notes: c.notes || 'Imported via CSV',
+                        tenantId: currentTenantId,
+                        eventId: currentEvent.id
+                      });
+                    }
                   });
                 }}
               />

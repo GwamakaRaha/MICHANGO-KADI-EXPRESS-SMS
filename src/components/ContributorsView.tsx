@@ -9,10 +9,12 @@ interface ContributorsViewProps {
   currentEvent?: EventModel;
   event?: EventModel;
   onAddContributor: (contributor: Omit<Contributor, 'id' | 'eventId' | 'createdAt'>) => void;
-  onImportContributors: (imported: any[]) => void;
+  onImportContributors?: (imported: any[]) => void;
+  onImportBatch?: (imported: any[]) => void;
   onSelectContributor: (contributor: Contributor) => void;
   onUpdateContributor?: (contributor: Contributor) => void;
   onDeleteContributor?: (id: string) => void;
+  onRecordPaymentClick?: (contributor: Contributor) => void;
 }
 
 export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
@@ -206,7 +208,11 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
       pledgedAmount: p.pledgedAmount,
       notes: 'Imported via CSV'
     }));
-    onImportContributors(validRows);
+    if (onImportContributors) {
+      onImportContributors(validRows);
+    } else if (props.onImportBatch) {
+      props.onImportBatch(validRows);
+    }
     setShowImportModal(false);
     setImportText('');
     setImportPreview([]);
