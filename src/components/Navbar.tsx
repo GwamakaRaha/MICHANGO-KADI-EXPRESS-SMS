@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { EventModel, AppNotification, Tenant } from '../types';
-import { ChevronDown, Plus, Bell, MessageSquare, User, LogOut, CheckCircle, Calendar, Sparkles, Menu, ShieldCheck, Sun, Moon } from 'lucide-react';
+import { ChevronDown, Plus, Bell, MessageSquare, User, LogOut, CheckCircle, Calendar, Sparkles, Menu, ShieldCheck, Sun, Moon, Globe } from 'lucide-react';
+import { useLanguage, Language } from '../lib/LanguageContext';
 
 interface NavbarProps {
   events?: EventModel[];
@@ -44,6 +45,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [showEventDropdown, setShowEventDropdown] = useState(false);
   const [showNotifDropdown, setShowNotifDropdown] = useState(false);
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
+  const [showLangDropdown, setShowLangDropdown] = useState(false);
+
+  const { language, setLanguage } = useLanguage();
 
   const displayUserName = userName || user?.name || 'Mtumiaji';
   const handleCreateEvent = onCreateEventClick || onOpenCreateEvent;
@@ -148,8 +152,63 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
 
-        {/* Right Nav: Theme Toggle, SMS Wallet, Notifications, Profile */}
+        {/* Right Nav: Language Toggle, Theme Toggle, SMS Wallet, Notifications, Profile */}
         <div className="flex items-center gap-2.5 sm:gap-3">
+
+          {/* Language Toggle Dropdown */}
+          <div className="relative">
+            <button
+              onClick={() => {
+                setShowLangDropdown(!showLangDropdown);
+                setShowNotifDropdown(false);
+                setShowProfileDropdown(false);
+                setShowEventDropdown(false);
+              }}
+              className="p-2 sm:px-3 sm:py-2 rounded-xl bg-[#0B1B2D] hover:bg-[#122740] border border-gray-700/80 text-gray-300 hover:text-white transition flex items-center gap-1.5"
+              title="Change Language"
+            >
+              <Globe className="w-4 h-4 text-[#F58220]" />
+              <span className="text-xs font-bold uppercase tracking-wider hidden sm:inline">
+                {language === 'SW' ? 'Swahili' : language === 'EN' ? 'English' : 'Kiswanglish'}
+              </span>
+              <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
+            </button>
+
+            {showLangDropdown && (
+              <div className="absolute right-0 mt-2 w-48 bg-[#0B1B2D] border border-gray-700 rounded-2xl shadow-2xl py-2 z-50">
+                <div className="px-3 py-1.5 border-b border-gray-800 text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+                  Chagua Lugha / Select Language
+                </div>
+                <button
+                  onClick={() => { setLanguage('SW'); setShowLangDropdown(false); }}
+                  className={`w-full text-left px-3 py-2 text-xs font-semibold flex items-center justify-between transition ${
+                    language === 'SW' ? 'bg-[#F58220]/20 text-[#F58220]' : 'text-gray-300 hover:bg-gray-800/60'
+                  }`}
+                >
+                  <span className="flex items-center gap-2">🇹🇿 Kiswahili</span>
+                  {language === 'SW' && <CheckCircle className="w-3.5 h-3.5 text-[#F58220]" />}
+                </button>
+                <button
+                  onClick={() => { setLanguage('EN'); setShowLangDropdown(false); }}
+                  className={`w-full text-left px-3 py-2 text-xs font-semibold flex items-center justify-between transition ${
+                    language === 'EN' ? 'bg-[#F58220]/20 text-[#F58220]' : 'text-gray-300 hover:bg-gray-800/60'
+                  }`}
+                >
+                  <span className="flex items-center gap-2">🇬🇧 English</span>
+                  {language === 'EN' && <CheckCircle className="w-3.5 h-3.5 text-[#F58220]" />}
+                </button>
+                <button
+                  onClick={() => { setLanguage('KISWANGLISH'); setShowLangDropdown(false); }}
+                  className={`w-full text-left px-3 py-2 text-xs font-semibold flex items-center justify-between transition ${
+                    language === 'KISWANGLISH' ? 'bg-[#F58220]/20 text-[#F58220]' : 'text-gray-300 hover:bg-gray-800/60'
+                  }`}
+                >
+                  <span className="flex items-center gap-2">🇹🇿 Kiswanglish</span>
+                  {language === 'KISWANGLISH' && <CheckCircle className="w-3.5 h-3.5 text-[#F58220]" />}
+                </button>
+              </div>
+            )}
+          </div>
 
           {/* Theme Toggle Button */}
           {onToggleTheme && (

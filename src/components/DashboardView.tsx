@@ -1,6 +1,7 @@
 import React from 'react';
 import { EventModel, Contributor, Payment, Task, Meeting, AppNotification } from '../types';
 import { formatTZS, calculateContributorStats } from '../utils';
+import { useLanguage } from '../lib/LanguageContext';
 import { 
   Users, 
   HandCoins, 
@@ -49,6 +50,7 @@ export const DashboardView: React.FC<DashboardViewProps> = (props) => {
   const onOpenRecordPayment = props.onOpenRecordPayment || (() => {});
   const onOpenAddTask = props.onOpenAddTask || (() => onNavigate('tasks'));
   const onOpenScheduleMeeting = props.onOpenScheduleMeeting || (() => onNavigate('meetings'));
+  const { t } = useLanguage();
 
   const contributors = props.contributors || [];
   const payments = props.payments || [];
@@ -306,7 +308,7 @@ export const DashboardView: React.FC<DashboardViewProps> = (props) => {
             </div>
             <div>
               <h3 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-                <Activity className="w-4 h-4 text-[#F58220]" /> Shughuli za Hivi Karibuni (Recent Activity)
+                <Activity className="w-4 h-4 text-[#F58220]" /> {t('recentActivity', 'Shughuli za Hivi Karibuni')}
               </h3>
               <p className="text-[11px] text-gray-400">Live feed ya vitendo 5 vya mwisho vya kifedha (malipo & ahadi)</p>
             </div>
@@ -402,15 +404,15 @@ export const DashboardView: React.FC<DashboardViewProps> = (props) => {
             {/* Metrics Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 pt-4 border-t border-gray-800">
               <div className="bg-[#07111F] p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-gray-800/80 flex flex-col justify-between">
-                <span className="text-[10px] sm:text-xs text-gray-400 block">Zilizokusanywa</span>
+                <span className="text-[10px] sm:text-xs text-gray-400 block">{t('totalCollected', 'Zilizokusanywa')}</span>
                 <p className="text-sm sm:text-base lg:text-xl font-extrabold text-emerald-400 mt-1 font-mono break-all">{formatTZS(totalCollected)}</p>
               </div>
               <div className="bg-[#07111F] p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-gray-800/80 flex flex-col justify-between">
-                <span className="text-[10px] sm:text-xs text-gray-400 block">Ahadi Zote</span>
+                <span className="text-[10px] sm:text-xs text-gray-400 block">{t('totalPledged', 'Ahadi Zote')}</span>
                 <p className="text-sm sm:text-base lg:text-xl font-extrabold text-white mt-1 font-mono break-all">{formatTZS(totalPledged)}</p>
               </div>
               <div className="bg-[#07111F] p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-gray-800/80 flex flex-col justify-between">
-                <span className="text-[10px] sm:text-xs text-gray-400 block">Salio la Ahadi</span>
+                <span className="text-[10px] sm:text-xs text-gray-400 block">{t('outstanding', 'Salio la Ahadi')}</span>
                 <p className="text-sm sm:text-base lg:text-xl font-extrabold text-amber-400 mt-1 font-mono break-all">{formatTZS(outstanding)}</p>
               </div>
               <div className="bg-[#07111F] p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-gray-800/80 flex flex-col justify-between">

@@ -39,7 +39,7 @@ export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
   const [quickTemplate, setQuickTemplate] = useState<string>('Balance reminder');
   const [campaignTitle, setCampaignTitle] = useState<string>('Kikumbusho cha Salio la Ahadi');
   const [template, setTemplate] = useState<string>(
-    'Habari {jina}, tunakukumbusha kuhusu ahadi yako ya {ahadi} kwa {tukio}. Umeshalipa {zilizolipwa}, salio ni {salio}. Asante.'
+    'Habari {jina}, hii ni taarifa ya mchango wako kwa ajili ya {tukio}. Ahadi yako: {ahadi}, Umeshalipa: {zilizolipwa}, Salio linalodaiwa: {salio}. Tunaomba kuendelea na malipo. Asante!'
   );
   const [showSuccessToast, setShowSuccessToast] = useState(false);
   const [toastMessage, setToastMessage] = useState<string>('Kampeni ya SMS imetumwa kwa mafanikio!');
@@ -53,56 +53,63 @@ export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
   const [newTemplateLabel, setNewTemplateLabel] = useState('');
   const [newTemplateTitle, setNewTemplateTitle] = useState('');
 
-  // Default Presets
+  // Default Presets with clear Event Name & Payment Details
   const defaultTemplates: CustomSmsTemplate[] = [
     {
       id: 'tpl-balance',
       key: 'Balance reminder',
-      label: 'Balance Reminder',
+      label: 'Balance Reminder (Salio)',
       title: 'Kikumbusho cha Salio la Ahadi',
-      text: 'Habari {jina}, tunakukumbusha kuhusu ahadi yako ya {ahadi} kwa {tukio}. Umeshalipa {zilizolipwa}, salio ni {salio}. Asante.'
+      text: 'Habari {jina}, hii ni taarifa ya mchango wako kwa ajili ya {tukio}. Ahadi yako: {ahadi}, Umeshalipa: {zilizolipwa}, Salio linalodaiwa: {salio}. Tunaomba kuendelea na malipo. Asante!'
     },
     {
-      id: 'tpl-[#F58220]-pay',
-      key: 'Thank you for payment',
-      label: 'Thank You for Payment',
+      id: 'tpl-pay-confirm',
+      key: 'Payment confirmation',
+      label: 'Payment Confirmation',
       title: 'Shukrani za Malipo (Risiti)',
-      text: 'Habari {jina}, tumepokea malipo yako ya {zilizolipwa} kwa {tukio}. Salio lako lililosalia ni {salio}. Mungu akubariki sana!'
-    },
-    {
-      id: 'tpl-meeting',
-      key: 'Meeting reminder',
-      label: 'Meeting Reminder',
-      title: 'Kikumbusho cha Mkutano wa Kamati',
-      text: 'Habari {jina}, tunapenda kukukumbusha kuhusu mkutano wetu wa {tukio} utakaofanyika tarehe {tarehe}. Kuhudhuria kwako ni muhimu sana.'
+      text: 'Habari {jina}, tumepokea malipo yako kwa ajili ya {tukio}. Ahadi yako: {ahadi}, Jumla uliyolipa: {zilizolipwa}, Salio lililosalia: {salio}. Ahsante na Mungu akubariki!'
     },
     {
       id: 'tpl-pledge-confirm',
       key: 'Pledge confirmation',
       label: 'Pledge Confirmation',
       title: 'Uhakiki wa Ahadi Mpya',
-      text: 'Habari {jina}, ahsante sana kwa kuweka ahadi ya {ahadi} kwa ajili ya {tukio}. Tunathamini sana mchango wako!'
+      text: 'Habari {jina}, ahsante sana kwa kuweka ahadi ya {ahadi} kwa ajili ya {tukio}. Zilizolipwa: {zilizolipwa}, Salio: {salio}. Tunathamini sana ushirikiano wako!'
     },
     {
       id: 'tpl-pledge-rem',
       key: 'Pledge reminder',
       label: 'Pledge Reminder',
       title: 'Kikumbusho cha Ahadi',
-      text: 'Habari {jina}, tunakukumbusha kuhusu ahadi yako ya {ahadi} kwa {tukio}. Tunaomba kuanza malipo taratibu. Asante.'
+      text: 'Habari {jina}, tunakukumbusha mchango wako kwa ajili ya {tukio}. Ahadi yako: {ahadi}, Umeshalipa: {zilizolipwa}, Salio: {salio}. Tunaomba kuanza au kuendelea na malipo. Asante!'
     },
     {
       id: 'tpl-deadline',
       key: 'Deadline reminder',
       label: 'Deadline Reminder',
       title: 'Kikumbusho cha Tarehe ya Mwisho',
-      text: 'Habari {jina}, tarehe ya mwisho ya ukamilishaji wa michango ya {tukio} inakaribia ({tarehe}). Salio lako ni {salio}. Tafadhali kamilisha mapema.'
+      text: 'Habari {jina}, tarehe ya mwisho ya ukamilishaji wa michango ya {tukio} ni {deadline}. Ahadi yako: {ahadi}, Umeshalipa: {zilizolipwa}, Salio: {salio}. Tafadhali kamilisha mapema.'
+    },
+    {
+      id: 'tpl-meeting',
+      key: 'Meeting reminder',
+      label: 'Meeting Reminder',
+      title: 'Kikumbusho cha Mkutano wa Kamati',
+      text: 'Habari {jina}, tunakualika kwenye mkutano wa maandalizi ya {tukio} tarehe {tarehe}. Taarifa ya mchango: Ahadi: {ahadi}, Umeshalipa: {zilizolipwa}, Salio: {salio}. Kuhudhuria kwako ni muhimu.'
     },
     {
       id: 'tpl-thankyou',
       key: 'Thank you',
-      label: 'Thank You (Shukrani Kuu)',
+      label: 'Thank You (Shukrani)',
       title: 'Shukrani za Mchango na Ukamilishaji',
-      text: 'Habari {jina}, kamati ya {tukio} inakushukuru sana kwa mchango wako mkubwa wa {zilizolipwa}. Mungu akubariki na kukulipa kwa wema wako!'
+      text: 'Habari {jina}, Kamati ya {tukio} inakushukuru sana kwa mchango wako! Ahadi yako: {ahadi}, Jumla uliyolipa: {zilizolipwa}, Salio: {salio}. Mungu akubariki sana!'
+    },
+    {
+      id: 'tpl-custom',
+      key: 'Custom message',
+      label: 'Ujumbe Maalum (Custom)',
+      title: 'Taarifa Maalum kutoka Kamati',
+      text: 'Habari {jina}, taarifa kutoka Kamati ya {tukio}: Ahadi yako ni {ahadi}, Umeshalipa: {zilizolipwa}, Salio: {salio}. Kwa maelezo zaidi tafadhali wasiliana na viongozi.'
     }
   ];
 
@@ -208,55 +215,9 @@ export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
     }
   };
 
-  // Quick templates presets
-  const templatesList: { key: string; label: string; title: string; text: string }[] = [
-    {
-      key: 'Pledge reminder',
-      label: 'Pledge Reminder',
-      title: 'Kikumbusho cha Ahadi',
-      text: 'Habari {jina}, tunakukumbusha kuhusu ahadi yako ya {ahadi} kwa {tukio}. Tunaomba kuanza malipo. Asante.'
-    },
-    {
-      key: 'Balance reminder',
-      label: 'Balance Reminder (Salio)',
-      title: 'Kikumbusho cha Salio la Ahadi',
-      text: 'Habari {jina}, tunakukumbusha kuhusu ahadi yako ya {ahadi} kwa {tukio}. Umeshalipa {zilizolipwa}, salio ni {salio}. Asante.'
-    },
-    {
-      key: 'Payment confirmation',
-      label: 'Payment Confirmation',
-      title: 'Uhakiki wa Malipo',
-      text: 'Habari {jina}, tumepokea malipo yako ya hivi punde kwa {tukio}. Salio lako lililosalia ni {salio}. Mungu akubariki!'
-    },
-    {
-      key: 'Pledge confirmation',
-      label: 'Pledge Confirmation',
-      title: 'Uhakiki wa Ahadi',
-      text: 'Habari {jina}, ahsante sana kwa kuweka ahadi ya {ahadi} kwa {tukio}. Tunashukuru kwa ushirikiano wako.'
-    },
-    {
-      key: 'Deadline reminder',
-      label: 'Deadline Reminder',
-      title: 'Kikumbusho cha Tarehe ya Mwisho',
-      text: 'Habari {jina}, tarehe ya mwisho ya ukamilishaji wa michango ya {tukio} inakaribia. Salio lako ni {salio}. Tafadhali kamilisha mapema.'
-    },
-    {
-      key: 'Thank you',
-      label: 'Thank You (Shukrani)',
-      title: 'Shukrani za Mchango',
-      text: 'Habari {jina}, kamati ya {tukio} inakushukuru sana kwa mchango na ushirikiano wako mkubwa. Mungu akubariki!'
-    },
-    {
-      key: 'Custom message',
-      label: 'Ujumbe Maalum (Custom)',
-      title: 'Taarifa Maalum kutoka Kamati',
-      text: 'Habari {jina}, kuna taarifa muhimu kuhusu maandalizi ya {tukio}. Tafadhali fuatilia au wasiliana na viongozi.'
-    },
-  ];
-
-  const handleTemplateChange = (key: string) => {
-    setQuickTemplate(key);
-    const found = templatesList.find(t => t.key === key);
+  const handleTemplateChange = (keyOrId: string) => {
+    setQuickTemplate(keyOrId);
+    const found = allTemplates.find(t => t.key === keyOrId || t.id === keyOrId);
     if (found) {
       setTemplate(found.text);
       setCampaignTitle(found.title);
@@ -613,11 +574,11 @@ export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
               <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-2.5">
                 {[
                   { tag: '{jina}', label: 'Jina' },
+                  { tag: '{tukio}', label: 'Jina la Tukio' },
                   { tag: '{ahadi}', label: 'Ahadi' },
                   { tag: '{zilizolipwa}', label: 'Zilizolipwa' },
                   { tag: '{salio}', label: 'Salio' },
-                  { tag: '{tukio}', label: 'Tukio' },
-                  { tag: '{tarehe}', label: 'Tarehe' },
+                  { tag: '{tarehe}', label: 'Tarehe ya Tukio' },
                   { tag: '{deadline}', label: 'Mwisho' }
                 ].map(v => (
                   <button

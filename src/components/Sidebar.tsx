@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLanguage } from '../lib/LanguageContext';
 import { 
   LayoutDashboard, 
   Users, 
@@ -87,27 +88,29 @@ export const Sidebar: React.FC<SidebarProps> = ({
     onCloseMobile?.();
   };
 
+  const { t } = useLanguage();
+
   const handleToggleUserMode = (mode: 'TENANT' | 'SUPER_ADMIN') => {
     if (onToggleUserMode) onToggleUserMode(mode);
     else if (setUserMode) setUserMode(mode);
   };
   const tenantMenuItems: { id: ActiveTab; label: string; icon: React.ReactNode; badge?: string }[] = [
-    { id: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard className="w-4 h-4" /> },
-    { id: 'contributors', label: 'Wachangiaji', icon: <Users className="w-4 h-4" /> },
-    { id: 'pledges', label: 'Ahadi (Pledges)', icon: <HandCoins className="w-4 h-4" /> },
-    { id: 'payments', label: 'Malipo (Payments)', icon: <Receipt className="w-4 h-4" /> },
-    { id: 'progress', label: 'Maendeleo & WhatsApp', icon: <TrendingUp className="w-4 h-4" />, badge: 'Moto' },
-    { id: 'sms', label: 'Ujumbe (SMS Center)', icon: <MessageSquare className="w-4 h-4" /> },
-    { id: 'committee', label: 'Kamati (Committee)', icon: <ShieldUser className="w-4 h-4" /> },
-    { id: 'meetings', label: 'Mikutano & Dakika', icon: <Calendar className="w-4 h-4" /> },
-    { id: 'tasks', label: 'Majukumu (Tasks)', icon: <CheckSquare className="w-4 h-4" /> },
-    { id: 'calendar', label: 'Kalenda ya Tukio', icon: <Calendar className="w-4 h-4 text-[#D8AA45]" /> },
-    { id: 'budget', label: 'Bajeti ya Tukio', icon: <PieChart className="w-4 h-4" /> },
-    { id: 'announcements', label: 'Matangazo', icon: <Megaphone className="w-4 h-4" /> },
-    { id: 'reports', label: 'Ripoti (Reports)', icon: <FileText className="w-4 h-4" /> },
-    { id: 'audit', label: 'Kumbukumbu (Audit)', icon: <History className="w-4 h-4" /> },
-    { id: 'settings', label: 'Mipangilio', icon: <Settings className="w-4 h-4" /> },
-    { id: 'kadi-express', label: 'Kadi Express (Invitations)', icon: <ExternalLink className="w-4 h-4 text-[#D8AA45]" /> },
+    { id: 'dashboard', label: t('dashboard', 'Dashboard'), icon: <LayoutDashboard className="w-4 h-4" /> },
+    { id: 'contributors', label: t('contributors', 'Wachangiaji'), icon: <Users className="w-4 h-4" /> },
+    { id: 'pledges', label: t('pledges', 'Ahadi (Pledges)'), icon: <HandCoins className="w-4 h-4" /> },
+    { id: 'payments', label: t('payments', 'Malipo (Payments)'), icon: <Receipt className="w-4 h-4" /> },
+    { id: 'progress', label: t('progress', 'Maendeleo & WhatsApp'), icon: <TrendingUp className="w-4 h-4" />, badge: 'Moto' },
+    { id: 'sms', label: t('sms', 'Ujumbe (SMS Center)'), icon: <MessageSquare className="w-4 h-4" /> },
+    { id: 'committee', label: t('committee', 'Kamati (Committee)'), icon: <ShieldUser className="w-4 h-4" /> },
+    { id: 'meetings', label: t('meetings', 'Mikutano & Dakika'), icon: <Calendar className="w-4 h-4" /> },
+    { id: 'tasks', label: t('tasks', 'Majukumu (Tasks)'), icon: <CheckSquare className="w-4 h-4" /> },
+    { id: 'calendar', label: t('calendar', 'Kalenda ya Tukio'), icon: <Calendar className="w-4 h-4 text-[#D8AA45]" /> },
+    { id: 'budget', label: t('budget', 'Bajeti ya Tukio'), icon: <PieChart className="w-4 h-4" /> },
+    { id: 'announcements', label: t('announcements', 'Matangazo'), icon: <Megaphone className="w-4 h-4" /> },
+    { id: 'reports', label: t('reports', 'Ripoti (Reports)'), icon: <FileText className="w-4 h-4" /> },
+    { id: 'audit', label: t('audit', 'Kumbukumbu (Audit)'), icon: <History className="w-4 h-4" /> },
+    { id: 'settings', label: t('settings', 'Mipangilio'), icon: <Settings className="w-4 h-4" /> },
+    { id: 'kadi-express', label: t('kadiExpress', 'Kadi Express (Invitations)'), icon: <ExternalLink className="w-4 h-4 text-[#D8AA45]" /> },
   ];
 
   const superAdminMenuItems: { id: SuperAdminTab; label: string; icon: React.ReactNode }[] = [

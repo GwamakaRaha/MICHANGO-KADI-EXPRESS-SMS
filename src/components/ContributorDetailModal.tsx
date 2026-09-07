@@ -25,7 +25,7 @@ export const ContributorDetailModal: React.FC<ContributorDetailModalProps> = ({
   const contributorPayments = (payments || []).filter(p => p.contributorId === contributor.id);
 
   const handleWhatsAppShare = () => {
-    const text = `Habari ${contributor?.name || 'Mchangiaji'}, tunakukumbusha kuhusu ahadi yako ya TSh ${((contributor?.pledgedAmount) ?? 0).toLocaleString()} kwa ${currentEvent?.name || 'Tukio'}. Umeshalipa TSh ${((stats.totalPaid) ?? 0).toLocaleString()}, salio ni TSh ${((stats.balance) ?? 0).toLocaleString()}. Asante sana! 🙏`;
+    const text = `Habari ${contributor?.name || 'Mchangiaji'}, hii ni taarifa ya mchango wako kwa ajili ya ${currentEvent?.name || 'Tukio'}.\n\n• Ahadi yako: TSh ${((contributor?.pledgedAmount) ?? 0).toLocaleString()}\n• Umeshalipa: TSh ${((stats.totalPaid) ?? 0).toLocaleString()}\n• Salio lililosalia: TSh ${((stats.balance) ?? 0).toLocaleString()}\n\nAhsante sana kwa ushirikiano wako! 🙏`;
     const url = `https://wa.me/${contributor.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank');
   };

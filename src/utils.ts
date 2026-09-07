@@ -105,10 +105,10 @@ export function replaceSmsVariables(
 
   const replacements: [RegExp, string][] = [
     [/\{{1,2}\s*(name|jina|jina_la_mchangiaji|mchangiaji)\s*\}{1,2}/gi, nameVal],
-    [/\{{1,2}\s*(event_name|event|tukio|jina_la_tukio)\s*\}{1,2}/gi, eventNameVal],
+    [/\{{1,2}\s*(event_name|event|tukio|jina_la_tukio|tukio_la)\s*\}{1,2}/gi, eventNameVal],
     [/\{{1,2}\s*(amount|pledged_amount|pledge|ahadi|kiasi_cha_ahadi|kiasi)\s*\}{1,2}/gi, pledgedVal],
-    [/\{{1,2}\s*(paid_amount|paid|zilizolipwa|malipo|mchango_uliolipwa)\s*\}{1,2}/gi, paidVal],
-    [/\{{1,2}\s*(balance|salio|salio_lililosalia)\s*\}{1,2}/gi, balanceVal],
+    [/\{{1,2}\s*(paid_amount|paid|zilizolipwa|malipo|mchango_uliolipwa|uliyolipa|zilizolipwa_zote)\s*\}{1,2}/gi, paidVal],
+    [/\{{1,2}\s*(balance|salio|salio_lililosalia|salio_linalodaiwa)\s*\}{1,2}/gi, balanceVal],
     [/\{{1,2}\s*(event_date|date|tarehe|tarehe_ya_tukio)\s*\}{1,2}/gi, dateVal],
     [/\{{1,2}\s*(deadline|tarehe_ya_mwisho|mwisho)\s*\}{1,2}/gi, deadlineVal],
     [/\{{1,2}\s*(phone|simu|namba_ya_simu)\s*\}{1,2}/gi, phoneVal],
