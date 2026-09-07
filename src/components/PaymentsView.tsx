@@ -18,7 +18,8 @@ import {
   X, 
   Check, 
   FileText,
-  Filter
+  Filter,
+  Trash2
 } from 'lucide-react';
 
 interface PaymentsViewProps {
@@ -64,6 +65,7 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
     onImportPayments,
     isOpenRecordModal = false,
     onCloseRecordModal,
+    onDeletePayment,
   } = props;
 
   const [showModal, setShowModal] = useState(isOpenRecordModal);
@@ -488,6 +490,15 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
                           >
                             <Share2 className="w-3.5 h-3.5" /> Shiriki Risiti
                           </button>
+                          {onDeletePayment && (
+                            <button
+                              onClick={() => onDeletePayment(pay.id)}
+                              className="p-2 rounded-lg bg-[#07111F] text-gray-400 hover:text-white hover:bg-red-600 transition"
+                              title="Futa Malipo"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          )}
                         </div>
                       </td>
                     </tr>

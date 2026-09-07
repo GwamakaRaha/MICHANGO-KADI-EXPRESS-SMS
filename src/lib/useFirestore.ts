@@ -92,8 +92,8 @@ export function useSubcollection<T>(collectionName: string, eventId?: string | n
   }, [user, activeTenantId, activeEventId, collectionName, isSuperAdmin]);
 
   const add = async (item: Omit<T, 'id'> | any) => {
-    const targetEventId = item?.eventId || (activeEventId !== 'ALL' ? activeEventId : null);
-    if (!targetEventId) throw new Error("Tukio halijachaguliwa");
+    const targetEventId = item?.eventId || (activeEventId && activeEventId !== 'ALL' ? activeEventId : null);
+    if (!targetEventId) throw new Error("Tukio halijachaguliwa kuongeza data");
     const collectionPath = `events/${targetEventId}/${collectionName}`;
     try {
       if (item && (item as any).id) {
@@ -117,8 +117,9 @@ export function useSubcollection<T>(collectionName: string, eventId?: string | n
   };
 
   const addWithId = async (id: string, item: Omit<T, 'id'> | any, eventIdOverride?: string) => {
-    const targetEventId = eventIdOverride || (item as any)?.eventId || (activeEventId !== 'ALL' ? activeEventId : null);
-    if (!targetEventId) throw new Error("Tukio halijachaguliwa");
+    const existingItem = (data || []).find((d: any) => d.id === id || d._id === id) as any;
+    const targetEventId = eventIdOverride || (item as any)?.eventId || existingItem?.eventId || (activeEventId && activeEventId !== 'ALL' ? activeEventId : null);
+    if (!targetEventId) throw new Error("Tukio halijachaguliwa kuweka data");
     const docPath = `events/${targetEventId}/${collectionName}/${id}`;
     try {
       const docRef = doc(db, 'events', targetEventId, collectionName, id);
@@ -136,7 +137,8 @@ export function useSubcollection<T>(collectionName: string, eventId?: string | n
   };
 
   const update = async (id: string, item: Partial<T> | any, eventIdOverride?: string) => {
-    const targetEventId = eventIdOverride || (item as any)?.eventId || (activeEventId !== 'ALL' ? activeEventId : null);
+    const existingItem = (data || []).find((d: any) => d.id === id || d._id === id) as any;
+    const targetEventId = eventIdOverride || (item as any)?.eventId || existingItem?.eventId || (activeEventId && activeEventId !== 'ALL' ? activeEventId : null);
     if (!targetEventId) throw new Error("Tukio halijachaguliwa kuweka mabadiliko");
     const docPath = `events/${targetEventId}/${collectionName}/${id}`;
     try {
@@ -153,15 +155,22 @@ export function useSubcollection<T>(collectionName: string, eventId?: string | n
   };
 
   const remove = async (id: string, eventIdOverride?: string) => {
-    const targetEventId = eventIdOverride || (activeEventId !== 'ALL' ? activeEventId : null);
-    if (!targetEventId) throw new Error("Tukio halijachaguliwa kufuta data");
+    const existingItem = (data || []).find((d: any) => d.id === id || d._id === id) as any;
+    const targetEventId = eventIdOverride || existingItem?.eventId || (activeEventId && activeEventId !== 'ALL' ? activeEventId : null);
+
+    // Optimistically update local data state
+    setData(prev => prev.filter((item: any) => item.id !== id && item._id !== id));
+
+    if (!targetEventId) {
+      console.warn("Target event ID missing for subcollection delete, cleaned up local item:", id);
+      return;
+    }
     const docPath = `events/${targetEventId}/${collectionName}/${id}`;
     try {
       const docRef = doc(db, 'events', targetEventId, collectionName, id);
       await deleteDoc(docRef);
     } catch (error) {
-      handleFirestoreError(error, OperationType.DELETE, docPath);
-      throw error;
+      console.warn(`Firestore delete warning for ${docPath}:`, error);
     }
   };
 
