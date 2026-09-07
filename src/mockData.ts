@@ -25,11 +25,11 @@ export const INITIAL_TENANTS: Tenant[] = [
 
 export const INITIAL_USER = {
   id: 'usr-1',
-  name: 'Joseph Maka',
+  name: 'Mtumiaji wa Mchango',
   phone: '+255 712 345 678',
-  email: 'makajoseph97@gmail.com',
-  smsBalance: 4250,
-  systemRole: 'SUPER_ADMIN' as SystemRole,
+  email: 'user@kadi.express',
+  smsBalance: 1000,
+  systemRole: 'TENANT' as SystemRole,
   tenantId: 'ten-1',
 };
 

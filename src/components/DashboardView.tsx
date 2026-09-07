@@ -17,7 +17,8 @@ import {
   CheckCircle2, 
   AlertCircle,
   Activity,
-  Zap
+  Zap,
+  Award
 } from 'lucide-react';
 
 interface DashboardViewProps {
@@ -216,6 +217,16 @@ export const DashboardView: React.FC<DashboardViewProps> = (props) => {
               <MessageSquare className="w-4 h-4" />
             </div>
             <span className="text-[11px] sm:text-xs font-semibold text-white leading-tight">Tuma SMS</span>
+          </button>
+
+          <button
+            onClick={() => onNavigate('honor-roll')}
+            className="bg-[#07111F] hover:bg-gray-800/80 active:scale-95 border border-amber-500/30 p-3 sm:p-3.5 rounded-xl sm:rounded-2xl text-left transition flex flex-col justify-between min-h-[64px] sm:min-h-[72px] group"
+          >
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-amber-500/15 flex items-center justify-center text-amber-400 mb-2 group-hover:scale-105 transition shrink-0">
+              <Award className="w-4 h-4 text-[#D8AA45]" />
+            </div>
+            <span className="text-[11px] sm:text-xs font-semibold text-amber-300 leading-tight">Ukuta wa Heshima</span>
           </button>
 
           <button

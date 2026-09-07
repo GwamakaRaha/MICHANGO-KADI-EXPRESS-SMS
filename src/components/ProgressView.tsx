@@ -8,6 +8,7 @@ interface ProgressViewProps {
   event?: EventModel;
   contributors: Contributor[];
   payments: Payment[];
+  onNavigateToHonorRoll?: () => void;
 }
 
 type UpdatePreset = 'progress' | 'collection' | 'target' | 'appreciation' | 'reminder' | 'deadline' | 'milestone' | 'announcement';
@@ -98,9 +99,20 @@ export const ProgressView: React.FC<ProgressViewProps> = (props) => {
 
   return (
     <div className="space-y-8 pb-12">
-      <div>
-        <h1 className="text-2xl font-extrabold text-white">Maendeleo & WhatsApp (Progress Center)</h1>
-        <p className="text-xs text-gray-400 mt-1">Fuatilia lengo la tukio na ushiriki taarifa za maendeleo kupitia WhatsApp au Kadi za Picha.</p>
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-extrabold text-white">Maendeleo & WhatsApp (Progress Center)</h1>
+          <p className="text-xs text-gray-400 mt-1">Fuatilia lengo la tukio na ushiriki taarifa za maendeleo kupitia WhatsApp au Kadi za Picha.</p>
+        </div>
+
+        {props.onNavigateToHonorRoll && (
+          <button
+            onClick={props.onNavigateToHonorRoll}
+            className="inline-flex items-center gap-2.5 px-5 py-3 bg-gradient-to-r from-amber-600 to-[#D8AA45] hover:from-amber-500 hover:to-amber-400 text-black font-extrabold text-xs sm:text-sm rounded-2xl shadow-xl shadow-amber-950/40 transition shrink-0"
+          >
+            <Award className="w-5 h-5 fill-black" /> Ukuta wa Heshima (Wall of Honor) 🏆
+          </button>
+        )}
       </div>
 
       {/* Progress Cards */}

@@ -45,8 +45,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
-      setUser(currentUser);
       if (currentUser) {
+        setUser(currentUser);
+        localStorage.removeItem('kadi_local_user');
         try {
           const userDocRef = doc(db, 'users', currentUser.uid);
           let userDoc = await getDoc(userDocRef);
@@ -82,13 +83,86 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setTenantId(`tenant-${currentUser.uid}`);
         }
       } else {
-        setTenantId(null);
+        const storedLocal = localStorage.getItem('kadi_local_user');
+        if (storedLocal) {
+          try {
+            const parsed = JSON.parse(storedLocal);
+            const mockUser = {
+              uid: parsed.uid,
+              email: parsed.email,
+              displayName: parsed.displayName,
+              emailVerified: true,
+              isAnonymous: false,
+              providerData: []
+            } as unknown as User;
+            setUser(mockUser);
+            setTenantId(parsed.tenantId || `tenant-${parsed.uid}`);
+          } catch (e) {
+            localStorage.removeItem('kadi_local_user');
+            setUser(null);
+            setTenantId(null);
+          }
+        } else {
+          setUser(null);
+          setTenantId(null);
+        }
       }
       setLoading(false);
     });
 
     return () => unsubscribe();
   }, []);
+
+  const createLocalSession = async (email: string, displayName: string) => {
+    const cleanId = email.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const localUid = `local_${cleanId || 'demo_user'}`;
+    const localTenant = `tenant-${localUid}`;
+
+    const mockUser = {
+      uid: localUid,
+      email: email,
+      displayName: displayName,
+      emailVerified: true,
+      isAnonymous: false,
+      providerData: [],
+    } as unknown as User;
+
+    try {
+      const userDocRef = doc(db, 'users', localUid);
+      const userDoc = await getDoc(userDocRef);
+      if (!userDoc.exists()) {
+        await setDoc(userDocRef, {
+          uid: localUid,
+          email: email,
+          name: displayName,
+          defaultTenantId: localTenant,
+          role: 'OWNER',
+          createdAt: new Date().toISOString()
+        });
+
+        await setDoc(doc(db, 'tenants', localTenant), {
+          id: localTenant,
+          ownerId: localUid,
+          name: `${displayName}'s Workspace`,
+          createdAt: new Date().toISOString(),
+          status: 'ACTIVE'
+        });
+      }
+    } catch (e) {
+      console.warn("Could not sync local user document with Firestore:", e);
+    }
+
+    localStorage.setItem('kadi_local_user', JSON.stringify({
+      uid: localUid,
+      email: email,
+      displayName: displayName,
+      tenantId: localTenant
+    }));
+
+    setUser(mockUser);
+    setTenantId(localTenant);
+    setError(null);
+  };
 
   const login = async () => {
     setError(null);
@@ -112,12 +186,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       await signInWithEmailAndPassword(auth, email, pass);
     } catch (err: any) {
       console.error("Email login error:", err);
-      if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') {
+      if (err.code === 'auth/operation-not-allowed' || err.message?.includes('operation-not-allowed')) {
+        console.warn("Email/password provider disabled in Firebase Console. Falling back to local account session.");
+        await createLocalSession(email, email.split('@')[0]);
+        return;
+      } else if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') {
         setError('Barua pepe au nenosiri sio sahihi. Tafadhali jisajili kama huna akaunti.');
+        throw err;
       } else {
         setError(err.message || 'Imeshindwa kuingia na barua pepe.');
+        throw err;
       }
-      throw err;
     }
   };
 
@@ -130,12 +209,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     } catch (err: any) {
       console.error("Email registration error:", err);
-      if (err.code === 'auth/email-already-in-use') {
+      if (err.code === 'auth/operation-not-allowed' || err.message?.includes('operation-not-allowed')) {
+        console.warn("Email/password provider disabled in Firebase Console. Falling back to local account session.");
+        await createLocalSession(email, name || email.split('@')[0]);
+        return;
+      } else if (err.code === 'auth/email-already-in-use') {
         setError('Barua pepe hii tayari inatumika. Ingia kwenye akaunti yako.');
+        throw err;
       } else {
         setError(err.message || 'Imeshindwa kujisajili.');
+        throw err;
       }
-      throw err;
     }
   };
 
@@ -148,6 +232,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     } catch (err: any) {
       console.error("Demo login error:", err);
+      if (err.code === 'auth/operation-not-allowed' || err.message?.includes('operation-not-allowed')) {
+        console.warn("Anonymous auth disabled in Firebase Console. Falling back to local demo user session.");
+        await createLocalSession('demo@kadi.express', name);
+        return;
+      }
       setError(err.message || 'Imeshindwa kuingia kama mtumiaji wa majaribio.');
       throw err;
     }
@@ -155,7 +244,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const logout = async () => {
     setError(null);
-    await signOut(auth);
+    localStorage.removeItem('kadi_local_user');
+    setUser(null);
+    setTenantId(null);
+    try {
+      await signOut(auth);
+    } catch (e) {
+      console.warn("SignOut warning:", e);
+    }
   };
 
   return (

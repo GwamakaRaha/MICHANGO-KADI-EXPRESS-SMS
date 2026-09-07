@@ -6,6 +6,7 @@ import {
   HandCoins, 
   Receipt, 
   TrendingUp, 
+  Award,
   MessageSquare, 
   ShieldUser, 
   Calendar, 
@@ -29,6 +30,7 @@ export type ActiveTab =
   | 'pledges' 
   | 'payments' 
   | 'progress' 
+  | 'honor-roll'
   | 'sms' 
   | 'committee' 
   | 'meetings' 
@@ -100,6 +102,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     { id: 'pledges', label: t('pledges', 'Ahadi (Pledges)'), icon: <HandCoins className="w-4 h-4" /> },
     { id: 'payments', label: t('payments', 'Malipo (Payments)'), icon: <Receipt className="w-4 h-4" /> },
     { id: 'progress', label: t('progress', 'Maendeleo & WhatsApp'), icon: <TrendingUp className="w-4 h-4" />, badge: 'Moto' },
+    { id: 'honor-roll', label: t('honorRoll', 'Ukuta wa Heshima'), icon: <Award className="w-4 h-4 text-[#D8AA45]" />, badge: 'VIP' },
     { id: 'sms', label: t('sms', 'Ujumbe (SMS Center)'), icon: <MessageSquare className="w-4 h-4" /> },
     { id: 'committee', label: t('committee', 'Kamati (Committee)'), icon: <ShieldUser className="w-4 h-4" /> },
     { id: 'meetings', label: t('meetings', 'Mikutano & Dakika'), icon: <Calendar className="w-4 h-4" /> },

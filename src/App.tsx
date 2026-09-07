@@ -37,6 +37,7 @@ import { ContributorsView } from './components/ContributorsView';
 import { PledgesView } from './components/PledgesView';
 import { PaymentsView } from './components/PaymentsView';
 import { ProgressView } from './components/ProgressView';
+import { HonorRollView } from './components/HonorRollView';
 import { SmsCenterView } from './components/SmsCenterView';
 import { CommitteeView } from './components/CommitteeView';
 import { MeetingsView } from './components/MeetingsView';
@@ -89,7 +90,7 @@ export default function App() {
     setTheme(prev => prev === 'dark' ? 'light' : 'dark');
   };
 
-  const isSuperAdmin = authUser?.email === "makajoseph97@gmail.com" || user.systemRole === 'SUPER_ADMIN' || authUser?.email?.includes('admin');
+  const isSuperAdmin = authUser?.email === "makajoseph97@gmail.com";
       
   const [tenants, setTenants] = useState<Tenant[]>(() => {
     const saved = localStorage.getItem('kadi_tenants');
@@ -159,10 +160,17 @@ export default function App() {
   const setNotifications = (newN: any) => {};
   const setSmsCampaigns = (newS: any) => {};
 
-  // Sync tenantId from auth user if available
+  // Sync tenantId and systemRole from auth user
   useEffect(() => {
     if (tenantId) {
-      setUser(prev => ({ ...prev, tenantId, email: authUser?.email || prev.email, name: authUser?.displayName || prev.name }));
+      const isSuper = authUser?.email === "makajoseph97@gmail.com";
+      setUser(prev => ({
+        ...prev,
+        tenantId,
+        email: authUser?.email || prev.email,
+        name: authUser?.displayName || prev.name,
+        systemRole: isSuper ? 'SUPER_ADMIN' : 'TENANT'
+      }));
     }
   }, [tenantId, authUser]);
 
@@ -660,6 +668,15 @@ export default function App() {
                 totalPaid={totalPaid}
                 totalBalance={totalBalance}
                 progressPercentage={progressPercentage}
+                onNavigateToHonorRoll={() => setActiveTab('honor-roll')}
+              />
+            )}
+            {activeTab === 'honor-roll' && (
+              <HonorRollView
+                currentEvent={currentEvent}
+                event={currentEvent}
+                contributors={tenantContributors}
+                payments={tenantPayments}
               />
             )}
             {activeTab === 'sms' && (
