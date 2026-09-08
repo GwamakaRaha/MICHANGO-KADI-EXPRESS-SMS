@@ -1,42 +1,139 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // =========================================================================
+    // ROLE DEFINITIONS & ACCESS CONTROL
+    // =========================================================================
+    //
+    // 1. SUPER_ADMIN (Platform Administrator)
+    //    - Who: Specifically designated to makajoseph97@gmail.com
+    //    - Capabilities: Full global platform visibility. Can switch between Super Admin
+    //      and Tenant mode, manage all tenants/workspaces, view platform-wide events,
+    //      oversee SMS balances, and inspect audit logs across all events.
+    //
+    // 2. TENANT / OWNER (Normal User / Organizer)
+    //    - Who: Any standard registered organizer.
+    //    - Capabilities: Scoped strictly to their own workspace (tenant-{uid}). They can
+    //      create and manage their own events, track budgets, record payments, and send
+    //      SMS messages to their contributors. They cannot access system-level admin
+    //      views or view other tenants' events.
+    // =========================================================================
+
+    // Helper: Check if request is authenticated
     function isSignedIn() {
       return request.auth != null;
     }
 
+    // Helper: Check if caller is the designated Super Admin
     function isSuperAdmin() {
-      return isSignedIn() && 
-        request.auth.token.email.lower() == "makajoseph97@gmail.com" &&
-        request.auth.token.email.lower() != "janebatezi@gmail.com";
+      return isSignedIn() &&
+        request.auth.token.email != null &&
+        request.auth.token.email.lower() == "makajoseph97@gmail.com";
     }
 
+    // Helper: Check if caller owns this tenant workspace
+    function isTenantOwner(tenantId) {
+      return isSignedIn() && (
+        tenantId == 'tenant-' + request.auth.uid ||
+        (tenantId == 'ten-1' && isSuperAdmin())
+      );
+    }
+
+    // Test connection check (used by client initialization)
+    match /test/{docId} {
+      allow read: if true;
+    }
+
+    // -------------------------------------------------------------------------
+    // USERS COLLECTION
+    // -------------------------------------------------------------------------
+    // - Normal Users (TENANT / OWNER): Can read and write only their own profile
+    // - Super Admin: Has full read and write access across all user profiles
     match /users/{userId} {
-      allow read, write: if isSignedIn();
+      allow read: if isSignedIn() && (request.auth.uid == userId || isSuperAdmin());
+      allow write: if isSignedIn() && (request.auth.uid == userId || isSuperAdmin());
     }
 
+    // -------------------------------------------------------------------------
+    // TENANTS WORKSPACES COLLECTION
+    // -------------------------------------------------------------------------
+    // - Normal Users (TENANT / OWNER): Scoped strictly to their own workspace (tenant-{uid})
+    // - Super Admin: Full global management across all platform tenant workspaces
     match /tenants/{tenantId} {
-      allow read, write: if isSignedIn() || isSuperAdmin();
+      allow read: if isSignedIn() && (
+        isTenantOwner(tenantId) ||
+        (resource != null && resource.data.ownerUid == request.auth.uid) ||
+        isSuperAdmin()
+      );
+      allow write: if isSignedIn() && (
+        isTenantOwner(tenantId) ||
+        (resource != null && resource.data.ownerUid == request.auth.uid) ||
+        (request.resource != null && request.resource.data.ownerUid == request.auth.uid) ||
+        isSuperAdmin()
+      );
     }
 
+    // -------------------------------------------------------------------------
+    // EVENTS COLLECTION
+    // -------------------------------------------------------------------------
+    // - Normal Users (TENANT / OWNER): Can view and manage only events in their workspace
+    // - Super Admin: Has full visibility and management across all platform events
     match /events/{eventId} {
-      allow read, write: if isSignedIn() || isSuperAdmin();
-      
-      match /{allPaths=**} {
-        allow read, write: if isSignedIn() || isSuperAdmin();
+      allow read: if isSignedIn() && (
+        isSuperAdmin() ||
+        resource == null ||
+        resource.data.tenantId == 'tenant-' + request.auth.uid ||
+        resource.data.userId == request.auth.uid
+      );
+      allow create: if isSignedIn() && (
+        isSuperAdmin() ||
+        request.resource.data.tenantId == 'tenant-' + request.auth.uid ||
+        request.resource.data.userId == request.auth.uid
+      );
+      allow update, delete: if isSignedIn() && (
+        isSuperAdmin() ||
+        resource.data.tenantId == 'tenant-' + request.auth.uid ||
+        resource.data.userId == request.auth.uid
+      );
+
+      // -----------------------------------------------------------------------
+      // EVENT SUBCOLLECTIONS
+      // (contributors, payments, committee, meetings, tasks, budget,
+      //  announcements, sms_campaigns, sms_templates, audit_logs, notifications)
+      // -----------------------------------------------------------------------
+      match /{subcollection}/{docId} {
+        allow read: if isSignedIn() && (
+          isSuperAdmin() ||
+          resource == null ||
+          resource.data.tenantId == 'tenant-' + request.auth.uid ||
+          get(/databases/$(database)/documents/events/$(eventId)).data.tenantId == 'tenant-' + request.auth.uid ||
+          get(/databases/$(database)/documents/events/$(eventId)).data.userId == request.auth.uid
+        );
+        allow create: if isSignedIn() && (
+          isSuperAdmin() ||
+          request.resource.data.tenantId == 'tenant-' + request.auth.uid ||
+          get(/databases/$(database)/documents/events/$(eventId)).data.tenantId == 'tenant-' + request.auth.uid ||
+          get(/databases/$(database)/documents/events/$(eventId)).data.userId == request.auth.uid
+        );
+        allow update, delete: if isSignedIn() && (
+          isSuperAdmin() ||
+          resource.data.tenantId == 'tenant-' + request.auth.uid ||
+          get(/databases/$(database)/documents/events/$(eventId)).data.tenantId == 'tenant-' + request.auth.uid ||
+          get(/databases/$(database)/documents/events/$(eventId)).data.userId == request.auth.uid
+        );
       }
     }
 
-    match /{path=**}/contributors/{contributorId} {
-      allow read, write: if isSignedIn() || isSuperAdmin();
-    }
-
-    match /{path=**}/payments/{paymentId} {
-      allow read, write: if isSignedIn() || isSuperAdmin();
-    }
-
-    match /{document=**} {
-      allow read, write: if isSignedIn() || isSuperAdmin();
+    // -------------------------------------------------------------------------
+    // COLLECTION GROUP QUERIES
+    // -------------------------------------------------------------------------
+    // - Super Admin: Can query collection groups (contributors, payments, audit_logs) platform-wide
+    // - Normal Users (TENANT / OWNER): Can only read records belonging to their workspace
+    match /{path=**}/{collectionName}/{docId} {
+      allow read: if isSuperAdmin() || (
+        isSignedIn() && resource != null && resource.data.tenantId == 'tenant-' + request.auth.uid
+      );
     }
   }
 }
