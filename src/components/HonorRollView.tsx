@@ -62,7 +62,7 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
   const currentEvent = props.currentEvent || props.event;
   if (!currentEvent) {
     return (
-      <div className="p-8 text-center text-gray-400 bg-[#0F243A] rounded-2xl border border-gray-800">
+      <div className="p-8 text-center text-slate-600 dark:text-gray-400 bg-[#0F243A] rounded-2xl border border-slate-200 dark:border-gray-800">
         Hakuna tukio lililochaguliwa kwa sasa.
       </div>
     );
@@ -277,7 +277,7 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
   };
 
   return (
-    <div className="space-y-8 pb-16 text-white">
+    <div className="space-y-8 pb-16 text-slate-900 dark:text-white">
       {/* HERO BANNER & OVERALL STATUS */}
       <div className="relative overflow-hidden bg-gradient-to-br from-[#0B1B2D] via-[#0F243A] to-[#122C44] p-6 sm:p-8 rounded-2xl border border-[#D8AA45]/30 shadow-2xl">
         <div className="absolute top-0 right-0 -mt-8 -mr-8 w-64 h-64 bg-[#D8AA45]/10 rounded-full blur-3xl pointer-events-none" />
@@ -288,10 +288,10 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D8AA45]/15 border border-[#D8AA45]/30 text-[#D8AA45] text-xs font-semibold uppercase tracking-wider mb-3">
               <Award className="w-4 h-4" /> Wall of Honor & Milestone Badges
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               Ukuta wa Heshima ya Wachangiaji 🏆
             </h1>
-            <p className="text-sm text-gray-300 mt-1 max-w-2xl">
+            <p className="text-sm text-slate-700 dark:text-gray-300 mt-1 max-w-2xl">
               Pongezi na shukrani za pekee kwa vinara na wadau wote wanaofanikisha <span className="text-[#D8AA45] font-semibold">{currentEvent.name}</span>.
             </p>
           </div>
@@ -300,20 +300,20 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               onClick={handleShareWhatsApp}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-sm rounded-xl transition shadow-lg shadow-emerald-950/50"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-slate-900 dark:text-white font-medium text-sm rounded-xl transition shadow-lg shadow-emerald-950/50"
             >
               <Share2 className="w-4 h-4" /> Sambaza WhatsApp
             </button>
             <button
               onClick={handleCopyWhatsApp}
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-[#1B365D] hover:bg-[#244575] text-gray-200 border border-gray-700 font-medium text-sm rounded-xl transition"
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-[#1B365D] hover:bg-[#244575] text-slate-700 dark:text-gray-200 border border-slate-300 dark:border-gray-700 font-medium text-sm rounded-xl transition"
             >
               {copiedWhatsApp ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
               {copiedWhatsApp ? 'Imenakiliwa!' : 'Nakili Text'}
             </button>
             <button
               onClick={() => setHidePhoneNumbers(!hidePhoneNumbers)}
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-[#1B365D] hover:bg-[#244575] text-gray-200 border border-gray-700 font-medium text-sm rounded-xl transition"
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-[#1B365D] hover:bg-[#244575] text-slate-700 dark:text-gray-200 border border-slate-300 dark:border-gray-700 font-medium text-sm rounded-xl transition"
               title={hidePhoneNumbers ? "Onyesha namba za simu" : "Ficha namba za simu"}
             >
               {hidePhoneNumbers ? <EyeOff className="w-4 h-4 text-amber-400" /> : <Eye className="w-4 h-4 text-emerald-400" />}
@@ -323,55 +323,55 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
         </div>
 
         {/* SUMMARY STAT CARDS */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-8 pt-6 border-t border-gray-800/80">
-          <div className="bg-[#081321]/60 backdrop-blur-sm p-4 rounded-xl border border-gray-800/80">
-            <div className="flex items-center justify-between text-gray-400 text-xs font-medium mb-1">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-8 pt-6 border-t border-slate-200 dark:border-gray-800/80">
+          <div className="bg-[#081321]/60 backdrop-blur-sm p-4 rounded-xl border border-slate-200 dark:border-gray-800/80">
+            <div className="flex items-center justify-between text-slate-600 dark:text-gray-400 text-xs font-medium mb-1">
               <span>Jumla Zilizolipwa</span>
               <Trophy className="w-4 h-4 text-[#D8AA45]" />
             </div>
-            <div className="text-lg sm:text-xl font-bold text-white">
+            <div className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
               {formatTZS(totalEventPaid)}
             </div>
-            <p className="text-[11px] text-gray-400 mt-0.5">
+            <p className="text-[11px] text-slate-600 dark:text-gray-400 mt-0.5">
               kati ya {formatTZS(totalEventPledged)} ahadi
             </p>
           </div>
 
-          <div className="bg-[#081321]/60 backdrop-blur-sm p-4 rounded-xl border border-gray-800/80">
-            <div className="flex items-center justify-between text-gray-400 text-xs font-medium mb-1">
+          <div className="bg-[#081321]/60 backdrop-blur-sm p-4 rounded-xl border border-slate-200 dark:border-gray-800/80">
+            <div className="flex items-center justify-between text-slate-600 dark:text-gray-400 text-xs font-medium mb-1">
               <span>Waliokamilisha (100%)</span>
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
             </div>
             <div className="text-lg sm:text-xl font-bold text-emerald-400">
-              {completedContributorsCount} <span className="text-xs text-gray-400 font-normal">/ {contributors.length}</span>
+              {completedContributorsCount} <span className="text-xs text-slate-600 dark:text-gray-400 font-normal">/ {contributors.length}</span>
             </div>
-            <p className="text-[11px] text-gray-400 mt-0.5">
+            <p className="text-[11px] text-slate-600 dark:text-gray-400 mt-0.5">
               waliofuta salio lote
             </p>
           </div>
 
-          <div className="bg-[#081321]/60 backdrop-blur-sm p-4 rounded-xl border border-gray-800/80">
-            <div className="flex items-center justify-between text-gray-400 text-xs font-medium mb-1">
+          <div className="bg-[#081321]/60 backdrop-blur-sm p-4 rounded-xl border border-slate-200 dark:border-gray-800/80">
+            <div className="flex items-center justify-between text-slate-600 dark:text-gray-400 text-xs font-medium mb-1">
               <span>Wadau wa VIP (≥200k)</span>
               <Crown className="w-4 h-4 text-amber-400" />
             </div>
             <div className="text-lg sm:text-xl font-bold text-amber-300">
-              {vipSupportersCount} <span className="text-xs text-gray-400 font-normal">wachangiaji</span>
+              {vipSupportersCount} <span className="text-xs text-slate-600 dark:text-gray-400 font-normal">wachangiaji</span>
             </div>
-            <p className="text-[11px] text-gray-400 mt-0.5">
+            <p className="text-[11px] text-slate-600 dark:text-gray-400 mt-0.5">
               Beji za Gold & Silver
             </p>
           </div>
 
-          <div className="bg-[#081321]/60 backdrop-blur-sm p-4 rounded-xl border border-gray-800/80">
-            <div className="flex items-center justify-between text-gray-400 text-xs font-medium mb-1">
+          <div className="bg-[#081321]/60 backdrop-blur-sm p-4 rounded-xl border border-slate-200 dark:border-gray-800/80">
+            <div className="flex items-center justify-between text-slate-600 dark:text-gray-400 text-xs font-medium mb-1">
               <span>Vikundi (Categories)</span>
               <Users className="w-4 h-4 text-cyan-400" />
             </div>
             <div className="text-lg sm:text-xl font-bold text-cyan-300">
-              {categoryStats.length} <span className="text-xs text-gray-400 font-normal">makundi</span>
+              {categoryStats.length} <span className="text-xs text-slate-600 dark:text-gray-400 font-normal">makundi</span>
             </div>
-            <p className="text-[11px] text-gray-400 mt-0.5">
+            <p className="text-[11px] text-slate-600 dark:text-gray-400 mt-0.5">
               Familia, Marafiki, Kazi n.k.
             </p>
           </div>
@@ -380,13 +380,13 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
 
       {/* TOP 3 PODIUM STAGE */}
       {top3.length > 0 && (
-        <div className="bg-[#0F243A] p-6 sm:p-8 rounded-2xl border border-gray-800 space-y-6">
+        <div className="bg-[#0F243A] p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-gray-800 space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-xl font-bold text-white flex items-center gap-2">
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Crown className="w-5 h-5 text-[#D8AA45]" /> Jukwaa la Vinara (Top 3 Podium)
               </h2>
-              <p className="text-xs text-gray-400 mt-0.5">
+              <p className="text-xs text-slate-600 dark:text-gray-400 mt-0.5">
                 Wachangiaji waliotoa kiasi kikubwa zaidi cha mchango uliolipwa.
               </p>
             </div>
@@ -415,7 +415,7 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
                     <div className="text-2xl font-black text-amber-300">
                       {formatTZS(top3[0].totalPaid)}
                     </div>
-                    <div className="text-xs text-gray-400 mt-0.5">
+                    <div className="text-xs text-slate-600 dark:text-gray-400 mt-0.5">
                       Ahadi: {formatTZS(top3[0].pledgedAmount)}
                     </div>
 
@@ -426,7 +426,7 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
                         style={{ width: `${top3[0].percentagePaid}%` }}
                       />
                     </div>
-                    <div className="flex justify-between text-[11px] text-gray-400 mt-1">
+                    <div className="flex justify-between text-[11px] text-slate-600 dark:text-gray-400 mt-1">
                       <span>Ulipaji: {top3[0].percentagePaid}%</span>
                       <span>{top3[0].isFullyPaid ? '✅ 100% Umekamilika' : '⏳ Bado salio'}</span>
                     </div>
@@ -462,11 +462,11 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
                     {top3[1].contributor.category || 'Jamii'}
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-gray-800">
+                  <div className="mt-4 pt-3 border-t border-slate-200 dark:border-gray-800">
                     <div className="text-xl font-bold text-slate-200">
                       {formatTZS(top3[1].totalPaid)}
                     </div>
-                    <div className="text-xs text-gray-400 mt-0.5">
+                    <div className="text-xs text-slate-600 dark:text-gray-400 mt-0.5">
                       Ahadi: {formatTZS(top3[1].pledgedAmount)}
                     </div>
 
@@ -476,7 +476,7 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
                         style={{ width: `${top3[1].percentagePaid}%` }}
                       />
                     </div>
-                    <div className="flex justify-between text-[11px] text-gray-400 mt-1">
+                    <div className="flex justify-between text-[11px] text-slate-600 dark:text-gray-400 mt-1">
                       <span>{top3[1].percentagePaid}%</span>
                       <span>{top3[1].isFullyPaid ? '✅ Tayari' : '⏳ Anaendelea'}</span>
                     </div>
@@ -496,7 +496,7 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
             {/* 3rd Place - Bronze */}
             {top3[2] && (
               <div className="relative bg-gradient-to-b from-amber-950/20 to-[#0B1B2D] p-5 rounded-2xl border border-amber-700/40 shadow-lg order-3">
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-700 text-white px-3 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-widest shadow-md flex items-center gap-1">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-700 text-slate-900 dark:text-white px-3 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-widest shadow-md flex items-center gap-1">
                   <Medal className="w-3.5 h-3.5" /> 3rd Place Bronze
                 </div>
 
@@ -511,11 +511,11 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
                     {top3[2].contributor.category || 'Jamii'}
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-gray-800">
+                  <div className="mt-4 pt-3 border-t border-slate-200 dark:border-gray-800">
                     <div className="text-xl font-bold text-amber-200">
                       {formatTZS(top3[2].totalPaid)}
                     </div>
-                    <div className="text-xs text-gray-400 mt-0.5">
+                    <div className="text-xs text-slate-600 dark:text-gray-400 mt-0.5">
                       Ahadi: {formatTZS(top3[2].pledgedAmount)}
                     </div>
 
@@ -525,7 +525,7 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
                         style={{ width: `${top3[2].percentagePaid}%` }}
                       />
                     </div>
-                    <div className="flex justify-between text-[11px] text-gray-400 mt-1">
+                    <div className="flex justify-between text-[11px] text-slate-600 dark:text-gray-400 mt-1">
                       <span>{top3[2].percentagePaid}%</span>
                       <span>{top3[2].isFullyPaid ? '✅ Tayari' : '⏳ Anaendelea'}</span>
                     </div>
@@ -547,13 +547,13 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
 
       {/* CATEGORY LEADERBOARD HIGHLIGHTS */}
       {categoryStats.length > 0 && (
-        <div className="bg-[#0F243A] p-6 rounded-2xl border border-gray-800 space-y-4">
+        <div className="bg-[#0F243A] p-6 rounded-2xl border border-slate-200 dark:border-gray-800 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Star className="w-5 h-5 text-amber-400 fill-amber-400" /> Vinara wa Makundi (Category Heroes)
               </h2>
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-slate-600 dark:text-gray-400">
                 Makundi yenye ushindani na mchango mkubwa zaidi kwenye tukio.
               </p>
             </div>
@@ -563,33 +563,33 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
             {categoryStats.map(cs => (
               <div 
                 key={cs.category}
-                className="bg-[#081321] p-4 rounded-xl border border-gray-800/80 hover:border-gray-700 transition"
+                className="bg-[#081321] p-4 rounded-xl border border-slate-200 dark:border-gray-800/80 hover:border-slate-300 dark:border-gray-700 transition"
               >
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-[#D8AA45] bg-[#D8AA45]/10 px-2.5 py-0.5 rounded-md border border-[#D8AA45]/20">
                     {cs.category}
                   </span>
-                  <span className="text-xs text-gray-400 font-medium">
+                  <span className="text-xs text-slate-600 dark:text-gray-400 font-medium">
                     {cs.count} wachangiaji
                   </span>
                 </div>
 
-                <div className="text-lg font-bold text-white mb-1">
+                <div className="text-lg font-bold text-slate-900 dark:text-white mb-1">
                   {formatTZS(cs.paid)}
                 </div>
-                <div className="text-xs text-gray-400 mb-3">
+                <div className="text-xs text-slate-600 dark:text-gray-400 mb-3">
                   Ahadi: {formatTZS(cs.pledged)}
                 </div>
 
                 {cs.topMember ? (
-                  <div className="pt-2.5 border-t border-gray-800/80 flex items-center justify-between text-xs">
-                    <span className="text-gray-400">Kinara:</span>
+                  <div className="pt-2.5 border-t border-slate-200 dark:border-gray-800/80 flex items-center justify-between text-xs">
+                    <span className="text-slate-600 dark:text-gray-400">Kinara:</span>
                     <span className="font-semibold text-amber-300 truncate max-w-[140px]" title={cs.topMember.contributor.name}>
                       ⭐ {cs.topMember.contributor.name} ({formatTZS(cs.topMember.totalPaid)})
                     </span>
                   </div>
                 ) : (
-                  <div className="pt-2.5 border-t border-gray-800/80 text-xs text-gray-500 italic">
+                  <div className="pt-2.5 border-t border-slate-200 dark:border-gray-800/80 text-xs text-gray-500 italic">
                     Bado hakuna malipo
                   </div>
                 )}
@@ -600,23 +600,23 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
       )}
 
       {/* SEARCH, CATEGORY & BADGE FILTERS */}
-      <div className="bg-[#0F243A] p-5 rounded-2xl border border-gray-800 space-y-4">
+      <div className="bg-[#0F243A] p-5 rounded-2xl border border-slate-200 dark:border-gray-800 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-600 dark:text-gray-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Tafuta mchangiaji kwa jina au kundi..."
-              className="w-full bg-[#081321] border border-gray-700/80 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#D8AA45]"
+              className="w-full bg-[#081321] border border-slate-200 dark:border-gray-700/80 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-gray-500 focus:outline-none focus:border-[#D8AA45]"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             {/* Category Filter Pills */}
             <div className="flex items-center gap-1 overflow-x-auto pb-1 max-w-full">
-              <span className="text-xs text-gray-400 font-medium mr-1 flex items-center gap-1">
+              <span className="text-xs text-slate-600 dark:text-gray-400 font-medium mr-1 flex items-center gap-1">
                 <Filter className="w-3.5 h-3.5" /> Kundi:
               </span>
               {['ALL', ...categoriesList].map(cat => (
@@ -626,7 +626,7 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
                   className={`text-xs px-3 py-1.5 rounded-lg border font-medium whitespace-nowrap transition ${
                     selectedCategory === cat
                       ? 'bg-[#D8AA45] text-black border-[#D8AA45] font-bold'
-                      : 'bg-[#081321] text-gray-300 border-gray-800 hover:border-gray-700'
+                      : 'bg-[#081321] text-slate-700 dark:text-gray-300 border-slate-200 dark:border-gray-800 hover:border-slate-300 dark:border-gray-700'
                   }`}
                 >
                   {cat === 'ALL' ? 'Yote' : cat}
@@ -637,8 +637,8 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
         </div>
 
         {/* Badge Tiers filter pills */}
-        <div className="flex items-center gap-2 pt-2 border-t border-gray-800/80 overflow-x-auto">
-          <span className="text-xs text-gray-400 font-medium whitespace-nowrap">Aina ya Beji:</span>
+        <div className="flex items-center gap-2 pt-2 border-t border-slate-200 dark:border-gray-800/80 overflow-x-auto">
+          <span className="text-xs text-slate-600 dark:text-gray-400 font-medium whitespace-nowrap">Aina ya Beji:</span>
           {[
             { id: 'ALL', label: 'Zote' },
             { id: 'VIP', label: '👑 VIP (≥200k)' },
@@ -651,7 +651,7 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
               className={`text-xs px-2.5 py-1 rounded-md border whitespace-nowrap transition ${
                 selectedBadgeFilter === b.id
                   ? 'bg-amber-500/20 text-amber-300 border-amber-500/50 font-semibold'
-                  : 'bg-[#081321] text-gray-400 border-gray-800 hover:text-gray-200'
+                  : 'bg-[#081321] text-slate-600 dark:text-gray-400 border-slate-200 dark:border-gray-800 hover:text-slate-700 dark:text-gray-200'
               }`}
             >
               {b.label}
@@ -663,16 +663,16 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
       {/* FULL WALL OF HONOR GRID */}
       <div>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-bold text-white flex items-center gap-2">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Trophy className="w-5 h-5 text-amber-400" /> Orodha ya Wadau na Beji ({filteredHonorList.length})
           </h2>
-          <span className="text-xs text-gray-400">
+          <span className="text-xs text-slate-600 dark:text-gray-400">
             Imebangwa kwa kiasi cha mchango uliolipwa
           </span>
         </div>
 
         {filteredHonorList.length === 0 ? (
-          <div className="bg-[#0F243A] p-12 rounded-2xl border border-gray-800 text-center text-gray-400">
+          <div className="bg-[#0F243A] p-12 rounded-2xl border border-slate-200 dark:border-gray-800 text-center text-slate-600 dark:text-gray-400">
             Hakuna mchangiaji aliyepatikana kwa vigezo hivi vya utafutaji.
           </div>
         ) : (
@@ -680,7 +680,7 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
             {filteredHonorList.map((item) => (
               <div 
                 key={item.contributor.id}
-                className="bg-[#0F243A] hover:bg-[#132c47] p-5 rounded-2xl border border-gray-800/90 hover:border-gray-700 transition flex flex-col justify-between shadow-sm relative group"
+                className="bg-[#0F243A] hover:bg-[#132c47] p-5 rounded-2xl border border-slate-200 dark:border-gray-800/90 hover:border-slate-300 dark:border-gray-700 transition flex flex-col justify-between shadow-sm relative group"
               >
                 {/* Top Badge Tag & Rank */}
                 <div>
@@ -690,17 +690,17 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
                         item.rank === 1 ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50' :
                         item.rank === 2 ? 'bg-slate-300/20 text-slate-200 border border-slate-400/50' :
                         item.rank === 3 ? 'bg-amber-700/20 text-amber-400 border border-amber-700/50' :
-                        'bg-gray-800 text-gray-300 border border-gray-700'
+                        'bg-gray-800 text-slate-700 dark:text-gray-300 border border-slate-300 dark:border-gray-700'
                       }`}>
                         #{item.rank}
                       </div>
 
                       <div>
-                        <h3 className="font-bold text-white text-base leading-snug group-hover:text-[#D8AA45] transition">
+                        <h3 className="font-bold text-slate-900 dark:text-white text-base leading-snug group-hover:text-[#D8AA45] transition">
                           {item.contributor.name}
                         </h3>
-                        <div className="flex items-center gap-2 text-xs text-gray-400 mt-0.5">
-                          <span className="bg-[#081321] px-2 py-0.5 rounded text-[11px] font-medium border border-gray-800">
+                        <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-gray-400 mt-0.5">
+                          <span className="bg-[#081321] px-2 py-0.5 rounded text-[11px] font-medium border border-slate-200 dark:border-gray-800">
                             {item.contributor.category || 'Jamii'}
                           </span>
                           {!hidePhoneNumbers && (
@@ -718,17 +718,17 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
                   </div>
 
                   {/* Amounts */}
-                  <div className="bg-[#081321] p-3 rounded-xl border border-gray-800/80 mb-3 space-y-1.5">
+                  <div className="bg-[#081321] p-3 rounded-xl border border-slate-200 dark:border-gray-800/80 mb-3 space-y-1.5">
                     <div className="flex justify-between items-center text-xs">
-                      <span className="text-gray-400">Zilizolipwa:</span>
+                      <span className="text-slate-600 dark:text-gray-400">Zilizolipwa:</span>
                       <span className="font-bold text-emerald-400 text-sm">
                         {formatTZS(item.totalPaid)}
                       </span>
                     </div>
 
                     <div className="flex justify-between items-center text-xs">
-                      <span className="text-gray-400">Ahadi:</span>
-                      <span className="font-medium text-gray-300">
+                      <span className="text-slate-600 dark:text-gray-400">Ahadi:</span>
+                      <span className="font-medium text-slate-700 dark:text-gray-300">
                         {formatTZS(item.pledgedAmount)}
                       </span>
                     </div>
@@ -743,7 +743,7 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
                         style={{ width: `${item.percentagePaid}%` }}
                       />
                     </div>
-                    <div className="flex justify-between text-[10px] text-gray-400">
+                    <div className="flex justify-between text-[10px] text-slate-600 dark:text-gray-400">
                       <span>Maendeleo: {item.percentagePaid}%</span>
                       <span>Salio: {formatTZS(Math.max(0, item.pledgedAmount - item.totalPaid))}</span>
                     </div>
@@ -765,8 +765,8 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
                 </div>
 
                 {/* Direct Appreciation Action */}
-                <div className="pt-2 border-t border-gray-800/80 flex items-center justify-between text-xs">
-                  <span className="text-gray-400 text-[11px]">
+                <div className="pt-2 border-t border-slate-200 dark:border-gray-800/80 flex items-center justify-between text-xs">
+                  <span className="text-slate-600 dark:text-gray-400 text-[11px]">
                     {item.isFullyPaid ? 'Ahsante kwa ukamilishaji!' : 'Asante kwa ushirikiano'}
                   </span>
                   <a
@@ -785,16 +785,16 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
       </div>
 
       {/* MILESTONE BADGE LEGEND FOOTER */}
-      <div className="bg-[#081321] p-6 rounded-2xl border border-gray-800 space-y-3">
+      <div className="bg-[#081321] p-6 rounded-2xl border border-slate-200 dark:border-gray-800 space-y-3">
         <h3 className="text-sm font-bold text-[#D8AA45] flex items-center gap-2 uppercase tracking-wider">
           <Award className="w-4 h-4" /> Maelezo ya Beji za Mafanikio (Milestone Badges Legend)
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs text-gray-300 pt-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs text-slate-700 dark:text-gray-300 pt-1">
           <div className="p-2.5 rounded-xl bg-[#0F243A] border border-cyan-800/50 flex items-start gap-2">
             <span className="text-lg">👑</span>
             <div>
               <div className="font-bold text-cyan-300">Platinum Legend</div>
-              <div className="text-[11px] text-gray-400">Mchango uliolipwa ≥ TSh 1,000,000</div>
+              <div className="text-[11px] text-slate-600 dark:text-gray-400">Mchango uliolipwa ≥ TSh 1,000,000</div>
             </div>
           </div>
 
@@ -802,7 +802,7 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
             <span className="text-lg">🥇</span>
             <div>
               <div className="font-bold text-amber-300">Gold Champion</div>
-              <div className="text-[11px] text-gray-400">Mchango uliolipwa ≥ TSh 500,000</div>
+              <div className="text-[11px] text-slate-600 dark:text-gray-400">Mchango uliolipwa ≥ TSh 500,000</div>
             </div>
           </div>
 
@@ -810,7 +810,7 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
             <span className="text-lg">🥈</span>
             <div>
               <div className="font-bold text-slate-300">Silver Pillar</div>
-              <div className="text-[11px] text-gray-400">Mchango uliolipwa ≥ TSh 200,000</div>
+              <div className="text-[11px] text-slate-600 dark:text-gray-400">Mchango uliolipwa ≥ TSh 200,000</div>
             </div>
           </div>
 
@@ -818,7 +818,7 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
             <span className="text-lg">🥉</span>
             <div>
               <div className="font-bold text-orange-300">Bronze Supporter</div>
-              <div className="text-[11px] text-gray-400">Mchango uliolipwa ≥ TSh 50,000</div>
+              <div className="text-[11px] text-slate-600 dark:text-gray-400">Mchango uliolipwa ≥ TSh 50,000</div>
             </div>
           </div>
 
@@ -826,7 +826,7 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
             <span className="text-lg">🎯</span>
             <div>
               <div className="font-bold text-emerald-300">Target Completed 💯</div>
-              <div className="text-[11px] text-gray-400">Amekamilisha 100% ya ahadi yake</div>
+              <div className="text-[11px] text-slate-600 dark:text-gray-400">Amekamilisha 100% ya ahadi yake</div>
             </div>
           </div>
 
@@ -834,7 +834,7 @@ export const HonorRollView: React.FC<HonorRollViewProps> = (props) => {
             <span className="text-lg">⭐</span>
             <div>
               <div className="font-bold text-purple-300">Category Leader</div>
-              <div className="text-[11px] text-gray-400">Mchangiaji kinara kwenye kundi lake</div>
+              <div className="text-[11px] text-slate-600 dark:text-gray-400">Mchangiaji kinara kwenye kundi lake</div>
             </div>
           </div>
         </div>

@@ -22,7 +22,7 @@ const SMS_COST_PER_MESSAGE = 15;
 
 export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
   const currentEvent = props.currentEvent || props.event;
-  if (!currentEvent) return <div className="p-6 text-white">Hakuna tukio lililochaguliwa.</div>;
+  if (!currentEvent) return <div className="p-6 text-slate-900 dark:text-white">Hakuna tukio lililochaguliwa.</div>;
   const {
     contributors,
     payments,
@@ -393,39 +393,39 @@ export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
   return (
     <div className="space-y-8 pb-12">
       {/* Top Header & Provider Wallet Bar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#0B1B2D]/80 border border-gray-800 p-4 sm:p-6 rounded-2xl sm:rounded-3xl backdrop-blur-md shadow-xl">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white dark:bg-[#0B1B2D]/80 border border-slate-200 dark:border-gray-800 p-4 sm:p-6 rounded-2xl sm:rounded-3xl backdrop-blur-md shadow-xl">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Ujumbe & SMS Center</h1>
+            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Ujumbe & SMS Center</h1>
             <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#F58220]/15 text-[#F58220] border border-[#F58220]/30 font-mono">
               Meseji API
             </span>
           </div>
-          <p className="text-xs text-gray-400 mt-1 max-w-xl">
+          <p className="text-xs text-slate-600 dark:text-gray-400 mt-1 max-w-xl">
             Tuma vikumbusho vya ahadi, salio, na shukrani za kibinafsi kwa wachangiaji kupitia SMS Gateway salama.
           </p>
         </div>
 
         {/* SMS Wallet Balance & Provider Status */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full lg:w-auto shrink-0">
-          <div className="bg-[#07111F] border border-gray-800 px-4 py-3 rounded-xl sm:rounded-2xl flex items-center gap-3 shadow-inner">
+          <div className="bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-800 px-4 py-3 rounded-xl sm:rounded-2xl flex items-center gap-3 shadow-inner">
             <div className="w-9 h-9 rounded-xl bg-[#F58220]/15 text-[#F58220] flex items-center justify-center font-bold shrink-0">
               <Wallet className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold block">SMS Salio (Wallet)</span>
-              <span className="text-sm sm:text-base font-extrabold text-white font-mono">
+              <span className="text-[10px] text-slate-600 dark:text-gray-400 uppercase tracking-wider font-semibold block">SMS Salio (Wallet)</span>
+              <span className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white font-mono">
                 {((mesejiAccount?.balance) ?? 0).toLocaleString()} <span className="text-xs text-[#F58220]">SMS</span>
               </span>
             </div>
           </div>
 
-          <div className="bg-[#07111F] border border-gray-800 px-4 py-3 rounded-xl sm:rounded-2xl flex items-center gap-3 shadow-inner">
+          <div className="bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-800 px-4 py-3 rounded-xl sm:rounded-2xl flex items-center gap-3 shadow-inner">
             <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
               <div className={`w-3 h-3 rounded-full ${mesejiAccount.connection.includes('Error') ? 'bg-red-500' : 'bg-emerald-500 animate-pulse'}`}></div>
             </div>
             <div>
-              <span className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold block">SMS Gateway</span>
+              <span className="text-[10px] text-slate-600 dark:text-gray-400 uppercase tracking-wider font-semibold block">SMS Gateway</span>
               <span className="text-xs font-bold text-emerald-400 flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5" /> {mesejiAccount.connection}
               </span>
@@ -452,36 +452,36 @@ export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         
         {/* Campaign Form */}
-        <div className="lg:col-span-7 bg-[#0B1B2D] border border-gray-800 p-4 sm:p-7 rounded-2xl sm:rounded-3xl shadow-xl space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-800 pb-4">
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
+        <div className="lg:col-span-7 bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 p-4 sm:p-7 rounded-2xl sm:rounded-3xl shadow-xl space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-gray-800 pb-4">
+            <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <MessageSquare className="w-5 h-5 text-[#F58220]" /> Tuma Kampeni Mpya ya SMS (Meseji)
             </h3>
-            <span className="self-start sm:self-auto text-[10px] bg-[#07111F] border border-gray-800 px-3 py-1 rounded-full text-emerald-400 font-semibold flex items-center gap-1">
+            <span className="self-start sm:self-auto text-[10px] bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-800 px-3 py-1 rounded-full text-emerald-400 font-semibold flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5" /> API Secure Gateway
             </span>
           </div>
 
           <form onSubmit={handleSend} className="space-y-5">
             <div>
-              <label className="block text-xs font-semibold text-gray-300 mb-1.5">Jina la Kampeni *</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1.5">Jina la Kampeni *</label>
               <input
                 type="text"
                 required
                 value={campaignTitle}
                 onChange={(e) => setCampaignTitle(e.target.value)}
                 placeholder="Mf. Kikumbusho cha Salio la Ahadi - Mwezi wa 8"
-                className="w-full bg-[#07111F] border border-gray-700/80 rounded-xl px-4 py-2.5 sm:py-3 text-xs text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#F58220]/25 focus:border-[#F58220] transition"
+                className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-700/80 rounded-xl px-4 py-2.5 sm:py-3 text-xs text-slate-900 dark:text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#F58220]/25 focus:border-[#F58220] transition"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-gray-300 mb-1.5">Aidhia / Walengwa (Audience) *</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1.5">Aidhia / Walengwa (Audience) *</label>
                 <select
                   value={audienceType}
                   onChange={(e) => setAudienceType(e.target.value)}
-                  className="w-full bg-[#07111F] border border-gray-700/80 rounded-xl px-3.5 py-2.5 sm:py-3 text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#F58220]/25 focus:border-[#F58220] transition"
+                  className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-700/80 rounded-xl px-3.5 py-2.5 sm:py-3 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F58220]/25 focus:border-[#F58220] transition"
                 >
                   <option value="Outstanding balance">Wenye Salio la Ahadi (Outstanding)</option>
                   <option value="No payment">Wasiolipa Kabisa (No Payment)</option>
@@ -494,11 +494,11 @@ export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-300 mb-1.5">Kundi / Jamii (Category Filter)</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1.5">Kundi / Jamii (Category Filter)</label>
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value as any)}
-                  className="w-full bg-[#07111F] border border-gray-700/80 rounded-xl px-3.5 py-2.5 sm:py-3 text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#F58220]/25 focus:border-[#F58220] transition"
+                  className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-700/80 rounded-xl px-3.5 py-2.5 sm:py-3 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F58220]/25 focus:border-[#F58220] transition"
                 >
                   <option value="All">Makundi Yote (All Categories)</option>
                   <option value="Family">Familia (Family)</option>
@@ -512,12 +512,12 @@ export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
             </div>
 
             {/* Target Count & Filter Summary Banner */}
-            <div className="bg-[#07111F] p-3.5 sm:p-4 rounded-2xl border border-gray-800 flex items-center justify-between text-xs gap-3">
-              <span className="text-gray-300 font-semibold flex items-center gap-2">
+            <div className="bg-slate-50 dark:bg-[#07111F] p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-gray-800 flex items-center justify-between text-xs gap-3">
+              <span className="text-slate-700 dark:text-gray-300 font-semibold flex items-center gap-2">
                 <Users className="w-4 h-4 text-[#D8AA45] shrink-0" />
                 <span>Walengwa wenye namba sahihi za simu:</span>
               </span>
-              <span className="font-extrabold text-[#D8AA45] text-sm font-mono shrink-0 bg-[#0B1B2D] px-3 py-1 rounded-xl border border-gray-800">
+              <span className="font-extrabold text-[#D8AA45] text-sm font-mono shrink-0 bg-white dark:bg-[#0B1B2D] px-3 py-1 rounded-xl border border-slate-200 dark:border-gray-800">
                 {recipients.length} wachangiaji
               </span>
             </div>
@@ -525,7 +525,7 @@ export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
             {/* Quick Templates & Custom Template Storage */}
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label className="block text-xs font-semibold text-gray-300">Templates za Haraka (Saved Templates)</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300">Templates za Haraka (Saved Templates)</label>
                 <button
                   type="button"
                   onClick={() => setShowSaveTemplateModal(true)}
@@ -543,7 +543,7 @@ export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
                       <button
                         type="button"
                         onClick={() => handleTemplateChange(t.key || t.id)}
-                        className={`px-3 py-1.5 sm:py-2 rounded-xl text-[11px] font-semibold transition border flex items-center gap-1.5 ${isSelected ? 'bg-[#F58220] border-[#F58220] text-white shadow-lg shadow-[#F58220]/20' : 'bg-[#07111F] border-gray-700/80 text-gray-300 hover:border-gray-500 hover:text-white'}`}
+                        className={`px-3 py-1.5 sm:py-2 rounded-xl text-[11px] font-semibold transition border flex items-center gap-1.5 ${isSelected ? 'bg-[#F58220] border-[#F58220] text-slate-900 dark:text-white shadow-lg shadow-[#F58220]/20' : 'bg-slate-50 dark:bg-[#07111F] border-slate-200 dark:border-gray-700/80 text-slate-700 dark:text-gray-300 hover:border-gray-500 hover:text-slate-900 dark:text-white'}`}
                       >
                         {t.isCustom && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>}
                         {t.label}
@@ -567,8 +567,8 @@ export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
             {/* Message & Dynamic Variable Insert Chips */}
             <div>
               <div className="flex items-center justify-between mb-2 flex-wrap gap-1">
-                <label className="block text-xs font-semibold text-gray-300">Ujumbe & Vigezo vya Dynamic (Dynamic Variables)</label>
-                <span className="text-[10px] text-gray-400">Bonyeza + kuingiza kigezo kiotomatiki</span>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300">Ujumbe & Vigezo vya Dynamic (Dynamic Variables)</label>
+                <span className="text-[10px] text-slate-600 dark:text-gray-400">Bonyeza + kuingiza kigezo kiotomatiki</span>
               </div>
               
               <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-2.5">
@@ -585,12 +585,12 @@ export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
                     key={v.tag}
                     type="button"
                     onClick={() => setTemplate(prev => prev + ' ' + v.tag)}
-                    className="px-2.5 py-1.5 bg-[#07111F] border border-gray-700/80 hover:border-[#F58220] hover:bg-[#F58220]/10 rounded-xl text-xs font-mono text-[#D8AA45] hover:text-white transition flex items-center gap-1.5 shadow-sm active:scale-95"
+                    className="px-2.5 py-1.5 bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-700/80 hover:border-[#F58220] hover:bg-[#F58220]/10 rounded-xl text-xs font-mono text-[#D8AA45] hover:text-slate-900 dark:text-white transition flex items-center gap-1.5 shadow-sm active:scale-95"
                     title={`Ingiza ${v.tag} kwenye ujumbe`}
                   >
                     <span className="text-[#F58220] font-bold">+</span>
                     <span className="font-bold">{v.tag}</span>
-                    <span className="text-[10px] text-gray-400 font-sans font-normal">({v.label})</span>
+                    <span className="text-[10px] text-slate-600 dark:text-gray-400 font-sans font-normal">({v.label})</span>
                   </button>
                 ))}
               </div>
@@ -602,9 +602,9 @@ export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
                   value={template}
                   onChange={(e) => setTemplate(e.target.value)}
                   placeholder="Andika ujumbe wako hapa..."
-                  className="w-full bg-[#07111F] border border-gray-700/80 rounded-xl sm:rounded-2xl p-3.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#F58220]/25 focus:border-[#F58220] leading-relaxed font-mono transition"
+                  className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-700/80 rounded-xl sm:rounded-2xl p-3.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F58220]/25 focus:border-[#F58220] leading-relaxed font-mono transition"
                 ></textarea>
-                <div className="flex items-center justify-end gap-3 text-[10px] text-gray-400 mt-1.5 font-mono">
+                <div className="flex items-center justify-end gap-3 text-[10px] text-slate-600 dark:text-gray-400 mt-1.5 font-mono">
                   <span>{template.length} herufi</span>
                   <span className="text-[#D8AA45] font-semibold">
                     ~{Math.max(1, Math.ceil(template.length / 160))} SMS kwa kila mtu
@@ -614,22 +614,22 @@ export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
             </div>
 
             {/* Cost & SMS Count Estimation */}
-            <div className="bg-[#07111F] p-4 rounded-2xl border border-gray-800 space-y-2.5 text-xs">
-              <div className="flex justify-between items-center text-gray-300">
+            <div className="bg-slate-50 dark:bg-[#07111F] p-4 rounded-2xl border border-slate-200 dark:border-gray-800 space-y-2.5 text-xs">
+              <div className="flex justify-between items-center text-slate-700 dark:text-gray-300">
                 <span>Sender ID / Kutoka kwa:</span>
-                <span className="font-bold text-white font-mono bg-[#0B1B2D] px-2.5 py-0.5 rounded border border-gray-800">
+                <span className="font-bold text-slate-900 dark:text-white font-mono bg-white dark:bg-[#0B1B2D] px-2.5 py-0.5 rounded border border-slate-200 dark:border-gray-800">
                   KADIEXPRESS
                 </span>
               </div>
-              <div className="flex justify-between items-center text-gray-300">
+              <div className="flex justify-between items-center text-slate-700 dark:text-gray-300">
                 <span>Jumla ya SMS zitakazotumika:</span>
-                <span className="font-bold text-white font-mono">{recipients.length} SMS</span>
+                <span className="font-bold text-slate-900 dark:text-white font-mono">{recipients.length} SMS</span>
               </div>
-              <div className="flex justify-between items-center text-gray-300">
+              <div className="flex justify-between items-center text-slate-700 dark:text-gray-300">
                 <span>Kadirio la Gharama (TZS {SMS_COST_PER_MESSAGE} / SMS):</span>
                 <span className="font-bold text-[#D8AA45] font-mono">{formatTZS(totalEstimatedCost)}</span>
               </div>
-              <div className="flex justify-between items-center text-gray-300 pt-2 border-t border-gray-800">
+              <div className="flex justify-between items-center text-slate-700 dark:text-gray-300 pt-2 border-t border-slate-200 dark:border-gray-800">
                 <span>Salio lako la SMS Wallet:</span>
                 <span className={`font-bold font-mono ${((mesejiAccount?.balance) ?? 0) >= recipients.length ? 'text-emerald-400' : 'text-red-400'}`}>
                   {((mesejiAccount?.balance) ?? 0).toLocaleString()} SMS
@@ -640,7 +640,7 @@ export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
             <button
               type="submit"
               disabled={recipients.length === 0 || isSending}
-              className="w-full bg-[#F58220] hover:bg-[#E07218] disabled:opacity-50 text-white text-xs font-bold py-3.5 px-6 rounded-xl sm:rounded-2xl shadow-lg shadow-[#F58220]/25 transition flex items-center justify-center gap-2 text-center"
+              className="w-full bg-[#F58220] hover:bg-[#E07218] disabled:opacity-50 text-slate-900 dark:text-white text-xs font-bold py-3.5 px-6 rounded-xl sm:rounded-2xl shadow-lg shadow-[#F58220]/25 transition flex items-center justify-center gap-2 text-center"
             >
               {isSending ? (
                 <>
@@ -659,29 +659,29 @@ export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
         <div className="lg:col-span-5 space-y-6">
           
           {/* Live Preview Card */}
-          <div className="bg-[#0B1B2D] border border-gray-800 p-5 sm:p-6 rounded-2xl sm:rounded-3xl shadow-xl space-y-4">
-            <div className="flex items-center justify-between border-b border-gray-800 pb-3">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+          <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 p-5 sm:p-6 rounded-2xl sm:rounded-3xl shadow-xl space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-gray-800 pb-3">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#D8AA45]" /> Hakiki ya Ujumbe (Live Preview)
               </h3>
-              <span className="text-[10px] text-gray-400 font-mono">Simu Mfano</span>
+              <span className="text-[10px] text-slate-600 dark:text-gray-400 font-mono">Simu Mfano</span>
             </div>
             
-            <p className="text-[11px] text-gray-400">Hivi ndivyo mpokeaji wa kwanza atakavyopokea ujumbe kwenye simu yake:</p>
+            <p className="text-[11px] text-slate-600 dark:text-gray-400">Hivi ndivyo mpokeaji wa kwanza atakavyopokea ujumbe kwenye simu yake:</p>
             
             {/* Phone Screen Mockup */}
-            <div className="bg-[#07111F] rounded-2xl border border-gray-800 p-4 space-y-3 shadow-inner">
-              <div className="flex items-center justify-between border-b border-gray-800/80 pb-2 text-[10px] text-gray-400">
+            <div className="bg-slate-50 dark:bg-[#07111F] rounded-2xl border border-slate-200 dark:border-gray-800 p-4 space-y-3 shadow-inner">
+              <div className="flex items-center justify-between border-b border-slate-200 dark:border-gray-800/80 pb-2 text-[10px] text-slate-600 dark:text-gray-400">
                 <span className="font-bold text-[#F58220]">KADIEXPRESS</span>
                 <span>Sasa Hivi</span>
               </div>
-              <div className="bg-[#0B1B2D] p-3.5 rounded-2xl border border-gray-800 font-mono text-xs text-gray-200 whitespace-pre-wrap leading-relaxed shadow-sm">
+              <div className="bg-white dark:bg-[#0B1B2D] p-3.5 rounded-2xl border border-slate-200 dark:border-gray-800 font-mono text-xs text-slate-700 dark:text-gray-200 whitespace-pre-wrap leading-relaxed shadow-sm">
                 {previewRendered}
               </div>
             </div>
 
-            <div className="text-[10px] text-gray-400 pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-gray-800/60">
-              <span>Mfano: <strong className="text-white">{sampleContributor.name}</strong> ({sampleContributor.phone})</span>
+            <div className="text-[10px] text-slate-600 dark:text-gray-400 pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 dark:border-gray-800/60">
+              <span>Mfano: <strong className="text-slate-900 dark:text-white">{sampleContributor.name}</strong> ({sampleContributor.phone})</span>
               <span className="text-emerald-400 font-bold font-mono">
                 {previewRendered.length} Herufi (~{Math.max(1, Math.ceil(previewRendered.length / 160))} SMS)
               </span>
@@ -689,10 +689,10 @@ export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
           </div>
 
           {/* Campaign History */}
-          <div className="bg-[#0B1B2D] border border-gray-800 p-5 sm:p-6 rounded-2xl sm:rounded-3xl shadow-xl space-y-4">
-            <div className="flex items-center justify-between border-b border-gray-800 pb-3">
-              <h3 className="text-sm font-bold text-white">Historia ya Kampeni za SMS</h3>
-              <span className="text-[10px] text-gray-400 font-mono">{smsCampaigns.length} Zimetumwa</span>
+          <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 p-5 sm:p-6 rounded-2xl sm:rounded-3xl shadow-xl space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-gray-800 pb-3">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">Historia ya Kampeni za SMS</h3>
+              <span className="text-[10px] text-slate-600 dark:text-gray-400 font-mono">{smsCampaigns.length} Zimetumwa</span>
             </div>
             
             <div className="space-y-3 max-h-[380px] overflow-y-auto pr-1">
@@ -702,20 +702,20 @@ export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
                 (smsCampaigns || []).map(camp => (
                   <div 
                     key={camp.id}
-                    className="bg-[#07111F] p-3.5 sm:p-4 rounded-2xl border border-gray-800 hover:border-gray-700 transition space-y-2 group cursor-pointer"
+                    className="bg-slate-50 dark:bg-[#07111F] p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-gray-800 hover:border-slate-300 dark:border-gray-700 transition space-y-2 group cursor-pointer"
                     onClick={() => setSelectedReportCampaign(camp)}
                   >
                     <div className="flex items-center justify-between">
-                      <p className="text-xs font-bold text-white flex items-center gap-1.5 group-hover:text-[#F58220] transition">
+                      <p className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5 group-hover:text-[#F58220] transition">
                         {camp.title} <ChevronRight className="w-3.5 h-3.5 text-gray-500 group-hover:translate-x-0.5 transition-transform" />
                       </p>
                       <span className="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 text-[10px] font-bold rounded-full border border-emerald-500/20">
                         {camp.status}
                       </span>
                     </div>
-                    <p className="text-[11px] text-gray-400 line-clamp-2">{camp.messageTemplate}</p>
-                    <div className="flex items-center justify-between text-[10px] text-gray-500 pt-2 border-t border-gray-800/80 font-mono">
-                      <span>Watumaji: <strong className="text-white">{camp.recipientCount}</strong></span>
+                    <p className="text-[11px] text-slate-600 dark:text-gray-400 line-clamp-2">{camp.messageTemplate}</p>
+                    <div className="flex items-center justify-between text-[10px] text-gray-500 pt-2 border-t border-slate-200 dark:border-gray-800/80 font-mono">
+                      <span>Watumaji: <strong className="text-slate-900 dark:text-white">{camp.recipientCount}</strong></span>
                       <span className="text-emerald-400 font-semibold">Zilizofikishwa: {camp.deliveredCount}</span>
                       {camp.batch_id && (
                         <button
@@ -743,36 +743,36 @@ export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
       {/* SMS Campaign Report Modal */}
       {selectedReportCampaign && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#0B1B2D] border border-gray-800 w-full max-w-lg rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl animate-fadeIn">
-            <div className="flex items-center justify-between border-b border-gray-800 pb-4">
+          <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 w-full max-w-lg rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl animate-fadeIn">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-gray-800 pb-4">
               <div>
                 <span className="text-[10px] text-emerald-400 uppercase font-bold tracking-wider">Ripoti ya Kampeni ya Meseji API</span>
-                <h3 className="text-lg font-extrabold text-white">{selectedReportCampaign.title}</h3>
+                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">{selectedReportCampaign.title}</h3>
               </div>
               <button 
                 onClick={() => setSelectedReportCampaign(null)}
-                className="text-gray-400 hover:text-white text-lg font-bold p-1"
+                className="text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:text-white text-lg font-bold p-1"
               >
                 ✕
               </button>
             </div>
 
             <div className="grid grid-cols-3 gap-3 text-center">
-              <div className="bg-[#07111F] p-3 rounded-2xl border border-gray-800">
-                <span className="text-[10px] text-gray-400 block">Walengwa</span>
-                <p className="text-base font-extrabold text-white mt-1">{selectedReportCampaign.recipientCount}</p>
+              <div className="bg-slate-50 dark:bg-[#07111F] p-3 rounded-2xl border border-slate-200 dark:border-gray-800">
+                <span className="text-[10px] text-slate-600 dark:text-gray-400 block">Walengwa</span>
+                <p className="text-base font-extrabold text-slate-900 dark:text-white mt-1">{selectedReportCampaign.recipientCount}</p>
               </div>
-              <div className="bg-[#07111F] p-3 rounded-2xl border border-gray-800">
-                <span className="text-[10px] text-gray-400 block">Zilizofikishwa</span>
+              <div className="bg-slate-50 dark:bg-[#07111F] p-3 rounded-2xl border border-slate-200 dark:border-gray-800">
+                <span className="text-[10px] text-slate-600 dark:text-gray-400 block">Zilizofikishwa</span>
                 <p className="text-base font-extrabold text-emerald-400 mt-1">{selectedReportCampaign.deliveredCount}</p>
               </div>
-              <div className="bg-[#07111F] p-3 rounded-2xl border border-gray-800">
-                <span className="text-[10px] text-gray-400 block">Zilizofeli</span>
+              <div className="bg-slate-50 dark:bg-[#07111F] p-3 rounded-2xl border border-slate-200 dark:border-gray-800">
+                <span className="text-[10px] text-slate-600 dark:text-gray-400 block">Zilizofeli</span>
                 <p className="text-base font-extrabold text-red-400 mt-1">{selectedReportCampaign.failedCount}</p>
               </div>
             </div>
 
-            <div className="bg-[#07111F] p-4 rounded-2xl border border-gray-800 space-y-2.5 text-xs text-gray-300">
+            <div className="bg-slate-50 dark:bg-[#07111F] p-4 rounded-2xl border border-slate-200 dark:border-gray-800 space-y-2.5 text-xs text-slate-700 dark:text-gray-300">
               <div className="flex justify-between">
                 <span>Batch ID:</span>
                 <span className="font-mono text-[#D8AA45]">{selectedReportCampaign.batch_id || 'N/A'}</span>
@@ -785,11 +785,11 @@ export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
               </div>
               <div className="flex justify-between">
                 <span>Aina ya Hadhira:</span>
-                <span className="font-bold text-white">{selectedReportCampaign.audienceType}</span>
+                <span className="font-bold text-slate-900 dark:text-white">{selectedReportCampaign.audienceType}</span>
               </div>
               <div className="flex justify-between">
                 <span>Tarehe na Saa:</span>
-                <span className="font-bold text-white">{selectedReportCampaign.date}</span>
+                <span className="font-bold text-slate-900 dark:text-white">{selectedReportCampaign.date}</span>
               </div>
               <div className="flex justify-between">
                 <span>Gharama Halisi:</span>
@@ -798,15 +798,15 @@ export const SmsCenterView: React.FC<SmsCenterViewProps> = (props) => {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-gray-400">Ujumbe uliotumwa:</label>
-              <div className="bg-[#07111F] p-3.5 rounded-2xl border border-gray-800 text-xs font-mono text-gray-300">
+              <label className="text-xs font-bold text-slate-600 dark:text-gray-400">Ujumbe uliotumwa:</label>
+              <div className="bg-slate-50 dark:bg-[#07111F] p-3.5 rounded-2xl border border-slate-200 dark:border-gray-800 text-xs font-mono text-slate-700 dark:text-gray-300">
                 {selectedReportCampaign.messageTemplate}
               </div>
             </div>
 
             <button
               onClick={() => setSelectedReportCampaign(null)}
-              className="w-full bg-[#07111F] hover:bg-gray-800 border border-gray-700 text-white text-xs font-bold py-3 px-4 rounded-xl transition"
+              className="w-full bg-slate-50 dark:bg-[#07111F] hover:bg-slate-200 dark:hover:bg-gray-800 border border-slate-300 dark:border-gray-700 text-slate-900 dark:text-white text-xs font-bold py-3 px-4 rounded-xl transition"
             >
               Funga Ripoti
             </button>

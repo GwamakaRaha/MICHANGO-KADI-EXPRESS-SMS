@@ -60,7 +60,7 @@ import { LoginScreen } from "./components/LoginScreen";
 
 export default function App() {
   // 1. ALL HOOKS MUST BE CALLED UNCONDITIONALLY AT THE TOP
-  const { user: authUser, loading, tenantId, logout } = useAuth();
+  const { user: authUser, userData, loading, tenantId, logout } = useAuth();
 
   const [user, setUser] = useState(INITIAL_USER);
 
@@ -96,7 +96,11 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
     
   // Core Data state with Firestore
-  const { data: events, add: addEvent, update: updateEvent, remove: removeEvent } = useEvents(true);
+  const { data: allEvents, add: addEvent, update: updateEvent, remove: removeEvent } = useEvents(true);
+  
+  // Filter events: Admin sees all, Client sees only their assigned event
+  const events = isAdmin ? (allEvents || []) : (allEvents || []).filter(e => e.id === userData?.assignedEventId);
+
   const [currentEventId, setCurrentEventId] = useState<string>('');
   const { data: contributors, add: addContributor, addWithId: addContributorWithId, update: updateContributor, remove: removeContributor } = useSubcollection<Contributor>('contributors', currentEventId, true);
   const { data: payments, add: addPayment, addWithId: addPaymentWithId, update: updatePayment, remove: removePayment } = useSubcollection<Payment>('payments', currentEventId, true);
@@ -118,6 +122,7 @@ export default function App() {
 
   // Global modals triggered from quick actions
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [showCreateEventModal, setShowCreateEventModal] = useState(false);
   const [showRecordPaymentModal, setShowRecordPaymentModal] = useState(false);
   const [showAddTaskModal, setShowAddTaskModal] = useState(false);
@@ -179,9 +184,9 @@ export default function App() {
   // 2. CONDITIONAL RETURNS HAPPEN AFTER ALL HOOKS
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#07111F] text-white flex flex-col items-center justify-center space-y-4">
+      <div className="min-h-screen bg-slate-50 dark:bg-[#07111F] text-slate-900 dark:text-white flex flex-col items-center justify-center space-y-4">
         <div className="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
-        <p className="text-gray-300 font-medium text-lg">Inapakia Kadi Express Mchango...</p>
+        <p className="text-slate-700 dark:text-gray-300 font-medium text-lg">Inapakia Kadi Express Mchango...</p>
       </div>
     );
   }
@@ -316,7 +321,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#07111F] flex flex-col font-sans text-gray-100">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#07111F] flex flex-col font-sans text-slate-800 dark:text-gray-100">
       {/* Navbar */}
       <Navbar
         user={user}
@@ -332,6 +337,8 @@ export default function App() {
         onCreateEventClick={() => setShowCreateEventModal(true)}
         onLogout={logout}
         onToggleMobileMenu={() => setMobileMenuOpen(prev => !prev)}
+        isSidebarCollapsed={isSidebarCollapsed}
+        onToggleSidebar={() => setIsSidebarCollapsed(prev => !prev)}
       />
 
       <div className="flex-1 flex min-w-0 relative">
@@ -346,11 +353,13 @@ export default function App() {
           setCurrentEventId={setCurrentEventId}
           onOpenCreateEvent={() => setShowCreateEventModal(true)}
           isMobileOpen={mobileMenuOpen}
+          isCollapsed={isSidebarCollapsed}
+          onToggleCollapse={() => setIsSidebarCollapsed(prev => !prev)}
           onCloseMobile={() => setMobileMenuOpen(false)}
         />
 
         {/* Main Content Area */}
-        <div className="flex-1 flex flex-col min-w-0 bg-[#07111F]">
+        <div className="flex-1 flex flex-col min-w-0 bg-slate-50 dark:bg-[#07111F]">
           <main className="flex-1 p-4 lg:p-8 overflow-y-auto">
             {activeTab === 'clients' && isAdmin && (
               <ClientAccountsView
@@ -698,7 +707,7 @@ export default function App() {
           <div className="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200 my-auto max-h-[90vh] overflow-y-auto border border-gray-100">
             <button
               onClick={() => setShowCreateEventModal(false)}
-              className="absolute top-4 right-4 sm:top-5 sm:right-5 text-gray-400 hover:text-gray-600 p-1.5 rounded-full hover:bg-gray-100 transition"
+              className="absolute top-4 right-4 sm:top-5 sm:right-5 text-slate-600 dark:text-gray-400 hover:text-gray-600 p-1.5 rounded-full hover:bg-gray-100 transition"
             >
               <X className="w-5 h-5" />
             </button>
@@ -775,7 +784,7 @@ export default function App() {
                 </button>
                 <button
                   type="submit"
-                  className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 transition text-center"
+                  className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-slate-900 dark:text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 transition text-center"
                 >
                   Hifadhi Tukio
                 </button>
@@ -791,7 +800,7 @@ export default function App() {
           <div className="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200 my-auto max-h-[90vh] overflow-y-auto border border-gray-100">
             <button
               onClick={() => setShowRecordPaymentModal(false)}
-              className="absolute top-4 right-4 sm:top-5 sm:right-5 text-gray-400 hover:text-gray-600 p-1.5 rounded-full hover:bg-gray-100 transition"
+              className="absolute top-4 right-4 sm:top-5 sm:right-5 text-slate-600 dark:text-gray-400 hover:text-gray-600 p-1.5 rounded-full hover:bg-gray-100 transition"
             >
               <X className="w-5 h-5" />
             </button>
@@ -932,7 +941,7 @@ export default function App() {
                 </button>
                 <button
                   type="submit"
-                  className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 transition text-center"
+                  className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-slate-900 dark:text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 transition text-center"
                 >
                   Hifadhi Malipo
                 </button>

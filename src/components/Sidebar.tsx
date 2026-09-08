@@ -62,6 +62,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   isAdmin = false,
   isMobileOpen = false,
   onCloseMobile,
+  isCollapsed = false,
+  onToggleCollapse,
 }) => {
   const handleTabChange = (tab: ActiveTab) => {
     if (onTabChange) onTabChange(tab);
@@ -105,7 +107,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <>
       <div className="p-4 flex-1 space-y-1 overflow-y-auto">
         <div className="px-3 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-wider">
-          Menyu ya Mfumo
+          {isCollapsed ? "..." : "Menyu ya Mfumo"}
         </div>
         {menuItems.map(item => {
           const isActive = activeTab === item.id;
@@ -113,19 +115,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <button
               key={item.id}
               onClick={() => handleTabChange(item.id)}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition ${
+              title={isCollapsed ? item.label : undefined}
+              className={`w-full flex items-center ${isCollapsed ? "justify-center px-0" : "justify-between px-3.5"} py-2.5 rounded-xl text-xs sm:text-sm font-medium transition ${
                 isActive
                   ? 'bg-[#F58220] text-white shadow-lg shadow-[#F58220]/25 font-semibold'
-                  : 'text-gray-300 hover:bg-[#0B1B2D] hover:text-white'
+                  : 'text-slate-700 dark:text-gray-300 hover:bg-white dark:bg-[#0B1B2D] hover:text-slate-900 dark:text-white'
               }`}
             >
               <div className="flex items-center gap-3 truncate">
-                <span className={isActive ? 'text-white' : 'text-gray-400'}>{item.icon}</span>
-                <span className="truncate">{item.label}</span>
+                <span className={isActive ? 'text-slate-900 dark:text-white' : 'text-slate-600 dark:text-gray-400'}>{item.icon}</span>
+                {!isCollapsed && <span className="truncate">{item.label}</span>}
               </div>
-              {item.badge && (
+              {!isCollapsed && item.badge && (
                 <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
-                  isActive ? 'bg-white/20 text-white' : 'bg-[#F58220]/20 text-[#F58220]'
+                  isActive ? 'bg-white/20 text-slate-900 dark:text-white' : 'bg-[#F58220]/20 text-[#F58220]'
                 }`}>
                   {item.badge}
                 </span>
@@ -136,11 +139,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Bottom info */}
-      <div className="p-4 m-3 bg-[#0B1B2D] border border-gray-800 rounded-xl text-center">
+      <div className="p-4 m-3 bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 rounded-xl text-center">
         <div className="flex items-center justify-center gap-1.5 text-xs text-[#F58220] font-semibold mb-1">
-          <Sparkles className="w-3.5 h-3.5" /> Kadi Express Mchango
+          <Sparkles className="w-3.5 h-3.5" /> {isCollapsed ? "" : "Kadi Express Mchango"}
         </div>
-        <p className="text-[11px] text-gray-400">Mfumo Rahisi wa Shughuli</p>
+        <p className="text-[11px] text-slate-600 dark:text-gray-400">Mfumo Rahisi wa Shughuli</p>
       </div>
     </>
   );
@@ -148,7 +151,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden md:flex flex-col w-64 bg-[#07111F] border-r border-gray-800 h-[calc(100vh-4rem)] sticky top-16 select-none shrink-0">
+      <aside className={`hidden md:flex flex-col ${isCollapsed ? "w-20 items-center" : "w-64"} transition-all duration-300 bg-slate-50 dark:bg-[#07111F] border-r border-slate-200 dark:border-gray-800 h-[calc(100vh-4rem)] sticky top-16 select-none shrink-0`}>
         {renderSidebarContent()}
       </aside>
 
@@ -159,12 +162,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
             className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity" 
             onClick={onCloseMobile}
           />
-          <div className="relative flex flex-col w-72 max-w-[80vw] bg-[#07111F] border-r border-gray-800 h-full z-10 shadow-2xl">
-            <div className="p-4 border-b border-gray-800 flex items-center justify-between">
-              <span className="font-bold text-white text-sm">Menyu ya Mfumo</span>
+          <div className="relative flex flex-col w-72 max-w-[80vw] bg-slate-50 dark:bg-[#07111F] border-r border-slate-200 dark:border-gray-800 h-full z-10 shadow-2xl">
+            <div className="p-4 border-b border-slate-200 dark:border-gray-800 flex items-center justify-between">
+              <span className="font-bold text-slate-900 dark:text-white text-sm">Menyu ya Mfumo</span>
               <button 
                 onClick={onCloseMobile}
-                className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition"
+                className="p-1.5 rounded-lg text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-gray-800 transition"
               >
                 <X className="w-5 h-5" />
               </button>

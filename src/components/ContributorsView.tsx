@@ -19,7 +19,7 @@ interface ContributorsViewProps {
 
 export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
   const currentEvent = props.currentEvent || props.event;
-  if (!currentEvent) return <div className="p-6 text-white">Hakuna tukio lililochaguliwa.</div>;
+  if (!currentEvent) return <div className="p-6 text-slate-900 dark:text-white">Hakuna tukio lililochaguliwa.</div>;
   const {
     contributors,
     payments,
@@ -225,20 +225,20 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
       {/* Header & Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-white">Wachangiaji (Contributors)</h1>
-          <p className="text-xs text-gray-400 mt-1">Simamia orodha ya wote waliotoa ahadi na michango kwa {currentEvent?.name || 'Tukio'}.</p>
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Wachangiaji (Contributors)</h1>
+          <p className="text-xs text-slate-600 dark:text-gray-400 mt-1">Simamia orodha ya wote waliotoa ahadi na michango kwa {currentEvent?.name || 'Tukio'}.</p>
         </div>
 
         <div className="flex items-center gap-3">
           <button
             onClick={() => setShowImportModal(true)}
-            className="bg-[#0B1B2D] hover:bg-[#122740] border border-gray-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-2"
+            className="bg-white dark:bg-[#0B1B2D] hover:bg-slate-100 dark:hover:bg-[#122740] border border-slate-300 dark:border-gray-700 text-slate-900 dark:text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-2"
           >
             <Upload className="w-4 h-4 text-[#D8AA45]" /> Import Excel/CSV
           </button>
           <button
             onClick={() => setShowAddModal(true)}
-            className="bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-[#F58220]/25 transition flex items-center gap-2"
+            className="bg-[#F58220] hover:bg-[#E07218] text-slate-900 dark:text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-[#F58220]/25 transition flex items-center gap-2"
           >
             <Plus className="w-4 h-4" /> Ongeza Mchangiaji
           </button>
@@ -246,20 +246,20 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
       </div>
 
       {/* Search & Filters */}
-      <div className="bg-[#0B1B2D] border border-gray-800 rounded-2xl p-4 flex flex-col md:flex-row gap-4 items-center justify-between shadow-lg">
+      <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 rounded-2xl p-4 flex flex-col md:flex-row gap-4 items-center justify-between shadow-lg">
         <div className="relative w-full md:w-96 flex items-center">
-          <Search className="absolute left-3.5 w-4 h-4 text-gray-400 pointer-events-none" />
+          <Search className="absolute left-3.5 w-4 h-4 text-slate-600 dark:text-gray-400 pointer-events-none" />
           <input
             type="text"
             placeholder="Tafuta kwa jina, simu, au mahali..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-[#07111F] border border-gray-700/80 rounded-xl pl-10 pr-9 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#F58220] transition"
+            className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-700/80 rounded-xl pl-10 pr-9 py-2.5 text-xs text-slate-900 dark:text-white placeholder-gray-500 focus:outline-none focus:border-[#F58220] transition"
           />
           {searchTerm && (
             <button
               onClick={() => setSearchTerm('')}
-              className="absolute right-3 p-1 text-gray-400 hover:text-white transition rounded-full hover:bg-gray-800"
+              className="absolute right-3 p-1 text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:text-white transition rounded-full hover:bg-slate-200 dark:hover:bg-gray-800"
               title="Futa utafutaji"
             >
               <X className="w-3.5 h-3.5" />
@@ -269,7 +269,7 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
 
         <div className="flex flex-wrap items-center gap-3 w-full md:w-auto justify-between md:justify-end">
           {(searchTerm || statusFilter !== 'All' || categoryFilter !== 'All') && (
-            <span className="text-[11px] font-medium text-gray-400 bg-[#07111F] px-2.5 py-1.5 rounded-lg border border-gray-800">
+            <span className="text-[11px] font-medium text-slate-600 dark:text-gray-400 bg-slate-50 dark:bg-[#07111F] px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-gray-800">
               Matokeo: <strong className="text-[#F58220] font-mono">{filteredContributors.length}</strong> / {contributors.length}
             </span>
           )}
@@ -279,7 +279,7 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="bg-[#07111F] border border-gray-700/80 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#F58220]"
+              className="bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-700/80 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
             >
               <option value="All">Hali Zote (All Status)</option>
               <option value="Paid">Waliomaliza (Paid)</option>
@@ -291,7 +291,7 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="bg-[#07111F] border border-gray-700/80 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#F58220]"
+              className="bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-700/80 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
             >
               <option value="All">Makundi Yote (Categories)</option>
               <option value="Family">Family (Familia)</option>
@@ -306,11 +306,11 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
       </div>
 
       {/* Contributors Table */}
-      <div className="bg-[#0B1B2D] border border-gray-800 rounded-3xl overflow-hidden shadow-xl">
+      <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 rounded-3xl overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#07111F]/80 border-b border-gray-800 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+              <tr className="bg-slate-50 dark:bg-[#07111F]/80 border-b border-slate-200 dark:border-gray-800 text-[11px] font-semibold text-slate-600 dark:text-gray-400 uppercase tracking-wider">
                 <th className="py-4 px-6">Mchangiaji</th>
                 <th className="py-4 px-4">Kundi</th>
                 <th className="py-4 px-4">Ahadi</th>
@@ -334,7 +334,7 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
                     <tr 
                       key={c.id || `fallback-con-${idx}-${Math.random()}`} 
                       onClick={() => onSelectContributor(c)}
-                      className="hover:bg-gray-800/40 transition cursor-pointer group"
+                      className="hover:bg-slate-200 dark:hover:bg-gray-800/40 transition cursor-pointer group"
                     >
                       <td className="py-4 px-6">
                         <div className="flex items-center gap-3">
@@ -342,19 +342,19 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
                             {c?.name?.charAt(0) || "?"}
                           </div>
                           <div>
-                            <p className="font-semibold text-white group-hover:text-[#F58220] transition">{c.name}</p>
-                            <p className="text-[11px] text-gray-400 flex items-center gap-1 mt-0.5">
+                            <p className="font-semibold text-slate-900 dark:text-white group-hover:text-[#F58220] transition">{c.name}</p>
+                            <p className="text-[11px] text-slate-600 dark:text-gray-400 flex items-center gap-1 mt-0.5">
                               <Phone className="w-3 h-3 text-gray-500" /> {formatPhoneNumber(c.phone)}
                             </p>
                           </div>
                         </div>
                       </td>
                       <td className="py-4 px-4">
-                        <span className="px-2.5 py-1 bg-[#07111F] border border-gray-800 rounded-lg text-[11px] text-gray-300 font-medium">
+                        <span className="px-2.5 py-1 bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-800 rounded-lg text-[11px] text-slate-700 dark:text-gray-300 font-medium">
                           {c.category}
                         </span>
                       </td>
-                      <td className="py-4 px-4 font-bold text-white">
+                      <td className="py-4 px-4 font-bold text-slate-900 dark:text-white">
                         {formatTZS(c.pledgedAmount)}
                       </td>
                       <td className="py-4 px-4 font-bold text-emerald-400">
@@ -367,7 +367,7 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
                         <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold ${
                           stats.status === 'Paid' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' :
                           stats.status === 'Partial' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' :
-                          stats.status === 'No Pledge' ? 'bg-gray-800 text-gray-400' :
+                          stats.status === 'No Pledge' ? 'bg-gray-800 text-slate-600 dark:text-gray-400' :
                           'bg-rose-500/10 text-rose-400 border border-rose-500/20'
                         }`}>
                           {stats.status === 'Paid' ? 'Amemaliza' :
@@ -377,13 +377,13 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
                       </td>
                       <td className="py-4 px-6 text-right">
                         <div className="flex items-center justify-end gap-2">
-                          <button onClick={(e) => { e.stopPropagation(); setEditingContributor(c); setShowAddModal(true); }} className="p-2 rounded-lg bg-[#07111F] text-gray-400 hover:text-white hover:bg-blue-600 transition" title="Hariri">
+                          <button onClick={(e) => { e.stopPropagation(); setEditingContributor(c); setShowAddModal(true); }} className="p-2 rounded-lg bg-slate-50 dark:bg-[#07111F] text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:text-white hover:bg-blue-600 transition" title="Hariri">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
                           </button>
-                          <button onClick={(e) => { e.stopPropagation(); if (props.onDeleteContributor) props.onDeleteContributor(c.id); }} className="p-2 rounded-lg bg-[#07111F] text-gray-400 hover:text-white hover:bg-red-600 transition" title="Futa">
+                          <button onClick={(e) => { e.stopPropagation(); if (props.onDeleteContributor) props.onDeleteContributor(c.id); }} className="p-2 rounded-lg bg-slate-50 dark:bg-[#07111F] text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:text-white hover:bg-red-600 transition" title="Futa">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
                           </button>
-                          <button className="p-2 rounded-lg bg-[#07111F] text-gray-400 group-hover:text-white group-hover:bg-[#F58220] transition">
+                          <button className="p-2 rounded-lg bg-slate-50 dark:bg-[#07111F] text-slate-600 dark:text-gray-400 group-hover:text-slate-900 dark:text-white group-hover:bg-[#F58220] transition">
                             <ChevronRight className="w-4 h-4" />
                           </button>
                         </div>
@@ -400,11 +400,11 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
       {/* Add Contributor Modal */}
       {showAddModal && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-[#0B1B2D] border border-gray-700/80 rounded-2xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
-            <h3 className="text-base sm:text-lg font-bold text-white mb-1">
+          <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-700/80 rounded-2xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
+            <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1">
               {editingContributor ? 'Hariri Mchangiaji' : 'Ongeza Mchangiaji Mpya'}
             </h3>
-            <p className="text-xs text-gray-400 mb-5 sm:mb-6">Weka taarifa za mchangiaji na ahadi yake kwa {currentEvent?.name || 'Tukio'}.</p>
+            <p className="text-xs text-slate-600 dark:text-gray-400 mb-5 sm:mb-6">Weka taarifa za mchangiaji na ahadi yake kwa {currentEvent?.name || 'Tukio'}.</p>
 
             <form onSubmit={handleSaveContributor} className="space-y-4">
               {saveError && (
@@ -414,26 +414,26 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
                 </div>
               )}
               <div>
-                <label className="block text-xs font-semibold text-gray-300 mb-1">Jina Kamili *</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Jina Kamili *</label>
                 <input
                   type="text"
                   required
                   placeholder="Mf. Amina Hassan"
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
-                  className="w-full bg-[#07111F] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                  className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-300 mb-1">Namba ya Simu * (+255...)</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Namba ya Simu * (+255...)</label>
                 <input
                   type="text"
                   required
                   placeholder="0712 345 678"
                   value={newPhone}
                   onChange={(e) => handlePhoneChange(e.target.value)}
-                  className="w-full bg-[#07111F] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                  className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                 />
                 {duplicateWarning && (
                   <p className="text-[11px] text-amber-400 mt-1 flex items-center gap-1">
@@ -444,11 +444,11 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-300 mb-1">Kundi (Category)</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Kundi (Category)</label>
                   <select
                     value={newCategory}
                     onChange={(e) => setNewCategory(e.target.value as ContributorCategory)}
-                    className="w-full bg-[#07111F] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                    className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                   >
                     <option value="Family">Family (Familia)</option>
                     <option value="Friends">Friends (Marafiki)</option>
@@ -459,62 +459,62 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-300 mb-1">Kiasi cha Ahadi (TSh)</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Kiasi cha Ahadi (TSh)</label>
                   <input
                     type="number"
                     placeholder="500000"
                     value={newPledgedAmount}
                     onChange={(e) => setNewPledgedAmount(e.target.value)}
-                    className="w-full bg-[#07111F] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                    className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-300 mb-1">Barua Pepe (Email - Si lazima)</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Barua Pepe (Email - Si lazima)</label>
                   <input
                     type="email"
                     placeholder="amina@gmail.com"
                     value={newEmail}
                     onChange={(e) => setNewEmail(e.target.value)}
-                    className="w-full bg-[#07111F] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                    className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-300 mb-1">Mahali (Location)</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Mahali (Location)</label>
                   <input
                     type="text"
                     placeholder="Kinondoni, Dar"
                     value={newLocation}
                     onChange={(e) => setNewLocation(e.target.value)}
-                    className="w-full bg-[#07111F] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                    className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-300 mb-1">Maelezo (Notes)</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Maelezo (Notes)</label>
                 <textarea
                   rows={2}
                   placeholder="Maelezo mafupi..."
                   value={newNotes}
                   onChange={(e) => setNewNotes(e.target.value)}
-                  className="w-full bg-[#07111F] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                  className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                 ></textarea>
               </div>
 
-              <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 sm:gap-3 pt-4 border-t border-gray-800">
+              <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 sm:gap-3 pt-4 border-t border-slate-200 dark:border-gray-800">
                 <button
                   type="button"
                   onClick={() => { setShowAddModal(false); setEditingContributor(null); }}
-                  className="w-full sm:w-auto bg-[#07111F] hover:bg-gray-800 text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition text-center"
+                  className="w-full sm:w-auto bg-slate-50 dark:bg-[#07111F] hover:bg-slate-200 dark:hover:bg-gray-800 text-slate-700 dark:text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition text-center"
                 >
                   Ghairi
                 </button>
                 <button
                   type="submit"
-                  className="w-full sm:w-auto bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg shadow-[#F58220]/25 transition text-center"
+                  className="w-full sm:w-auto bg-[#F58220] hover:bg-[#E07218] text-slate-900 dark:text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg shadow-[#F58220]/25 transition text-center"
                 >
                   Hifadhi Mchangiaji
                 </button>
@@ -527,9 +527,9 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
       {/* Import Excel/CSV Modal */}
       {showImportModal && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#0B1B2D] border border-gray-700 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative">
-            <h3 className="text-lg font-bold text-white mb-1">Import Wachangiaji (CSV/Excel)</h3>
-            <p className="text-xs text-gray-400 mb-6">Weka data kwa muundo wa: Jina, Namba ya Simu, Kiasi cha Ahadi (kila mstari kwa mchangiaji mmoja).</p>
+          <div className="bg-white dark:bg-[#0B1B2D] border border-slate-300 dark:border-gray-700 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative">
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1">Import Wachangiaji (CSV/Excel)</h3>
+            <p className="text-xs text-slate-600 dark:text-gray-400 mb-6">Weka data kwa muundo wa: Jina, Namba ya Simu, Kiasi cha Ahadi (kila mstari kwa mchangiaji mmoja).</p>
 
             <div className="space-y-4">
               <div>
@@ -538,41 +538,41 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
                   placeholder="Amina Hassan, 0712111222, 500000&#10;Joseph Mallya, 0754333444, 300000"
                   value={importText}
                   onChange={(e) => setImportText(e.target.value)}
-                  className="w-full bg-[#07111F] border border-gray-700 rounded-xl p-3.5 text-xs text-white font-mono focus:outline-none focus:border-[#F58220]"
+                  className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl p-3.5 text-xs text-slate-900 dark:text-white font-mono focus:outline-none focus:border-[#F58220]"
                 ></textarea>
               </div>
 
               <button
                 onClick={handleParseImport}
-                className="w-full bg-[#07111F] hover:bg-gray-800 border border-gray-700 text-[#F58220] text-xs font-bold py-2.5 rounded-xl transition"
+                className="w-full bg-slate-50 dark:bg-[#07111F] hover:bg-slate-200 dark:hover:bg-gray-800 border border-slate-300 dark:border-gray-700 text-[#F58220] text-xs font-bold py-2.5 rounded-xl transition"
               >
                 Hakiki Data (Preview Import)
               </button>
 
               {importPreview.length > 0 && (
-                <div className="bg-[#07111F] p-4 rounded-xl border border-gray-800 space-y-3">
-                  <div className="grid grid-cols-3 gap-2 text-center text-xs pb-2 border-b border-gray-800">
-                    <div className="bg-[#0B1B2D] p-2 rounded-lg">
-                      <p className="text-gray-400 text-[10px]">Detected</p>
-                      <p className="font-bold text-white">{importPreview.length}</p>
+                <div className="bg-slate-50 dark:bg-[#07111F] p-4 rounded-xl border border-slate-200 dark:border-gray-800 space-y-3">
+                  <div className="grid grid-cols-3 gap-2 text-center text-xs pb-2 border-b border-slate-200 dark:border-gray-800">
+                    <div className="bg-white dark:bg-[#0B1B2D] p-2 rounded-lg">
+                      <p className="text-slate-600 dark:text-gray-400 text-[10px]">Detected</p>
+                      <p className="font-bold text-slate-900 dark:text-white">{importPreview.length}</p>
                     </div>
-                    <div className="bg-[#0B1B2D] p-2 rounded-lg">
-                      <p className="text-gray-400 text-[10px]">Valid</p>
+                    <div className="bg-white dark:bg-[#0B1B2D] p-2 rounded-lg">
+                      <p className="text-slate-600 dark:text-gray-400 text-[10px]">Valid</p>
                       <p className="font-bold text-emerald-400">{(importPreview || []).filter(p => p.valid && !p.duplicate).length}</p>
                     </div>
-                    <div className="bg-[#0B1B2D] p-2 rounded-lg">
-                      <p className="text-gray-400 text-[10px]">Requires Attention</p>
+                    <div className="bg-white dark:bg-[#0B1B2D] p-2 rounded-lg">
+                      <p className="text-slate-600 dark:text-gray-400 text-[10px]">Requires Attention</p>
                       <p className="font-bold text-amber-400">{(importPreview || []).filter(p => p.requiresAttention).length}</p>
                     </div>
                   </div>
 
                   <div className="max-h-40 overflow-y-auto space-y-1.5">
                     {(importPreview || []).map((row, idx) => (
-                      <div key={`preview-${idx}`} className="flex items-center justify-between text-xs text-gray-300 py-1.5 px-2 bg-[#0B1B2D]/50 rounded-lg border border-gray-800/80">
+                      <div key={`preview-${idx}`} className="flex items-center justify-between text-xs text-slate-700 dark:text-gray-300 py-1.5 px-2 bg-white dark:bg-[#0B1B2D]/50 rounded-lg border border-slate-200 dark:border-gray-800/80">
                         <div>
-                          <p className="font-semibold text-white flex items-center gap-1.5">
+                          <p className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
                             {row.name || '<Jina Halipo>'} 
-                            <span className="text-[10px] text-gray-400">({row.phone || '<Simu Halipo>'})</span>
+                            <span className="text-[10px] text-slate-600 dark:text-gray-400">({row.phone || '<Simu Halipo>'})</span>
                           </p>
                           {row.duplicate && (
                             <span className="text-[10px] text-amber-400 flex items-center gap-0.5 mt-0.5">
@@ -596,14 +596,14 @@ export const ContributorsView: React.FC<ContributorsViewProps> = (props) => {
                 <button
                   type="button"
                   onClick={() => setShowImportModal(false)}
-                  className="bg-[#07111F] hover:bg-gray-800 text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition"
+                  className="bg-slate-50 dark:bg-[#07111F] hover:bg-slate-200 dark:hover:bg-gray-800 text-slate-700 dark:text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition"
                 >
                   Funga
                 </button>
                 <button
                   onClick={handleConfirmImport}
                   disabled={importPreview.length === 0}
-                  className="bg-[#F58220] hover:bg-[#E07218] disabled:opacity-50 text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition"
+                  className="bg-[#F58220] hover:bg-[#E07218] disabled:opacity-50 text-slate-900 dark:text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition"
                 >
                   Thibitisha & Hifadhi ({importPreview.length})
                 </button>

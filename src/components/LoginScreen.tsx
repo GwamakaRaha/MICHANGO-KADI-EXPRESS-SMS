@@ -52,14 +52,14 @@ export const LoginScreen: React.FC = () => {
   const displayError = localError || authError;
 
   return (
-    <div className="min-h-screen bg-[#07111F] flex items-center justify-center p-4 sm:p-6 font-sans">
-      <div className="bg-[#0B1B2D] border border-gray-800 p-6 sm:p-10 rounded-3xl max-w-md w-full shadow-2xl relative">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#07111F] flex items-center justify-center p-4 sm:p-6 font-sans">
+      <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 p-6 sm:p-10 rounded-3xl max-w-md w-full shadow-2xl relative">
         <div className="text-center space-y-2 mb-8">
           <div className="w-14 h-14 bg-[#F58220]/10 border border-[#F58220]/30 rounded-2xl flex items-center justify-center mx-auto text-[#F58220]">
             <Sparkles className="w-7 h-7" />
           </div>
-          <h1 className="text-2xl font-black text-white tracking-tight">Kadi Express Mchango</h1>
-          <p className="text-xs text-gray-400">Mfumo wa Usimamizi wa Harambee, Michango & Kamati</p>
+          <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">Kadi Express Mchango</h1>
+          <p className="text-xs text-slate-600 dark:text-gray-400">Mfumo wa Usimamizi wa Harambee, Michango & Kamati</p>
         </div>
 
         {displayError && (
@@ -72,15 +72,15 @@ export const LoginScreen: React.FC = () => {
         {loading ? (
           <div className="py-12 text-center space-y-3">
             <div className="w-10 h-10 border-4 border-[#F58220] border-t-transparent rounded-full animate-spin mx-auto"></div>
-            <p className="text-xs font-semibold text-gray-400">Inathibitisha akaunti yako...</p>
+            <p className="text-xs font-semibold text-slate-600 dark:text-gray-400">Inathibitisha akaunti yako...</p>
           </div>
         ) : (
           <div className="space-y-6">
             {/* Info Notice about Admin managed accounts */}
-            <div className="bg-[#07111F] border border-gray-800 p-3.5 rounded-2xl flex items-center gap-3">
+            <div className="bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-800 p-3.5 rounded-2xl flex items-center gap-3">
               <KeyRound className="w-5 h-5 text-[#F58220] shrink-0" />
-              <div className="text-[11px] text-gray-300">
-                <span className="font-semibold text-white block">Akaunti ya Mteja:</span>
+              <div className="text-[11px] text-slate-700 dark:text-gray-300">
+                <span className="font-semibold text-slate-900 dark:text-white block">Akaunti ya Mteja:</span>
                 Ingiza barua pepe na nenosiri ulilopewa na msimamizi wako.
               </div>
             </div>
@@ -88,7 +88,7 @@ export const LoginScreen: React.FC = () => {
             {/* Email & Password Login Form */}
             <form onSubmit={handleEmailSubmit} className="space-y-3.5">
               <div>
-                <label className="block text-[11px] font-semibold text-gray-300 mb-1">Barua Pepe (Email) *</label>
+                <label className="block text-[11px] font-semibold text-slate-700 dark:text-gray-300 mb-1">Barua Pepe (Email) *</label>
                 <div className="relative">
                   <Mail className="w-4 h-4 text-gray-500 absolute left-3.5 top-2.5" />
                   <input
@@ -97,13 +97,13 @@ export const LoginScreen: React.FC = () => {
                     placeholder="mteja@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full bg-[#07111F] border border-gray-700 rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                    className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-gray-300 mb-1">Nenosiri (Password) *</label>
+                <label className="block text-[11px] font-semibold text-slate-700 dark:text-gray-300 mb-1">Nenosiri (Password) *</label>
                 <div className="relative">
                   <Lock className="w-4 h-4 text-gray-500 absolute left-3.5 top-2.5" />
                   <input
@@ -113,7 +113,7 @@ export const LoginScreen: React.FC = () => {
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full bg-[#07111F] border border-gray-700 rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                    className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                   />
                 </div>
               </div>
@@ -121,22 +121,22 @@ export const LoginScreen: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-[#F58220] hover:bg-[#E07218] text-white font-bold py-3 px-4 rounded-xl transition text-xs shadow-lg shadow-[#F58220]/25 disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full bg-[#F58220] hover:bg-[#E07218] text-slate-900 dark:text-white font-bold py-3 px-4 rounded-xl transition text-xs shadow-lg shadow-[#F58220]/25 disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 Ingia Mfumoni <ArrowRight className="w-4 h-4" />
               </button>
             </form>
 
             <div className="relative flex items-center justify-center">
-              <div className="border-t border-gray-800 w-full"></div>
-              <span className="bg-[#0B1B2D] px-3 text-[10px] text-gray-500 uppercase font-bold tracking-wider relative">au ingia kwa google (admin)</span>
+              <div className="border-t border-slate-200 dark:border-gray-800 w-full"></div>
+              <span className="bg-white dark:bg-[#0B1B2D] px-3 text-[10px] text-gray-500 uppercase font-bold tracking-wider relative">au ingia kwa google (admin)</span>
             </div>
 
             {/* Google Sign In Button */}
             <button
               onClick={handleGoogleLogin}
               disabled={isSubmitting}
-              className="w-full bg-[#07111F] hover:bg-gray-800 border border-gray-700 hover:border-gray-600 text-white font-semibold py-3 px-4 rounded-xl transition text-xs flex items-center justify-center gap-3 shadow-sm disabled:opacity-50"
+              className="w-full bg-slate-50 dark:bg-[#07111F] hover:bg-slate-200 dark:hover:bg-gray-800 border border-slate-300 dark:border-gray-700 hover:border-gray-600 text-slate-900 dark:text-white font-semibold py-3 px-4 rounded-xl transition text-xs flex items-center justify-center gap-3 shadow-sm disabled:opacity-50"
             >
               <svg className="w-4 h-4 bg-white rounded-full p-0.5" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
@@ -147,7 +147,7 @@ export const LoginScreen: React.FC = () => {
               Ingia na Google (Admin)
             </button>
 
-            <div className="pt-2 border-t border-gray-800 text-center">
+            <div className="pt-2 border-t border-slate-200 dark:border-gray-800 text-center">
               <button
                 type="button"
                 onClick={handleDemoLogin}
@@ -161,7 +161,7 @@ export const LoginScreen: React.FC = () => {
           </div>
         )}
 
-        <div className="mt-8 pt-4 border-t border-gray-800 text-center text-[10px] text-gray-500 flex items-center justify-center gap-1.5">
+        <div className="mt-8 pt-4 border-t border-slate-200 dark:border-gray-800 text-center text-[10px] text-gray-500 flex items-center justify-center gap-1.5">
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Kadi Express Mchango • Salama & Rahisi Kutumia
         </div>
       </div>

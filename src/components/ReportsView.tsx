@@ -20,7 +20,7 @@ export const ReportsView: React.FC<ReportsViewProps> = (props) => {
   if (!currentEvent) {
     return (
       <div className="p-8 text-[#07111F] min-h-[400px] flex items-center justify-center">
-        <p className="text-gray-400 font-medium text-sm">Hakuna tukio lililochaguliwa.</p>
+        <p className="text-slate-600 dark:text-gray-400 font-medium text-sm">Hakuna tukio lililochaguliwa.</p>
       </div>
     );
   }
@@ -159,37 +159,37 @@ export const ReportsView: React.FC<ReportsViewProps> = (props) => {
       `}</style>
 
       {/* Top Header & View Mode Selector (Screen Only) */}
-      <div className="no-print flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-[#0B1B2D]/80 border border-gray-800 p-4 sm:p-6 rounded-2xl sm:rounded-3xl backdrop-blur-md shadow-xl">
+      <div className="no-print flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white dark:bg-[#0B1B2D]/80 border border-slate-200 dark:border-gray-800 p-4 sm:p-6 rounded-2xl sm:rounded-3xl backdrop-blur-md shadow-xl">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Ripoti & Meeting Handouts</h1>
+            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Ripoti & Meeting Handouts</h1>
             <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-[#D8AA45]/15 text-[#D8AA45] border border-[#D8AA45]/30 font-mono">
               A4 Swahili Format
             </span>
           </div>
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs text-slate-600 dark:text-gray-400 mt-1">
             Tengeneza Taarifa za Kamati za A4 tayari kwa kuchapishwa (Print) au kushiriki kwenye vikundi vya WhatsApp.
           </p>
         </div>
 
         {/* Action & Mode Selector Buttons */}
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="bg-[#07111F] p-1 rounded-xl border border-gray-800 flex items-center gap-1">
+          <div className="bg-slate-50 dark:bg-[#07111F] p-1 rounded-xl border border-slate-200 dark:border-gray-800 flex items-center gap-1">
             <button
               onClick={() => setActiveReportMode('a4_print')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${activeReportMode === 'a4_print' ? 'bg-[#F58220] text-white shadow' : 'text-gray-400 hover:text-white'}`}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${activeReportMode === 'a4_print' ? 'bg-[#F58220] text-white shadow' : 'text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:text-white'}`}
             >
               <FileText className="w-3.5 h-3.5" /> A4 Handout
             </button>
             <button
               onClick={() => setActiveReportMode('whatsapp')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${activeReportMode === 'whatsapp' ? 'bg-emerald-600 text-white shadow' : 'text-gray-400 hover:text-white'}`}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${activeReportMode === 'whatsapp' ? 'bg-emerald-600 text-white shadow' : 'text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:text-white'}`}
             >
               <Share2 className="w-3.5 h-3.5" /> WhatsApp Text
             </button>
             <button
               onClick={() => setActiveReportMode('interactive')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${activeReportMode === 'interactive' ? 'bg-[#D8AA45] text-white shadow' : 'text-gray-400 hover:text-white'}`}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${activeReportMode === 'interactive' ? 'bg-[#D8AA45] text-slate-900 dark:text-white shadow' : 'text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:text-white'}`}
             >
               <Layers className="w-3.5 h-3.5" /> Skrini Interactive
             </button>
@@ -197,7 +197,7 @@ export const ReportsView: React.FC<ReportsViewProps> = (props) => {
 
           <button
             onClick={handlePrint}
-            className="bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-2 shadow-lg shadow-[#F58220]/20 active:scale-95"
+            className="bg-[#F58220] hover:bg-[#E07218] text-slate-900 dark:text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-2 shadow-lg shadow-[#F58220]/20 active:scale-95"
           >
             <Printer className="w-4 h-4" /> Chapisha / Hifadhi PDF (A4)
           </button>
@@ -205,9 +205,9 @@ export const ReportsView: React.FC<ReportsViewProps> = (props) => {
       </div>
 
       {/* Filter Options Bar (Screen Only) */}
-      <div className="no-print bg-[#0B1B2D] border border-gray-800 p-4 rounded-2xl flex flex-wrap items-center justify-between gap-4 text-xs">
+      <div className="no-print bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 p-4 rounded-2xl flex flex-wrap items-center justify-between gap-4 text-xs">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-1.5 text-gray-400 font-semibold">
+          <div className="flex items-center gap-1.5 text-slate-600 dark:text-gray-400 font-semibold">
             <Filter className="w-3.5 h-3.5 text-[#F58220]" />
             <span>Kipengele cha Mkutano:</span>
           </div>
@@ -216,17 +216,17 @@ export const ReportsView: React.FC<ReportsViewProps> = (props) => {
             value={meetingTitle}
             onChange={(e) => setMeetingTitle(e.target.value)}
             placeholder="Kichwa cha Mkutano..."
-            className="bg-[#07111F] border border-gray-700/80 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#F58220] w-64"
+            className="bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-700/80 rounded-xl px-3 py-1.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220] w-64"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <div>
-            <span className="text-gray-400 mr-2 font-semibold">Kundi:</span>
+            <span className="text-slate-600 dark:text-gray-400 mr-2 font-semibold">Kundi:</span>
             <select
               value={filterCategory}
               onChange={(e) => setFilterCategory(e.target.value as any)}
-              className="bg-[#07111F] border border-gray-700/80 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+              className="bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-700/80 rounded-xl px-3 py-1.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
             >
               <option value="All">Makundi Yote</option>
               <option value="Family">Familia</option>
@@ -239,11 +239,11 @@ export const ReportsView: React.FC<ReportsViewProps> = (props) => {
           </div>
 
           <div>
-            <span className="text-gray-400 mr-2 font-semibold">Hali:</span>
+            <span className="text-slate-600 dark:text-gray-400 mr-2 font-semibold">Hali:</span>
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value as any)}
-              className="bg-[#07111F] border border-gray-700/80 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+              className="bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-700/80 rounded-xl px-3 py-1.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
             >
               <option value="All">Wachangiaji Wote</option>
               <option value="Outstanding">Wanaodaiwa Salio</option>
@@ -255,14 +255,14 @@ export const ReportsView: React.FC<ReportsViewProps> = (props) => {
 
       {/* VIEW MODE 1: WHATSAPP TEXT GENERATOR */}
       {activeReportMode === 'whatsapp' && (
-        <div className="no-print bg-[#0B1B2D] border border-gray-800 p-6 rounded-3xl shadow-xl space-y-4">
+        <div className="no-print bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 p-6 rounded-3xl shadow-xl space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
+            <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Share2 className="w-5 h-5 text-emerald-400" /> WhatsApp Handout Generator
             </h3>
             <button
               onClick={handleCopyWhatsApp}
-              className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition flex items-center gap-2 shadow-lg shadow-emerald-600/25 active:scale-95"
+              className="bg-emerald-600 hover:bg-emerald-500 text-slate-900 dark:text-white font-bold text-xs px-4 py-2.5 rounded-xl transition flex items-center gap-2 shadow-lg shadow-emerald-600/25 active:scale-95"
             >
               {copiedWhatsApp ? (
                 <>
@@ -276,11 +276,11 @@ export const ReportsView: React.FC<ReportsViewProps> = (props) => {
             </button>
           </div>
 
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-slate-600 dark:text-gray-400">
             Ujumbe huu umeandaliwa maalum kwa ajili ya kutumwa kwenye kundi la WhatsApp la kamati ili kutoa mrejesho wa haraka.
           </p>
 
-          <pre className="bg-[#07111F] border border-gray-800 p-4 rounded-2xl text-xs text-emerald-300 font-mono whitespace-pre-wrap leading-relaxed overflow-x-auto selection:bg-emerald-500 selection:text-black">
+          <pre className="bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-800 p-4 rounded-2xl text-xs text-emerald-300 font-mono whitespace-pre-wrap leading-relaxed overflow-x-auto selection:bg-emerald-500 selection:text-black">
             {generateWhatsAppHandout()}
           </pre>
         </div>
@@ -288,38 +288,38 @@ export const ReportsView: React.FC<ReportsViewProps> = (props) => {
 
       {/* VIEW MODE 2: INTERACTIVE DASHBOARD */}
       {activeReportMode === 'interactive' && (
-        <div className="no-print bg-[#0B1B2D] border border-gray-800 p-6 rounded-3xl shadow-xl space-y-6">
+        <div className="no-print bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 p-6 rounded-3xl shadow-xl space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-            <div className="bg-[#07111F] p-4 rounded-2xl border border-gray-800">
-              <span className="text-xs text-gray-400 block">Lengo Kuu (Target)</span>
-              <p className="text-xl font-extrabold text-white mt-1">{formatTZS(totalTarget)}</p>
+            <div className="bg-slate-50 dark:bg-[#07111F] p-4 rounded-2xl border border-slate-200 dark:border-gray-800">
+              <span className="text-xs text-slate-600 dark:text-gray-400 block">Lengo Kuu (Target)</span>
+              <p className="text-xl font-extrabold text-slate-900 dark:text-white mt-1">{formatTZS(totalTarget)}</p>
             </div>
-            <div className="bg-[#07111F] p-4 rounded-2xl border border-gray-800">
-              <span className="text-xs text-gray-400 block">Ahadi Zote ({pledgePercent}%)</span>
+            <div className="bg-slate-50 dark:bg-[#07111F] p-4 rounded-2xl border border-slate-200 dark:border-gray-800">
+              <span className="text-xs text-slate-600 dark:text-gray-400 block">Ahadi Zote ({pledgePercent}%)</span>
               <p className="text-xl font-extrabold text-[#D8AA45] mt-1">{formatTZS(calcTotalPledged)}</p>
             </div>
-            <div className="bg-[#07111F] p-4 rounded-2xl border border-gray-800">
-              <span className="text-xs text-gray-400 block">Zilizokusanywa ({progressPercent}%)</span>
+            <div className="bg-slate-50 dark:bg-[#07111F] p-4 rounded-2xl border border-slate-200 dark:border-gray-800">
+              <span className="text-xs text-slate-600 dark:text-gray-400 block">Zilizokusanywa ({progressPercent}%)</span>
               <p className="text-xl font-extrabold text-emerald-400 mt-1">{formatTZS(calcTotalCollected)}</p>
             </div>
-            <div className="bg-[#07111F] p-4 rounded-2xl border border-gray-800">
-              <span className="text-xs text-gray-400 block">Salio Linalodaiwa</span>
+            <div className="bg-slate-50 dark:bg-[#07111F] p-4 rounded-2xl border border-slate-200 dark:border-gray-800">
+              <span className="text-xs text-slate-600 dark:text-gray-400 block">Salio Linalodaiwa</span>
               <p className="text-xl font-extrabold text-amber-400 mt-1">{formatTZS(calcTotalOutstanding)}</p>
             </div>
           </div>
 
           <div>
-            <h4 className="text-sm font-bold text-white mb-3 flex items-center gap-2">
+            <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
               <Users className="w-4 h-4 text-[#F58220]" /> Uchanganuzi wa Makundi
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {categoryStats.map(cs => (
-                <div key={cs.category} className="bg-[#07111F] p-3.5 rounded-2xl border border-gray-800 text-xs space-y-1.5">
-                  <div className="flex justify-between font-bold text-white">
+                <div key={cs.category} className="bg-slate-50 dark:bg-[#07111F] p-3.5 rounded-2xl border border-slate-200 dark:border-gray-800 text-xs space-y-1.5">
+                  <div className="flex justify-between font-bold text-slate-900 dark:text-white">
                     <span>{cs.category}</span>
                     <span className="text-[#D8AA45] font-mono">{cs.count} watu</span>
                   </div>
-                  <div className="flex justify-between text-gray-400 font-mono text-[11px]">
+                  <div className="flex justify-between text-slate-600 dark:text-gray-400 font-mono text-[11px]">
                     <span>Ahadi: {formatTZS(cs.pledged)}</span>
                     <span className="text-emerald-400">Paid: {formatTZS(cs.paid)}</span>
                   </div>
@@ -339,7 +339,7 @@ export const ReportsView: React.FC<ReportsViewProps> = (props) => {
         <div className="border-b-2 border-gray-900 pb-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-[#07111F] rounded-xl text-[#F58220] flex items-center justify-center font-extrabold text-xl shadow print:border print:border-gray-900">
+              <div className="w-12 h-12 bg-slate-50 dark:bg-[#07111F] rounded-xl text-[#F58220] flex items-center justify-center font-extrabold text-xl shadow print:border print:border-gray-900">
                 K
               </div>
               <div>

@@ -11,7 +11,7 @@ interface CalendarViewProps {
 
 export const CalendarView: React.FC<CalendarViewProps> = (props) => {
   const currentEvent = props.currentEvent || props.event;
-  if (!currentEvent) return <div className="p-6 text-white">Hakuna tukio lililochaguliwa.</div>;
+  if (!currentEvent) return <div className="p-6 text-slate-900 dark:text-white">Hakuna tukio lililochaguliwa.</div>;
   const { meetings, tasks } = props;
   const [filterType, setFilterType] = useState<'All' | 'Meetings' | 'Tasks' | 'Milestones'>('All');
 
@@ -97,8 +97,8 @@ export const CalendarView: React.FC<CalendarViewProps> = (props) => {
     <div className="space-y-6 pb-12">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-white">Kalenda ya Tukio (Event Calendar)</h1>
-          <p className="text-xs text-gray-400 mt-1">Ratiba kamili inayounganisha mikutano, majukumu, tarehe za mwisho na siku kuu ya {currentEvent.name}.</p>
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Kalenda ya Tukio (Event Calendar)</h1>
+          <p className="text-xs text-slate-600 dark:text-gray-400 mt-1">Ratiba kamili inayounganisha mikutano, majukumu, tarehe za mwisho na siku kuu ya {currentEvent.name}.</p>
         </div>
 
         {/* Filter Pills */}
@@ -112,7 +112,7 @@ export const CalendarView: React.FC<CalendarViewProps> = (props) => {
             <button
               key={f.key}
               onClick={() => setFilterType(f.key as any)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition border ${filterType === f.key ? 'bg-[#F58220] border-[#F58220] text-white shadow-lg shadow-[#F58220]/25' : 'bg-[#0B1B2D] border-gray-800 text-gray-300 hover:border-gray-600'}`}
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition border ${filterType === f.key ? 'bg-[#F58220] border-[#F58220] text-slate-900 dark:text-white shadow-lg shadow-[#F58220]/25' : 'bg-white dark:bg-[#0B1B2D] border-slate-200 dark:border-gray-800 text-slate-700 dark:text-gray-300 hover:border-gray-600'}`}
             >
               {f.label}
             </button>
@@ -123,34 +123,34 @@ export const CalendarView: React.FC<CalendarViewProps> = (props) => {
       {/* Calendar Timeline / List */}
       <div className="space-y-3">
         {filteredItems.length === 0 ? (
-          <div className="bg-[#0B1B2D] border border-gray-800 rounded-3xl p-12 text-center text-gray-500">
+          <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 rounded-3xl p-12 text-center text-gray-500">
             Hakuna matukio yaliyopangwa kwenye kalenda kwa sasa.
           </div>
         ) : (
           (filteredItems || []).map((item, idx) => (
-            <div key={item.id} className="bg-[#0B1B2D] border border-gray-800 p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg hover:border-gray-700 transition">
+            <div key={item.id} className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg hover:border-slate-300 dark:border-gray-700 transition">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#07111F] border border-gray-800 flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-2xl bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-800 flex items-center justify-center shrink-0">
                   {item.icon}
                 </div>
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-bold text-white">{item.title}</h3>
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">{item.title}</h3>
                     <span className={`px-2.5 py-0.5 text-[10px] font-bold rounded-full border ${item.badgeColor}`}>
                       {item.type}
                     </span>
                   </div>
-                  <p className="text-xs text-gray-400">{item.details}</p>
+                  <p className="text-xs text-slate-600 dark:text-gray-400">{item.details}</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 self-end sm:self-center bg-[#07111F] px-4 py-2.5 rounded-xl border border-gray-800 text-xs text-gray-300 font-medium shrink-0">
+              <div className="flex items-center gap-3 self-end sm:self-center bg-slate-50 dark:bg-[#07111F] px-4 py-2.5 rounded-xl border border-slate-200 dark:border-gray-800 text-xs text-slate-700 dark:text-gray-300 font-medium shrink-0">
                 <CalendarIcon className="w-4 h-4 text-[#D8AA45]" />
                 <span>{item.date}</span>
                 {item.time && (
                   <>
                     <span className="text-gray-600">|</span>
-                    <Clock className="w-3.5 h-3.5 text-gray-400" />
+                    <Clock className="w-3.5 h-3.5 text-slate-600 dark:text-gray-400" />
                     <span>{item.time}</span>
                   </>
                 )}

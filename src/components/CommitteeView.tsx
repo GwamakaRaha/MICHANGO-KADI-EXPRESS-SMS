@@ -14,7 +14,7 @@ interface CommitteeViewProps {
 
 export const CommitteeView: React.FC<CommitteeViewProps> = (props) => {
   const currentEvent = props.currentEvent || props.event;
-  if (!currentEvent) return <div className="p-6 text-white">Hakuna tukio lililochaguliwa.</div>;
+  if (!currentEvent) return <div className="p-6 text-slate-900 dark:text-white">Hakuna tukio lililochaguliwa.</div>;
   const { committee, onAddMember } = props;
   const [showModal, setShowModal] = useState(false);
   const [showRolesModal, setShowRolesModal] = useState(false);
@@ -64,21 +64,21 @@ export const CommitteeView: React.FC<CommitteeViewProps> = (props) => {
     <div className="space-y-8 pb-12">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-white">Kamati ya Tukio (Wedding Committee)</h1>
-          <p className="text-xs text-gray-400 mt-1">Simamia wanakamati, majukumu na mamlaka yao ya kiusalama kwa {currentEvent.name}.</p>
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Kamati ya Tukio (Wedding Committee)</h1>
+          <p className="text-xs text-slate-600 dark:text-gray-400 mt-1">Simamia wanakamati, majukumu na mamlaka yao ya kiusalama kwa {currentEvent.name}.</p>
         </div>
 
         <div className="flex items-center gap-3">
           <button
             onClick={() => setShowRolesModal(true)}
-            className="bg-[#0B1B2D] border border-gray-700 hover:border-gray-500 text-gray-200 text-xs font-semibold px-4 py-3 rounded-xl transition flex items-center gap-1.5"
+            className="bg-white dark:bg-[#0B1B2D] border border-slate-300 dark:border-gray-700 hover:border-gray-500 text-slate-700 dark:text-gray-200 text-xs font-semibold px-4 py-3 rounded-xl transition flex items-center gap-1.5"
           >
             <Shield className="w-4 h-4 text-[#D8AA45]" /> Mamlaka & Roles
           </button>
 
           <button
             onClick={() => setShowModal(true)}
-            className="bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-5 py-3 rounded-xl shadow-lg shadow-[#F58220]/25 transition flex items-center gap-2"
+            className="bg-[#F58220] hover:bg-[#E07218] text-slate-900 dark:text-white text-xs font-bold px-5 py-3 rounded-xl shadow-lg shadow-[#F58220]/25 transition flex items-center gap-2"
           >
             <Plus className="w-4 h-4" /> Ongeza Mjumbe
           </button>
@@ -87,32 +87,32 @@ export const CommitteeView: React.FC<CommitteeViewProps> = (props) => {
 
       {/* Stats Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-[#0B1B2D] border border-gray-800 p-5 rounded-3xl shadow-xl flex items-center gap-4">
+        <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 p-5 rounded-3xl shadow-xl flex items-center gap-4">
           <div className="w-12 h-12 rounded-2xl bg-[#F58220]/10 text-[#F58220] flex items-center justify-center font-bold">
             <Users className="w-6 h-6" />
           </div>
           <div>
-            <span className="text-[10px] text-gray-400 uppercase font-semibold">Jumla ya Wanakamati</span>
-            <p className="text-xl font-extrabold text-white mt-0.5">{totalMembers} Members</p>
+            <span className="text-[10px] text-slate-600 dark:text-gray-400 uppercase font-semibold">Jumla ya Wanakamati</span>
+            <p className="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">{totalMembers} Members</p>
           </div>
         </div>
 
-        <div className="bg-[#0B1B2D] border border-gray-800 p-5 rounded-3xl shadow-xl flex items-center gap-4">
+        <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 p-5 rounded-3xl shadow-xl flex items-center gap-4">
           <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold">
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <div>
-            <span className="text-[10px] text-gray-400 uppercase font-semibold">Wanaoshiriki kikamilifu</span>
+            <span className="text-[10px] text-slate-600 dark:text-gray-400 uppercase font-semibold">Wanaoshiriki kikamilifu</span>
             <p className="text-xl font-extrabold text-emerald-400 mt-0.5">{activeCount} Active</p>
           </div>
         </div>
 
-        <div className="bg-[#0B1B2D] border border-gray-800 p-5 rounded-3xl shadow-xl flex items-center gap-4">
+        <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 p-5 rounded-3xl shadow-xl flex items-center gap-4">
           <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold">
             <Clock className="w-6 h-6" />
           </div>
           <div>
-            <span className="text-[10px] text-gray-400 uppercase font-semibold">Wanasubiri Ithibati</span>
+            <span className="text-[10px] text-slate-600 dark:text-gray-400 uppercase font-semibold">Wanasubiri Ithibati</span>
             <p className="text-xl font-extrabold text-amber-400 mt-0.5">{pendingCount} Pending</p>
           </div>
         </div>
@@ -121,7 +121,7 @@ export const CommitteeView: React.FC<CommitteeViewProps> = (props) => {
       {/* Committee Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {(committee || []).map(member => (
-          <div key={member.id} className="bg-[#0B1B2D] border border-gray-800 p-6 rounded-3xl shadow-xl flex flex-col justify-between space-y-4">
+          <div key={member.id} className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 p-6 rounded-3xl shadow-xl flex flex-col justify-between space-y-4">
             <div>
               <div className="flex items-start justify-between mb-4">
                 <div className="w-12 h-12 rounded-2xl bg-[#F58220]/10 text-[#F58220] font-bold flex items-center justify-center text-lg">
@@ -137,19 +137,19 @@ export const CommitteeView: React.FC<CommitteeViewProps> = (props) => {
                 </div>
               </div>
 
-              <h3 className="text-base font-bold text-white">{member.name}</h3>
-              <p className="text-xs text-gray-400 flex items-center gap-1.5 mt-1">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">{member.name}</h3>
+              <p className="text-xs text-slate-600 dark:text-gray-400 flex items-center gap-1.5 mt-1">
                 <Phone className="w-3.5 h-3.5 text-[#F58220]" /> {member.phone}
               </p>
               
-              <p className="text-xs text-gray-300 mt-3 pt-3 border-t border-gray-800 leading-relaxed">
+              <p className="text-xs text-slate-700 dark:text-gray-300 mt-3 pt-3 border-t border-slate-200 dark:border-gray-800 leading-relaxed">
                 <strong>Wajibu:</strong> {member.responsibilities}
               </p>
             </div>
 
-            <div className="flex items-center justify-between pt-2 text-[11px] text-gray-500 border-t border-gray-800/80">
+            <div className="flex items-center justify-between pt-2 text-[11px] text-gray-500 border-t border-slate-200 dark:border-gray-800/80">
               <span>Shughuli ya Mwisho:</span>
-              <span className="text-gray-300 font-medium">{member.lastActivity || 'Leo'}</span>
+              <span className="text-slate-700 dark:text-gray-300 font-medium">{member.lastActivity || 'Leo'}</span>
             </div>
           </div>
         ))}
@@ -158,34 +158,34 @@ export const CommitteeView: React.FC<CommitteeViewProps> = (props) => {
       {/* Roles Definition Modal */}
       {showRolesModal && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-[#0B1B2D] border border-gray-700/80 rounded-2xl sm:rounded-3xl max-w-xl w-full p-5 sm:p-7 shadow-2xl relative space-y-5 my-auto max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-gray-800 pb-3">
-              <h3 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+          <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-700/80 rounded-2xl sm:rounded-3xl max-w-xl w-full p-5 sm:p-7 shadow-2xl relative space-y-5 my-auto max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-gray-800 pb-3">
+              <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Shield className="w-5 h-5 text-[#D8AA45]" /> Mamlaka ya Kamati & Roles
               </h3>
-              <button onClick={() => setShowRolesModal(false)} className="text-gray-400 hover:text-white font-bold p-1">✕</button>
+              <button onClick={() => setShowRolesModal(false)} className="text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:text-white font-bold p-1">✕</button>
             </div>
 
             <div className="space-y-3 max-h-[50vh] overflow-y-auto pr-1">
               {(rolesDefinition || []).map((rd, idx) => (
-                <div key={idx} className="bg-[#07111F] p-3.5 rounded-2xl border border-gray-800 space-y-1">
+                <div key={idx} className="bg-slate-50 dark:bg-[#07111F] p-3.5 rounded-2xl border border-slate-200 dark:border-gray-800 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-extrabold text-[#F58220]">{rd.titleSw}</span>
-                    <span className="text-[10px] px-2 py-0.5 bg-[#0B1B2D] rounded text-gray-400 font-mono">{rd.role}</span>
+                    <span className="text-[10px] px-2 py-0.5 bg-white dark:bg-[#0B1B2D] rounded text-slate-600 dark:text-gray-400 font-mono">{rd.role}</span>
                   </div>
-                  <p className="text-xs text-gray-300">{rd.desc}</p>
+                  <p className="text-xs text-slate-700 dark:text-gray-300">{rd.desc}</p>
                 </div>
               ))}
             </div>
 
-            <div className="text-[11px] text-gray-400 bg-[#07111F] p-3 rounded-xl border border-gray-800 flex items-center gap-2">
+            <div className="text-[11px] text-slate-600 dark:text-gray-400 bg-slate-50 dark:bg-[#07111F] p-3 rounded-xl border border-slate-200 dark:border-gray-800 flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-[#D8AA45] shrink-0" />
               <span>Ruhusa na mamlaka yote yanatekelezwa kikamilifu upande wa seva (Server-side RBAC) kwa usalama wa data.</span>
             </div>
 
             <button
               onClick={() => setShowRolesModal(false)}
-              className="w-full bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold py-3 rounded-xl transition text-center"
+              className="w-full bg-[#F58220] hover:bg-[#E07218] text-slate-900 dark:text-white text-xs font-bold py-3 rounded-xl transition text-center"
             >
               Funga
             </button>
@@ -196,41 +196,41 @@ export const CommitteeView: React.FC<CommitteeViewProps> = (props) => {
       {/* Add Member Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-[#0B1B2D] border border-gray-700/80 rounded-2xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
-            <h3 className="text-base sm:text-lg font-bold text-white mb-1">Ongeza Mjumbe wa Kamati</h3>
-            <p className="text-xs text-gray-400 mb-5 sm:mb-6">Weka taarifa za mjumbe na nafasi yake katika kamati.</p>
+          <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-700/80 rounded-2xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
+            <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1">Ongeza Mjumbe wa Kamati</h3>
+            <p className="text-xs text-slate-600 dark:text-gray-400 mb-5 sm:mb-6">Weka taarifa za mjumbe na nafasi yake katika kamati.</p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-gray-300 mb-1">Jina Kamili *</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Jina Kamili *</label>
                 <input
                   type="text"
                   required
                   placeholder="Mf. Sarah Mhagama"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-[#07111F] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                  className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-300 mb-1">Namba ya Simu *</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Namba ya Simu *</label>
                   <input
                     type="text"
                     required
                     placeholder="0713 999 888"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full bg-[#07111F] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                    className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-300 mb-1">Nafasi (Role) *</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Nafasi (Role) *</label>
                   <select
                     value={role}
                     onChange={(e) => setRole(e.target.value as CommitteeRole)}
-                    className="w-full bg-[#07111F] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                    className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                   >
                     <option value="Owner">Owner (Miliki)</option>
                     <option value="Chairperson">Chairperson (Mwenyekiti)</option>
@@ -244,27 +244,27 @@ export const CommitteeView: React.FC<CommitteeViewProps> = (props) => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-300 mb-1">Wajibu / Majukumu</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Wajibu / Majukumu</label>
                 <input
                   type="text"
                   placeholder="Mf. Kusimamia mapokezi na fedha za michango"
                   value={responsibilities}
                   onChange={(e) => setResponsibilities(e.target.value)}
-                  className="w-full bg-[#07111F] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                  className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                 />
               </div>
 
-              <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 sm:gap-3 pt-4 border-t border-gray-800">
+              <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 sm:gap-3 pt-4 border-t border-slate-200 dark:border-gray-800">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="w-full sm:w-auto bg-[#07111F] hover:bg-gray-800 text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition text-center"
+                  className="w-full sm:w-auto bg-slate-50 dark:bg-[#07111F] hover:bg-slate-200 dark:hover:bg-gray-800 text-slate-700 dark:text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition text-center"
                 >
                   Ghairi
                 </button>
                 <button
                   type="submit"
-                  className="w-full sm:w-auto bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition text-center"
+                  className="w-full sm:w-auto bg-[#F58220] hover:bg-[#E07218] text-slate-900 dark:text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition text-center"
                 >
                   Hifadhi Mjumbe
                 </button>

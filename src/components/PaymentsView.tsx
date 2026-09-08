@@ -54,7 +54,7 @@ interface ParsedPaymentRow {
 
 export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
   const currentEvent = props.currentEvent || props.event;
-  if (!currentEvent) return <div className="p-6 text-white">Hakuna tukio lililochaguliwa.</div>;
+  if (!currentEvent) return <div className="p-6 text-slate-900 dark:text-white">Hakuna tukio lililochaguliwa.</div>;
 
   const {
     payments = [],
@@ -355,20 +355,20 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
       {/* Header & Main Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-white">Malipo (Payment Ledger)</h1>
-          <p className="text-xs text-gray-400 mt-1">Rekodi, fuatilia na ingiza malipo ya michango kwa ajili ya {currentEvent.name}.</p>
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Malipo (Payment Ledger)</h1>
+          <p className="text-xs text-slate-600 dark:text-gray-400 mt-1">Rekodi, fuatilia na ingiza malipo ya michango kwa ajili ya {currentEvent.name}.</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <button
             onClick={() => setShowImportModal(true)}
-            className="bg-[#0B1B2D] hover:bg-[#122740] border border-gray-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-2 shadow-sm"
+            className="bg-white dark:bg-[#0B1B2D] hover:bg-slate-100 dark:hover:bg-[#122740] border border-slate-300 dark:border-gray-700 text-slate-900 dark:text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-2 shadow-sm"
           >
             <Upload className="w-4 h-4 text-[#D8AA45]" /> Import Malipo (CSV)
           </button>
           <button
             onClick={() => setShowModal(true)}
-            className="bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-[#F58220]/25 transition flex items-center gap-2"
+            className="bg-[#F58220] hover:bg-[#E07218] text-slate-900 dark:text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-[#F58220]/25 transition flex items-center gap-2"
           >
             <Plus className="w-4 h-4" /> Rekodi Malipo Mapya
           </button>
@@ -376,11 +376,11 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
       </div>
 
       {/* Summary Banner */}
-      <div className="bg-[#0B1B2D] border border-gray-800 p-5 sm:p-6 rounded-3xl shadow-xl flex items-center justify-between">
+      <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 p-5 sm:p-6 rounded-3xl shadow-xl flex items-center justify-between">
         <div>
-          <span className="text-xs text-gray-400 block font-medium">Jumla ya Fedha Zilizopokelewa</span>
+          <span className="text-xs text-slate-600 dark:text-gray-400 block font-medium">Jumla ya Fedha Zilizopokelewa</span>
           <p className="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1 font-mono">{formatTZS(totalCollected)}</p>
-          <p className="text-[11px] text-gray-400 mt-1 font-medium">Jumla ya miamala: <strong className="text-white">{(payments || []).length}</strong></p>
+          <p className="text-[11px] text-slate-600 dark:text-gray-400 mt-1 font-medium">Jumla ya miamala: <strong className="text-slate-900 dark:text-white">{(payments || []).length}</strong></p>
         </div>
         <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
           <Receipt className="w-6 h-6" />
@@ -388,20 +388,20 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
       </div>
 
       {/* Search & Filter Bar */}
-      <div className="bg-[#0B1B2D] border border-gray-800 rounded-2xl p-4 flex flex-col md:flex-row gap-3 sm:gap-4 items-stretch md:items-center justify-between shadow-lg">
+      <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 rounded-2xl p-4 flex flex-col md:flex-row gap-3 sm:gap-4 items-stretch md:items-center justify-between shadow-lg">
         <div className="relative w-full md:w-96 flex items-center">
-          <Search className="absolute left-3.5 w-4 h-4 text-gray-400 pointer-events-none" />
+          <Search className="absolute left-3.5 w-4 h-4 text-slate-600 dark:text-gray-400 pointer-events-none" />
           <input
             type="text"
             placeholder="Tafuta kwa jina, rejea (ref), njia au tarehe..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-[#07111F] border border-gray-700/80 rounded-xl pl-10 pr-9 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#F58220] transition"
+            className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-700/80 rounded-xl pl-10 pr-9 py-2.5 text-xs text-slate-900 dark:text-white placeholder-gray-500 focus:outline-none focus:border-[#F58220] transition"
           />
           {searchTerm && (
             <button
               onClick={() => setSearchTerm('')}
-              className="absolute right-3 p-1 text-gray-400 hover:text-white transition rounded-full hover:bg-gray-800"
+              className="absolute right-3 p-1 text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:text-white transition rounded-full hover:bg-slate-200 dark:hover:bg-gray-800"
               title="Futa utafutaji"
             >
               <X className="w-3.5 h-3.5" />
@@ -411,7 +411,7 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
 
         <div className="flex flex-wrap items-center gap-3 justify-between md:justify-end">
           {(searchTerm || methodFilter !== 'All') && (
-            <span className="text-[11px] font-medium text-gray-400 bg-[#07111F] px-2.5 py-1.5 rounded-lg border border-gray-800">
+            <span className="text-[11px] font-medium text-slate-600 dark:text-gray-400 bg-slate-50 dark:bg-[#07111F] px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-gray-800">
               Matokeo: <strong className="text-[#F58220] font-mono">{filteredPayments.length}</strong> / {(payments || []).length}
             </span>
           )}
@@ -420,7 +420,7 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
             <select
               value={methodFilter}
               onChange={(e) => setMethodFilter(e.target.value)}
-              className="bg-[#07111F] border border-gray-700/80 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#F58220]"
+              className="bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-700/80 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
             >
               <option value="All">Njia Zote za Malipo</option>
               <option value="M-Pesa">M-Pesa</option>
@@ -437,11 +437,11 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
       </div>
 
       {/* Payments Table */}
-      <div className="bg-[#0B1B2D] border border-gray-800 rounded-3xl overflow-hidden shadow-xl">
+      <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 rounded-3xl overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#07111F]/80 border-b border-gray-800 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+              <tr className="bg-slate-50 dark:bg-[#07111F]/80 border-b border-slate-200 dark:border-gray-800 text-[11px] font-semibold text-slate-600 dark:text-gray-400 uppercase tracking-wider">
                 <th className="py-4 px-6">Tarehe</th>
                 <th className="py-4 px-4">Mchangiaji</th>
                 <th className="py-4 px-4">Njia ya Malipo</th>
@@ -463,29 +463,29 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
                   const contributor = contributors.find(c => c.id === pay.contributorId);
                   const contributorName = contributor?.name || (pay as any).contributorName || 'Mchangiaji';
                   return (
-                    <tr key={pay.id} className="hover:bg-gray-800/40 transition">
-                      <td className="py-4 px-6 text-gray-300 font-medium whitespace-nowrap">{pay.date}</td>
-                      <td className="py-4 px-4 font-semibold text-white">
+                    <tr key={pay.id} className="hover:bg-slate-200 dark:hover:bg-gray-800/40 transition">
+                      <td className="py-4 px-6 text-slate-700 dark:text-gray-300 font-medium whitespace-nowrap">{pay.date}</td>
+                      <td className="py-4 px-4 font-semibold text-slate-900 dark:text-white">
                         <div>
                           <span>{contributorName}</span>
                           {contributor?.phone && (
-                            <span className="block text-[11px] text-gray-400 font-normal">{contributor.phone}</span>
+                            <span className="block text-[11px] text-slate-600 dark:text-gray-400 font-normal">{contributor.phone}</span>
                           )}
                         </div>
                       </td>
                       <td className="py-4 px-4">
-                        <span className="px-2.5 py-1 bg-[#07111F] border border-gray-800 rounded-lg text-[11px] text-[#D8AA45] font-medium inline-block">
+                        <span className="px-2.5 py-1 bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-800 rounded-lg text-[11px] text-[#D8AA45] font-medium inline-block">
                           {pay.method}
                         </span>
                       </td>
                       <td className="py-4 px-4 font-bold text-emerald-400 font-mono whitespace-nowrap">{formatTZS(pay.amount)}</td>
-                      <td className="py-4 px-4 text-gray-400 font-mono">{pay.reference || '—'}</td>
-                      <td className="py-4 px-4 text-gray-400">{pay.recordedBy || 'Msimamizi'}</td>
+                      <td className="py-4 px-4 text-slate-600 dark:text-gray-400 font-mono">{pay.reference || '—'}</td>
+                      <td className="py-4 px-4 text-slate-600 dark:text-gray-400">{pay.recordedBy || 'Msimamizi'}</td>
                       <td className="py-4 px-6 text-right">
                         <div className="flex items-center justify-end gap-2">
                           <button
                             onClick={() => handleShareReceipt(pay)}
-                            className="bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-md"
+                            className="bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-slate-900 dark:text-white text-[11px] font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-md"
                             title="Shiriki Risiti kupitia WhatsApp"
                           >
                             <Share2 className="w-3.5 h-3.5" /> Shiriki Risiti
@@ -493,7 +493,7 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
                           {onDeletePayment && (
                             <button
                               onClick={() => onDeletePayment(pay.id)}
-                              className="p-2 rounded-lg bg-[#07111F] text-gray-400 hover:text-white hover:bg-red-600 transition"
+                              className="p-2 rounded-lg bg-slate-50 dark:bg-[#07111F] text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:text-white hover:bg-red-600 transition"
                               title="Futa Malipo"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -513,10 +513,10 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
       {/* CSV Import Modal */}
       {showImportModal && (
         <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-[#0B1B2D] border border-gray-700/80 rounded-2xl sm:rounded-3xl max-w-3xl w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto">
+          <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-700/80 rounded-2xl sm:rounded-3xl max-w-3xl w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto">
             <button
               onClick={() => setShowImportModal(false)}
-              className="absolute top-4 right-4 sm:top-5 sm:right-5 text-gray-400 hover:text-white p-1.5 rounded-full hover:bg-gray-800 transition"
+              className="absolute top-4 right-4 sm:top-5 sm:right-5 text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:text-white p-1.5 rounded-full hover:bg-slate-200 dark:hover:bg-gray-800 transition"
             >
               <X className="w-5 h-5" />
             </button>
@@ -526,25 +526,25 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
                 <FileSpreadsheet className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-base sm:text-lg font-bold text-white">Import Malipo kwa Mkupuo (CSV Tool)</h3>
-                <p className="text-xs text-gray-400">Ingiza malipo mengi kwa pamoja kwa kupakia faili la Excel/CSV au kuweka maandishi.</p>
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Import Malipo kwa Mkupuo (CSV Tool)</h3>
+                <p className="text-xs text-slate-600 dark:text-gray-400">Ingiza malipo mengi kwa pamoja kwa kupakia faili la Excel/CSV au kuweka maandishi.</p>
               </div>
             </div>
 
             {/* Template banner */}
-            <div className="bg-[#07111F] border border-gray-800 rounded-2xl p-4 mb-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div className="bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-800 rounded-2xl p-4 mb-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold text-white flex items-center gap-1.5">
+                <p className="text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
                   <FileText className="w-4 h-4 text-[#F58220]" /> Muundo wa CSV (Format):
                 </p>
-                <p className="text-[11px] text-gray-400 mt-0.5 font-mono">
+                <p className="text-[11px] text-slate-600 dark:text-gray-400 mt-0.5 font-mono">
                   Jina_au_Simu, Kiasi, Tarehe(YYYY-MM-DD), Njia, Rejea, Maelezo
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleDownloadSampleCSV}
-                className="bg-[#0B1B2D] hover:bg-[#122740] text-[#D8AA45] border border-gray-700 text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shrink-0"
+                className="bg-white dark:bg-[#0B1B2D] hover:bg-slate-100 dark:hover:bg-[#122740] text-[#D8AA45] border border-slate-300 dark:border-gray-700 text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shrink-0"
               >
                 <Download className="w-3.5 h-3.5" /> Pakua Mfano wa CSV
               </button>
@@ -553,13 +553,13 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
             {/* Upload & Paste Area */}
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-gray-300 mb-2">1. Pakia Faili la CSV au Drag & Drop</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-2">1. Pakia Faili la CSV au Drag & Drop</label>
                 <div 
                   onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-gray-700 hover:border-[#F58220] bg-[#07111F]/70 rounded-2xl p-6 text-center cursor-pointer transition group"
+                  className="border-2 border-dashed border-slate-300 dark:border-gray-700 hover:border-[#F58220] bg-slate-50 dark:bg-[#07111F]/70 rounded-2xl p-6 text-center cursor-pointer transition group"
                 >
-                  <Upload className="w-8 h-8 text-gray-400 group-hover:text-[#F58220] mx-auto mb-2 transition" />
-                  <p className="text-xs font-semibold text-white">Bofya hapa kuchagua faili la .csv au .txt</p>
+                  <Upload className="w-8 h-8 text-slate-600 dark:text-gray-400 group-hover:text-[#F58220] mx-auto mb-2 transition" />
+                  <p className="text-xs font-semibold text-slate-900 dark:text-white">Bofya hapa kuchagua faili la .csv au .txt</p>
                   <p className="text-[11px] text-gray-500 mt-1">Inasoma majina, namba za simu na kiasi kiotomatiki</p>
                   <input
                     ref={fileInputRef}
@@ -573,7 +573,7 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-semibold text-gray-300">2. Au Bandika Maandishi ya CSV Moja kwa Moja</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300">2. Au Bandika Maandishi ya CSV Moja kwa Moja</label>
                   {importText && (
                     <button
                       type="button"
@@ -592,15 +592,15 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
                     parseCSVContent(e.target.value);
                   }}
                   placeholder="Amina Hassan, 150000, 2026-09-01, M-Pesa, MP82716, Awamu 1&#10;0712345678, 200000, 2026-09-02, Bank, NMB892, Malipo ya ahadi"
-                  className="w-full bg-[#07111F] border border-gray-700 rounded-xl p-3 text-xs text-white font-mono placeholder-gray-600 focus:outline-none focus:border-[#F58220]"
+                  className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl p-3 text-xs text-slate-900 dark:text-white font-mono placeholder-gray-600 focus:outline-none focus:border-[#F58220]"
                 ></textarea>
               </div>
 
               {/* Live Preview List */}
               {importRows.length > 0 && (
-                <div className="space-y-2 pt-2 border-t border-gray-800">
+                <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-gray-800">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-white uppercase tracking-wider">
+                    <span className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
                       Hakiki Malipo ({importRows.length} Imepatikana)
                     </span>
                     <span className="text-[11px] text-emerald-400 font-semibold">
@@ -608,7 +608,7 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
                     </span>
                   </div>
 
-                  <div className="max-h-52 overflow-y-auto rounded-xl border border-gray-800 divide-y divide-gray-800/80 bg-[#07111F]">
+                  <div className="max-h-52 overflow-y-auto rounded-xl border border-slate-200 dark:border-gray-800 divide-y divide-gray-800/80 bg-slate-50 dark:bg-[#07111F]">
                     {importRows.map((row, idx) => (
                       <div key={row.id || idx} className="p-3 flex items-center justify-between gap-3 text-xs">
                         <div className="flex items-center gap-2.5 min-w-0">
@@ -618,7 +618,7 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
                             {row.isValid ? <Check className="w-3.5 h-3.5" /> : <AlertTriangle className="w-3.5 h-3.5" />}
                           </div>
                           <div className="truncate">
-                            <p className="font-semibold text-white truncate">
+                            <p className="font-semibold text-slate-900 dark:text-white truncate">
                               {row.contributorName} 
                               {row.isMatched ? (
                                 <span className="ml-2 text-[10px] text-emerald-400 font-normal bg-emerald-500/10 px-1.5 py-0.5 rounded">Imeunganishwa</span>
@@ -626,7 +626,7 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
                                 <span className="ml-2 text-[10px] text-amber-400 font-normal bg-amber-500/10 px-1.5 py-0.5 rounded">Jina jipya</span>
                               )}
                             </p>
-                            <p className="text-[10px] text-gray-400">
+                            <p className="text-[10px] text-slate-600 dark:text-gray-400">
                               {row.method} • Tarehe: {row.date} {row.reference && `• Ref: ${row.reference}`}
                             </p>
                           </div>
@@ -659,11 +659,11 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
             </div>
 
             {/* Modal Actions */}
-            <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 sm:gap-3 pt-5 mt-5 border-t border-gray-800">
+            <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 sm:gap-3 pt-5 mt-5 border-t border-slate-200 dark:border-gray-800">
               <button
                 type="button"
                 onClick={() => setShowImportModal(false)}
-                className="w-full sm:w-auto bg-[#07111F] hover:bg-gray-800 text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition text-center"
+                className="w-full sm:w-auto bg-slate-50 dark:bg-[#07111F] hover:bg-slate-200 dark:hover:bg-gray-800 text-slate-700 dark:text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition text-center"
               >
                 Ghairi
               </button>
@@ -671,7 +671,7 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
                 type="button"
                 disabled={isImporting || importRows.filter(r => r.isValid).length === 0}
                 onClick={handleExecuteImport}
-                className="w-full sm:w-auto bg-[#F58220] hover:bg-[#E07218] disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition text-center flex items-center justify-center gap-2"
+                className="w-full sm:w-auto bg-[#F58220] hover:bg-[#E07218] disabled:opacity-50 disabled:cursor-not-allowed text-slate-900 dark:text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition text-center flex items-center justify-center gap-2"
               >
                 {isImporting ? (
                   <>
@@ -690,27 +690,27 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
       {/* Record Payment Modal */}
       {(showModal || isOpenRecordModal) && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-[#0B1B2D] border border-gray-700/80 rounded-2xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
+          <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-700/80 rounded-2xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
             <button
               onClick={() => {
                 setShowModal(false);
                 if (onCloseRecordModal) onCloseRecordModal();
               }}
-              className="absolute top-4 right-4 sm:top-5 sm:right-5 text-gray-400 hover:text-white p-1.5 rounded-full hover:bg-gray-800 transition"
+              className="absolute top-4 right-4 sm:top-5 sm:right-5 text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:text-white p-1.5 rounded-full hover:bg-slate-200 dark:hover:bg-gray-800 transition"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <h3 className="text-base sm:text-lg font-bold text-white mb-1">Rekodi Malipo Mapya</h3>
-            <p className="text-xs text-gray-400 mb-5 sm:mb-6">Weka kiasi kilichopokelewa kutoka kwa mchangiaji kwa ajili ya {currentEvent.name}.</p>
+            <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1">Rekodi Malipo Mapya</h3>
+            <p className="text-xs text-slate-600 dark:text-gray-400 mb-5 sm:mb-6">Weka kiasi kilichopokelewa kutoka kwa mchangiaji kwa ajili ya {currentEvent.name}.</p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-gray-300 mb-1">Chagua Mchangiaji *</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Chagua Mchangiaji *</label>
                 <select
                   value={selectedContributorId}
                   onChange={(e) => setSelectedContributorId(e.target.value)}
-                  className="w-full bg-[#07111F] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                  className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                 >
                   {(contributors || []).map(c => (
                     <option key={c.id} value={c.id}>
@@ -722,22 +722,22 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-300 mb-1">Kiasi Kilicholipwa (TSh) *</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Kiasi Kilicholipwa (TSh) *</label>
                   <input
                     type="number"
                     required
                     placeholder="100000"
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
-                    className="w-full bg-[#07111F] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                    className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-300 mb-1">Njia ya Malipo *</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Njia ya Malipo *</label>
                   <select
                     value={method}
                     onChange={(e) => setMethod(e.target.value as PaymentMethod)}
-                    className="w-full bg-[#07111F] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                    className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                   >
                     <option value="M-Pesa">M-Pesa</option>
                     <option value="Cash">Cash (Pesa Taslimu)</option>
@@ -752,51 +752,51 @@ export const PaymentsView: React.FC<PaymentsViewProps> = (props) => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-300 mb-1">Tarehe ya Malipo</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Tarehe ya Malipo</label>
                 <input
                   type="date"
                   value={paymentDate}
                   onChange={(e) => setPaymentDate(e.target.value)}
-                  className="w-full bg-[#07111F] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                  className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-300 mb-1">Namba ya Uthibitisho / Rejea (Reference - Mf. M-Pesa Code)</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Namba ya Uthibitisho / Rejea (Reference - Mf. M-Pesa Code)</label>
                 <input
                   type="text"
                   placeholder="Mf. 9H821JH72"
                   value={reference}
                   onChange={(e) => setReference(e.target.value)}
-                  className="w-full bg-[#07111F] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                  className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-300 mb-1">Maelezo (Notes)</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Maelezo (Notes)</label>
                 <textarea
                   rows={2}
                   placeholder="Mf. Awamu ya kwanza..."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full bg-[#07111F] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                  className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                 ></textarea>
               </div>
 
-              <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 sm:gap-3 pt-4 border-t border-gray-800">
+              <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 sm:gap-3 pt-4 border-t border-slate-200 dark:border-gray-800">
                 <button
                   type="button"
                   onClick={() => {
                     setShowModal(false);
                     if (onCloseRecordModal) onCloseRecordModal();
                   }}
-                  className="w-full sm:w-auto bg-[#07111F] hover:bg-gray-800 text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition text-center"
+                  className="w-full sm:w-auto bg-slate-50 dark:bg-[#07111F] hover:bg-slate-200 dark:hover:bg-gray-800 text-slate-700 dark:text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition text-center"
                 >
                   Ghairi
                 </button>
                 <button
                   type="submit"
-                  className="w-full sm:w-auto bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition text-center"
+                  className="w-full sm:w-auto bg-[#F58220] hover:bg-[#E07218] text-slate-900 dark:text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition text-center"
                 >
                   Hifadhi Malipo
                 </button>

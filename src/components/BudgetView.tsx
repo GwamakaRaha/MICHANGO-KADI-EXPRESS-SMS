@@ -14,7 +14,7 @@ interface BudgetViewProps {
 
 export const BudgetView: React.FC<BudgetViewProps> = (props) => {
   const currentEvent = props.currentEvent || props.event;
-  if (!currentEvent) return <div className="p-6 text-white">Hakuna tukio lililochaguliwa.</div>;
+  if (!currentEvent) return <div className="p-6 text-slate-900 dark:text-white">Hakuna tukio lililochaguliwa.</div>;
   const { budget, payments = [], onAddBudgetItem } = props;
   const [showModal, setShowModal] = useState(false);
   const [category, setCategory] = useState<'Venue' | 'Food' | 'Decoration' | 'Photography' | 'Transport' | 'Entertainment' | 'Printing' | 'Other'>('Venue');
@@ -49,13 +49,13 @@ export const BudgetView: React.FC<BudgetViewProps> = (props) => {
     <div className="space-y-6 pb-12">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-white">Bajeti ya Tukio (Event Budget)</h1>
-          <p className="text-xs text-gray-400 mt-1">Simamia matumizi na pima pengo la kifedha la {currentEvent.name}.</p>
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Bajeti ya Tukio (Event Budget)</h1>
+          <p className="text-xs text-slate-600 dark:text-gray-400 mt-1">Simamia matumizi na pima pengo la kifedha la {currentEvent.name}.</p>
         </div>
 
         <button
           onClick={() => setShowModal(true)}
-          className="bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-5 py-3 rounded-xl shadow-lg shadow-[#F58220]/25 transition flex items-center gap-2"
+          className="bg-[#F58220] hover:bg-[#E07218] text-slate-900 dark:text-white text-xs font-bold px-5 py-3 rounded-xl shadow-lg shadow-[#F58220]/25 transition flex items-center gap-2"
         >
           <Plus className="w-4 h-4" /> Ongeza Matumizi Mapya
         </button>
@@ -63,16 +63,16 @@ export const BudgetView: React.FC<BudgetViewProps> = (props) => {
 
       {/* Budget Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-[#0B1B2D] border border-gray-800 p-6 rounded-3xl shadow-xl">
-          <span className="text-xs text-gray-400 block">Jumla ya Matumizi Yaliyopangwa</span>
-          <p className="text-2xl font-extrabold text-white mt-1">{formatTZS(totalPlannedExpenses)}</p>
+        <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 p-6 rounded-3xl shadow-xl">
+          <span className="text-xs text-slate-600 dark:text-gray-400 block">Jumla ya Matumizi Yaliyopangwa</span>
+          <p className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">{formatTZS(totalPlannedExpenses)}</p>
         </div>
-        <div className="bg-[#0B1B2D] border border-gray-800 p-6 rounded-3xl shadow-xl">
-          <span className="text-xs text-gray-400 block">Fedha Zilizokusanywa</span>
+        <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 p-6 rounded-3xl shadow-xl">
+          <span className="text-xs text-slate-600 dark:text-gray-400 block">Fedha Zilizokusanywa</span>
           <p className="text-2xl font-extrabold text-emerald-400 mt-1">{formatTZS(totalCollected)}</p>
         </div>
-        <div className="bg-[#0B1B2D] border border-gray-800 p-6 rounded-3xl shadow-xl">
-          <span className="text-xs text-gray-400 block">Pengo la Kifedha (Funding Gap)</span>
+        <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 p-6 rounded-3xl shadow-xl">
+          <span className="text-xs text-slate-600 dark:text-gray-400 block">Pengo la Kifedha (Funding Gap)</span>
           <p className={`text-2xl font-extrabold mt-1 ${fundingGap > 0 ? 'text-amber-400' : 'text-emerald-400'}`}>
             {formatTZS(fundingGap)}
           </p>
@@ -80,11 +80,11 @@ export const BudgetView: React.FC<BudgetViewProps> = (props) => {
       </div>
 
       {/* Budget Table */}
-      <div className="bg-[#0B1B2D] border border-gray-800 rounded-3xl overflow-hidden shadow-xl">
+      <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-800 rounded-3xl overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#07111F]/80 border-b border-gray-800 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+              <tr className="bg-slate-50 dark:bg-[#07111F]/80 border-b border-slate-200 dark:border-gray-800 text-[11px] font-semibold text-slate-600 dark:text-gray-400 uppercase tracking-wider">
                 <th className="py-4 px-6">Kundi (Category)</th>
                 <th className="py-4 px-4">Maelezo ya Matumizi</th>
                 <th className="py-4 px-4">Kiasi Kilichopangwa</th>
@@ -101,17 +101,17 @@ export const BudgetView: React.FC<BudgetViewProps> = (props) => {
                 </tr>
               ) : (
                 (budget || []).map(item => (
-                  <tr key={item.id} className="hover:bg-gray-800/40 transition">
-                    <td className="py-4 px-6 font-semibold text-white">
-                      <span className="px-2.5 py-1 bg-[#07111F] border border-gray-800 rounded-lg text-[11px] text-[#D8AA45]">
+                  <tr key={item.id} className="hover:bg-slate-200 dark:hover:bg-gray-800/40 transition">
+                    <td className="py-4 px-6 font-semibold text-slate-900 dark:text-white">
+                      <span className="px-2.5 py-1 bg-slate-50 dark:bg-[#07111F] border border-slate-200 dark:border-gray-800 rounded-lg text-[11px] text-[#D8AA45]">
                         {item.category}
                       </span>
                     </td>
-                    <td className="py-4 px-4 text-gray-200">
+                    <td className="py-4 px-4 text-slate-700 dark:text-gray-200">
                       {item.title}
-                      {item.notes && <span className="block text-[10px] text-gray-400">{item.notes}</span>}
+                      {item.notes && <span className="block text-[10px] text-slate-600 dark:text-gray-400">{item.notes}</span>}
                     </td>
-                    <td className="py-4 px-4 font-bold text-white">{formatTZS(item.plannedAmount)}</td>
+                    <td className="py-4 px-4 font-bold text-slate-900 dark:text-white">{formatTZS(item.plannedAmount)}</td>
                     <td className="py-4 px-4 font-bold text-emerald-400">{formatTZS(item.actualAmount)}</td>
                     <td className="py-4 px-6 text-right">
                       <span className="px-2.5 py-1 bg-emerald-500/10 text-emerald-400 text-[10px] font-bold rounded-full">
@@ -129,18 +129,18 @@ export const BudgetView: React.FC<BudgetViewProps> = (props) => {
       {/* Add Budget Item Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-[#0B1B2D] border border-gray-700/80 rounded-2xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
-            <h3 className="text-base sm:text-lg font-bold text-white mb-1">Ongeza Matumizi Mapya kwenye Bajeti</h3>
-            <p className="text-xs text-gray-400 mb-5 sm:mb-6">Weka makadirio ya gharama za tukio.</p>
+          <div className="bg-white dark:bg-[#0B1B2D] border border-slate-200 dark:border-gray-700/80 rounded-2xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
+            <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1">Ongeza Matumizi Mapya kwenye Bajeti</h3>
+            <p className="text-xs text-slate-600 dark:text-gray-400 mb-5 sm:mb-6">Weka makadirio ya gharama za tukio.</p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-300 mb-1">Kundi (Category)</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Kundi (Category)</label>
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value as any)}
-                    className="w-full bg-[#07111F] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                    className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                   >
                     <option value="Venue">Venue (Ukumbi)</option>
                     <option value="Food">Food (Chakula na Vinywaji)</option>
@@ -153,52 +153,52 @@ export const BudgetView: React.FC<BudgetViewProps> = (props) => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-300 mb-1">Kasi Iliyopangwa (TSh) *</label>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Kasi Iliyopangwa (TSh) *</label>
                   <input
                     type="number"
                     required
                     placeholder="2500000"
                     value={plannedAmount}
                     onChange={(e) => setPlannedAmount(e.target.value)}
-                    className="w-full bg-[#07111F] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                    className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-300 mb-1">Jina / Maelezo ya Gharama *</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Jina / Maelezo ya Gharama *</label>
                 <input
                   type="text"
                   required
                   placeholder="Mf. Malipo ya Viti na Meza"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full bg-[#07111F] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                  className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-300 mb-1">Maelezo ya Ziada (Notes)</label>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-gray-300 mb-1">Maelezo ya Ziada (Notes)</label>
                 <input
                   type="text"
                   placeholder="Mf. Linapaswa kulipwa ifikapo..."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full bg-[#07111F] border border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F58220]"
+                  className="w-full bg-slate-50 dark:bg-[#07111F] border border-slate-300 dark:border-gray-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#F58220]"
                 />
               </div>
 
-              <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 sm:gap-3 pt-4 border-t border-gray-800">
+              <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 sm:gap-3 pt-4 border-t border-slate-200 dark:border-gray-800">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="w-full sm:w-auto bg-[#07111F] hover:bg-gray-800 text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition text-center"
+                  className="w-full sm:w-auto bg-slate-50 dark:bg-[#07111F] hover:bg-slate-200 dark:hover:bg-gray-800 text-slate-700 dark:text-gray-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition text-center"
                 >
                   Ghairi
                 </button>
                 <button
                   type="submit"
-                  className="w-full sm:w-auto bg-[#F58220] hover:bg-[#E07218] text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition text-center"
+                  className="w-full sm:w-auto bg-[#F58220] hover:bg-[#E07218] text-slate-900 dark:text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg transition text-center"
                 >
                   Hifadhi Bajeti
                 </button>

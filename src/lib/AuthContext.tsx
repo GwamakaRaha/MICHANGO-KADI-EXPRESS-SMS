@@ -15,6 +15,7 @@ import { doc, getDoc, setDoc, collection, getDocs } from 'firebase/firestore';
 
 interface AuthContextType {
   user: User | null;
+  userData: any | null;
   loading: boolean;
   tenantId: string | null;
   error: string | null;
@@ -27,6 +28,7 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType>({
   user: null,
+  userData: null,
   loading: true,
   tenantId: null,
   error: null,
@@ -39,6 +41,7 @@ const AuthContext = createContext<AuthContextType>({
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
+  const [userData, setUserData] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
   const [tenantId, setTenantId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -57,17 +60,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           if (!userDoc.exists()) {
             const userName = currentUser.displayName || currentUser.email?.split('@')[0] || 'User';
             
-            await setDoc(userDocRef, {
+            const newUserData = {
               uid: currentUser.uid,
               email: currentUser.email || `${currentUser.uid}@kadi.express`,
               name: userName,
               role: isAdmin ? 'ADMIN' : 'CLIENT',
               createdAt: new Date().toISOString()
-            });
+            };
+            await setDoc(userDocRef, newUserData);
 
+            setUserData(newUserData);
             setTenantId('main-workspace');
           } else {
             const data = userDoc.data();
+            setUserData(data);
             setTenantId(data.defaultTenantId || 'main-workspace');
           }
         } catch (err: any) {
@@ -88,14 +94,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               providerData: []
             } as unknown as User;
             setUser(mockUser);
+            setUserData(parsed.userData || null);
             setTenantId(parsed.tenantId || `tenant-${parsed.uid}`);
           } catch (e) {
             localStorage.removeItem('kadi_local_user');
             setUser(null);
+            setUserData(null);
             setTenantId(null);
           }
         } else {
           setUser(null);
+          setUserData(null);
           setTenantId(null);
         }
       }
