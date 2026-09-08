@@ -11,7 +11,7 @@ import {
   updateProfile,
   signOut
 } from 'firebase/auth';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc, collection, getDocs } from 'firebase/firestore';
 
 interface AuthContextType {
   user: User | null;
@@ -52,51 +52,27 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           const userDocRef = doc(db, 'users', currentUser.uid);
           let userDoc = await getDoc(userDocRef);
           const emailLower = (currentUser.email || '').toLowerCase().trim();
-          const isSuper = emailLower === 'makajoseph97@gmail.com';
+          const isAdmin = emailLower === 'makajoseph97@gmail.com';
           
           if (!userDoc.exists()) {
-            const newTenantId = isSuper ? 'ten-1' : `tenant-${currentUser.uid}`;
             const userName = currentUser.displayName || currentUser.email?.split('@')[0] || 'User';
             
             await setDoc(userDocRef, {
               uid: currentUser.uid,
               email: currentUser.email || `${currentUser.uid}@kadi.express`,
               name: userName,
-              defaultTenantId: newTenantId,
-              role: isSuper ? 'SUPER_ADMIN' : 'OWNER',
-              systemRole: isSuper ? 'SUPER_ADMIN' : 'TENANT',
+              role: isAdmin ? 'ADMIN' : 'CLIENT',
               createdAt: new Date().toISOString()
             });
 
-            await setDoc(doc(db, 'tenants', newTenantId), {
-              id: newTenantId,
-              ownerId: currentUser.uid,
-              name: `${userName}'s Workspace`,
-              createdAt: new Date().toISOString(),
-              status: 'ACTIVE'
-            });
-
-            setTenantId(newTenantId);
+            setTenantId('main-workspace');
           } else {
             const data = userDoc.data();
-            // If the user is NOT makajoseph97@gmail.com (e.g. janebatezi@gmail.com),
-            // strictly ensure their Firestore doc has TENANT / OWNER role
-            if (!isSuper && (data.systemRole === 'SUPER_ADMIN' || data.role === 'SUPER_ADMIN')) {
-              try {
-                await setDoc(userDocRef, {
-                  ...data,
-                  systemRole: 'TENANT',
-                  role: 'OWNER'
-                }, { merge: true });
-              } catch (sanitizeErr) {
-                console.warn("Could not update user role in Firestore:", sanitizeErr);
-              }
-            }
-            setTenantId(data.defaultTenantId || `tenant-${currentUser.uid}`);
+            setTenantId(data.defaultTenantId || 'main-workspace');
           }
         } catch (err: any) {
-          console.error("Error setting up user tenant in Firestore:", err);
-          setTenantId(`tenant-${currentUser.uid}`);
+          console.error("Error setting up user document in Firestore:", err);
+          setTenantId('main-workspace');
         }
       } else {
         const storedLocal = localStorage.getItem('kadi_local_user');
@@ -198,16 +174,54 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const loginWithEmail = async (email: string, pass: string) => {
     setError(null);
+    const cleanEmail = email.toLowerCase().trim();
     try {
-      await signInWithEmailAndPassword(auth, email, pass);
+      await signInWithEmailAndPassword(auth, cleanEmail, pass);
     } catch (err: any) {
-      console.error("Email login error:", err);
+      console.warn("Firebase Auth login attempt:", err.code);
+
+      // Check managed client accounts in localStorage cache
+      const localClientsRaw = localStorage.getItem('kadi_managed_clients');
+      if (localClientsRaw) {
+        try {
+          const list = JSON.parse(localClientsRaw);
+          const found = list.find((c: any) => c.email?.toLowerCase().trim() === cleanEmail);
+          if (found && found.password === pass) {
+            await createLocalSession(cleanEmail, found.name || cleanEmail.split('@')[0]);
+            return;
+          }
+        } catch (e) {
+          // continue
+        }
+      }
+
+      // Check Firestore users collection directly
+      try {
+        const usersSnap = await getDocs(collection(db, 'users'));
+        let matchedUser: any = null;
+        usersSnap.forEach((docSnap) => {
+          const data = docSnap.data();
+          if (data.email?.toLowerCase().trim() === cleanEmail) {
+            if (data.password === pass || data.initialPassword === pass) {
+              matchedUser = { ...data, id: docSnap.id };
+            }
+          }
+        });
+
+        if (matchedUser) {
+          await createLocalSession(cleanEmail, matchedUser.name || cleanEmail.split('@')[0]);
+          return;
+        }
+      } catch (fsErr) {
+        console.warn("Could not query users collection:", fsErr);
+      }
+
       if (err.code === 'auth/operation-not-allowed' || err.message?.includes('operation-not-allowed')) {
         console.warn("Email/password provider disabled in Firebase Console. Falling back to local account session.");
-        await createLocalSession(email, email.split('@')[0]);
+        await createLocalSession(cleanEmail, cleanEmail.split('@')[0]);
         return;
       } else if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') {
-        setError('Barua pepe au nenosiri sio sahihi. Tafadhali jisajili kama huna akaunti.');
+        setError('Barua pepe au nenosiri sio sahihi. Tafadhali wasiliana na msimamizi wako kupata akaunti.');
         throw err;
       } else {
         setError(err.message || 'Imeshindwa kuingia na barua pepe.');

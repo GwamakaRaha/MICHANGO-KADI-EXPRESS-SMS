@@ -15,8 +15,6 @@ interface NavbarProps {
   smsBalance?: number;
   userName?: string;
   user?: any;
-  userMode?: 'TENANT' | 'SUPER_ADMIN';
-  setUserMode?: (mode: 'TENANT' | 'SUPER_ADMIN') => void;
   onLogout?: () => void;
   onToggleMobileMenu?: () => void;
   theme?: 'dark' | 'light';
@@ -35,8 +33,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   smsBalance = 0,
   userName,
   user,
-  userMode,
-  setUserMode,
   onLogout,
   onToggleMobileMenu,
   theme = 'dark',
@@ -105,14 +101,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             {showEventDropdown && (
               <div className="absolute left-0 mt-2 w-80 bg-[#0B1B2D] border border-gray-700 rounded-xl shadow-2xl py-2 z-50">
                 <div className="px-3 py-1.5 text-[11px] font-semibold text-gray-400 uppercase tracking-wider border-b border-gray-800 flex items-center justify-between">
-                  <span>{user?.systemRole === 'SUPER_ADMIN' ? 'Matukio Yote (Platform Events)' : 'Matukio Yako (Events)'}</span>
-                  {user?.systemRole === 'SUPER_ADMIN' && (
-                    <span className="text-[10px] bg-[#F58220]/20 text-[#F58220] px-2 py-0.5 rounded font-bold">Admin View</span>
-                  )}
+                  <span>Matukio ya Shughuli (Events)</span>
                 </div>
                 <div className="max-h-64 overflow-y-auto py-1">
                   {(events || []).map(evt => {
-                    const tenantName = getTenantName(evt.tenantId);
                     return (
                       <button
                         key={evt.id}
@@ -127,7 +119,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <div className="min-w-0 flex-1 pr-2">
                           <p className="font-medium truncate">{evt.name}</p>
                           <p className="text-[11px] text-gray-400 truncate">
-                            {user?.systemRole === 'SUPER_ADMIN' && tenantName ? `${tenantName} • ` : ''}
                             {evt.eventType} • {evt.date}
                           </p>
                         </div>
@@ -313,13 +304,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <div className="px-4 py-2 border-b border-gray-800">
                   <p className="text-xs font-semibold text-white">{displayUserName}</p>
                   <div className="text-[11px] mt-0.5">
-                    {user?.systemRole === 'SUPER_ADMIN' ? (
+                    {user?.email?.toLowerCase().trim() === 'makajoseph97@gmail.com' ? (
                       <span className="text-amber-400 font-semibold flex items-center gap-1">
-                        <ShieldCheck className="w-3.5 h-3.5" /> Msimamizi Mkuu (Super Admin)
+                        <ShieldCheck className="w-3.5 h-3.5" /> Msimamizi wa Mfumo (Admin)
                       </span>
                     ) : (
                       <span className="text-emerald-400 font-medium">
-                        Mtumiaji wa Kawaida (Normal User)
+                        Akaunti ya Mteja (Client User)
                       </span>
                     )}
                   </div>

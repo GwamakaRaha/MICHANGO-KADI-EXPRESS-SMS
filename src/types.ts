@@ -11,9 +11,24 @@ export type TaskPriority = 'Low' | 'Medium' | 'High' | 'Urgent';
 
 export type MeetingAttendanceStatus = 'Present' | 'Absent' | 'Late' | 'Excused';
 
-export type SystemRole = 'SUPER_ADMIN' | 'TENANT';
+export type UserRole = 'ADMIN' | 'CLIENT';
+export type SystemRole = 'ADMIN' | 'CLIENT' | 'SUPER_ADMIN' | 'TENANT'; // Kept for backwards compatibility
 export type TenantStatus = 'ACTIVE' | 'SUSPENDED' | 'ARCHIVED';
 export type EventStatus = 'DRAFT' | 'ACTIVE' | 'COMPLETED' | 'ARCHIVED';
+
+export interface ClientAccount {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  password?: string;
+  assignedEventId?: string;
+  assignedEventName?: string;
+  role: 'CLIENT' | 'ADMIN';
+  status: 'ACTIVE' | 'DISABLED';
+  createdAt: string;
+  notes?: string;
+}
 
 export interface Tenant {
   id: string;
@@ -32,7 +47,8 @@ export interface User {
   phone: string;
   email?: string;
   smsBalance: number;
-  systemRole: SystemRole;
+  systemRole?: SystemRole;
+  role?: 'ADMIN' | 'CLIENT';
   tenantId: string;
 }
 

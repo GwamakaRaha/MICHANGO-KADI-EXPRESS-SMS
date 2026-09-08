@@ -20,7 +20,7 @@ function cleanFirestoreData(data: any): any {
   return cleaned;
 }
 
-export function useSubcollection<T>(collectionName: string, eventId?: string | null, isSuperAdmin: boolean = false) {
+export function useSubcollection<T>(collectionName: string, eventId?: string | null, _fetchAll: boolean = true) {
   const [data, setData] = useState<T[]>([]);
   const [loading, setLoading] = useState(true);
   const { tenantId: authTenantId, user } = useAuth();
@@ -43,14 +43,10 @@ export function useSubcollection<T>(collectionName: string, eventId?: string | n
       collectionPath = `events/${activeEventId}/${collectionName}`;
       const collRef = collection(db, 'events', activeEventId, collectionName);
       q = query(collRef);
-    } else if (isSuperAdmin || activeEventId === 'ALL') {
-      // Super admin or ALL mode fetches subcollection documents across all events
+    } else {
+      // Fetches subcollection documents across events
       collectionPath = `[collectionGroup]/${collectionName}`;
       q = query(collectionGroup(db, collectionName));
-    } else {
-      setData([]);
-      setLoading(false);
-      return;
     }
     
     const unsubscribe = onSnapshot(q, (snapshot) => {
@@ -89,7 +85,7 @@ export function useSubcollection<T>(collectionName: string, eventId?: string | n
     });
 
     return () => unsubscribe();
-  }, [user, activeTenantId, activeEventId, collectionName, isSuperAdmin]);
+  }, [user, activeTenantId, activeEventId, collectionName]);
 
   const add = async (item: Omit<T, 'id'> | any) => {
     const targetEventId = item?.eventId || (activeEventId && activeEventId !== 'ALL' ? activeEventId : null);
@@ -177,7 +173,7 @@ export function useSubcollection<T>(collectionName: string, eventId?: string | n
   return { data, loading, add, addWithId, update, remove };
 }
 
-export function useEvents(isSuperAdmin: boolean = false) {
+export function useEvents(_fetchAll: boolean = true) {
   const [data, setData] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const { tenantId: authTenantId, user } = useAuth();
@@ -192,18 +188,7 @@ export function useEvents(isSuperAdmin: boolean = false) {
     }
 
     const collectionPath = 'events';
-    let q;
-
-    if (isSuperAdmin) {
-      // Super Admin bypasses tenantId filter to fetch all events
-      q = query(collection(db, 'events'));
-    } else if (activeTenantId) {
-      q = query(collection(db, 'events'), where("tenantId", "==", activeTenantId));
-    } else {
-      setData([]);
-      setLoading(false);
-      return;
-    }
+    const q = query(collection(db, 'events'));
     
     const unsubscribe = onSnapshot(q, (snapshot) => {
       const items: any[] = [];
@@ -239,7 +224,7 @@ export function useEvents(isSuperAdmin: boolean = false) {
     });
 
     return () => unsubscribe();
-  }, [user, activeTenantId, isSuperAdmin]);
+  }, [user]);
 
   const add = async (item: any) => {
     try {

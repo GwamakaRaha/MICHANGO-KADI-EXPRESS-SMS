@@ -30,7 +30,7 @@ import {
   INITIAL_NOTIFICATIONS,
   INITIAL_SMS_CAMPAIGNS
 } from './mockData';
-import { Sidebar, ActiveTab, SuperAdminTab } from './components/Sidebar';
+import { Sidebar, ActiveTab } from './components/Sidebar';
 import { Navbar } from './components/Navbar';
 import { DashboardView } from './components/DashboardView';
 import { ContributorsView } from './components/ContributorsView';
@@ -49,12 +49,9 @@ import { ReportsView } from './components/ReportsView';
 import { AuditLogView } from './components/AuditLogView';
 import { SettingsView } from './components/SettingsView';
 import { KadiExpressPromo } from './components/KadiExpressPromo';
-import { SuperAdminDashboardView } from './components/SuperAdminDashboardView';
-import { SuperAdminTenantsView } from './components/SuperAdminTenantsView';
-import { SuperAdminEventsView } from './components/SuperAdminEventsView';
-import { SyncReportView } from './components/SyncReportView';
+import { ClientAccountsView } from './components/ClientAccountsView';
 import { ContributorDetailModal } from './components/ContributorDetailModal';
-import { Plus, X, Calendar, Receipt, CheckSquare, ShieldCheck, Briefcase } from 'lucide-react';
+import { Plus, X, Calendar, Receipt, CheckSquare, ShieldCheck } from 'lucide-react';
 
 import { normalizePhoneNumber } from './utils';
 import { useAuth } from "./lib/AuthContext";
@@ -66,8 +63,6 @@ export default function App() {
   const { user: authUser, loading, tenantId, logout } = useAuth();
 
   const [user, setUser] = useState(INITIAL_USER);
-  const [userMode, setUserMode] = useState<'TENANT' | 'SUPER_ADMIN'>('TENANT');
-  const [superAdminTab, setSuperAdminTab] = useState<SuperAdminTab>('dashboard');
 
   // Global Theme State
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -91,7 +86,7 @@ export default function App() {
   };
 
   const userEmail = authUser?.email?.toLowerCase().trim();
-  const isSuperAdmin = userEmail === "makajoseph97@gmail.com";
+  const isAdmin = userEmail === "makajoseph97@gmail.com";
       
   const [tenants, setTenants] = useState<Tenant[]>(() => {
     const saved = localStorage.getItem('kadi_tenants');
@@ -100,20 +95,20 @@ export default function App() {
     
   const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
     
-  // Core Data state with Firestore - Super Admin bypasses tenantId filtering
-  const { data: events, add: addEvent, update: updateEvent, remove: removeEvent } = useEvents(isSuperAdmin);
+  // Core Data state with Firestore
+  const { data: events, add: addEvent, update: updateEvent, remove: removeEvent } = useEvents(true);
   const [currentEventId, setCurrentEventId] = useState<string>('');
-  const { data: contributors, add: addContributor, addWithId: addContributorWithId, update: updateContributor, remove: removeContributor } = useSubcollection<Contributor>('contributors', isSuperAdmin ? 'ALL' : currentEventId, isSuperAdmin);
-  const { data: payments, add: addPayment, addWithId: addPaymentWithId, update: updatePayment, remove: removePayment } = useSubcollection<Payment>('payments', isSuperAdmin ? 'ALL' : currentEventId, isSuperAdmin);
-  const { data: committee, add: addCommitteeMember, update: updateCommitteeMember, remove: removeCommitteeMember } = useSubcollection<CommitteeMember>('committee', isSuperAdmin ? 'ALL' : currentEventId, isSuperAdmin);
-  const { data: meetings, add: addMeeting, update: updateMeeting, remove: removeMeeting } = useSubcollection<Meeting>('meetings', isSuperAdmin ? 'ALL' : currentEventId, isSuperAdmin);
-  const { data: tasks, add: addTask, update: updateTask, remove: removeTask } = useSubcollection<Task>('tasks', isSuperAdmin ? 'ALL' : currentEventId, isSuperAdmin);
-  const { data: budget, add: addBudgetItem, update: updateBudgetItem, remove: removeBudgetItem } = useSubcollection<BudgetItem>('budget', isSuperAdmin ? 'ALL' : currentEventId, isSuperAdmin);
-  const { data: announcements, add: addAnnouncement, update: updateAnnouncement, remove: removeAnnouncement } = useSubcollection<Announcement>('announcements', isSuperAdmin ? 'ALL' : currentEventId, isSuperAdmin);
-  const { data: auditLogs, add: addAuditLog } = useSubcollection<AuditLog>('audit_logs', isSuperAdmin ? 'ALL' : currentEventId, isSuperAdmin);
-  const { data: notifications, add: addNotification } = useSubcollection<AppNotification>('notifications', isSuperAdmin ? 'ALL' : currentEventId, isSuperAdmin);
-  const { data: smsCampaigns, add: addSmsCampaign } = useSubcollection<SmsCampaign>('sms_campaigns', isSuperAdmin ? 'ALL' : currentEventId, isSuperAdmin);
-  const { data: smsTemplates, add: addSmsTemplate, remove: removeSmsTemplate } = useSubcollection<CustomSmsTemplate>('sms_templates', isSuperAdmin ? 'ALL' : currentEventId, isSuperAdmin);
+  const { data: contributors, add: addContributor, addWithId: addContributorWithId, update: updateContributor, remove: removeContributor } = useSubcollection<Contributor>('contributors', currentEventId, true);
+  const { data: payments, add: addPayment, addWithId: addPaymentWithId, update: updatePayment, remove: removePayment } = useSubcollection<Payment>('payments', currentEventId, true);
+  const { data: committee, add: addCommitteeMember, update: updateCommitteeMember, remove: removeCommitteeMember } = useSubcollection<CommitteeMember>('committee', currentEventId, true);
+  const { data: meetings, add: addMeeting, update: updateMeeting, remove: removeMeeting } = useSubcollection<Meeting>('meetings', currentEventId, true);
+  const { data: tasks, add: addTask, update: updateTask, remove: removeTask } = useSubcollection<Task>('tasks', currentEventId, true);
+  const { data: budget, add: addBudgetItem, update: updateBudgetItem, remove: removeBudgetItem } = useSubcollection<BudgetItem>('budget', currentEventId, true);
+  const { data: announcements, add: addAnnouncement, update: updateAnnouncement, remove: removeAnnouncement } = useSubcollection<Announcement>('announcements', currentEventId, true);
+  const { data: auditLogs, add: addAuditLog } = useSubcollection<AuditLog>('audit_logs', currentEventId, true);
+  const { data: notifications, add: addNotification } = useSubcollection<AppNotification>('notifications', currentEventId, true);
+  const { data: smsCampaigns, add: addSmsCampaign } = useSubcollection<SmsCampaign>('sms_campaigns', currentEventId, true);
+  const { data: smsTemplates, add: addSmsTemplate, remove: removeSmsTemplate } = useSubcollection<CustomSmsTemplate>('sms_templates', currentEventId, true);
 
   // removed duplicate addContributor
   
@@ -161,34 +156,25 @@ export default function App() {
   const setNotifications = (newN: any) => {};
   const setSmsCampaigns = (newS: any) => {};
 
-  // Sync tenantId and systemRole from auth user
+  // Sync user state from auth
   useEffect(() => {
     if (authUser) {
       const email = authUser.email?.toLowerCase().trim() || '';
-      const isSuper = email === "makajoseph97@gmail.com";
-      const resolvedTenantId = tenantId || (isSuper ? 'ten-1' : `tenant-${authUser.uid}`);
       setUser(prev => ({
         ...prev,
-        tenantId: resolvedTenantId,
         email: authUser.email || prev.email,
         name: authUser.displayName || prev.name || (email ? email.split('@')[0] : 'Mtumiaji'),
-        systemRole: isSuper ? 'SUPER_ADMIN' : 'TENANT'
+        role: isAdmin ? 'ADMIN' : 'CLIENT'
       }));
-
-      // Non-super-admin users (such as janebatezi@gmail.com) are strictly locked to TENANT mode
-      if (!isSuper) {
-        setUserMode('TENANT');
-      }
     }
-  }, [tenantId, authUser]);
+  }, [authUser, isAdmin]);
 
   // Set default current event ID if not set
   useEffect(() => {
-    const tenantEventsList = (events || []).filter(e => e.tenantId === (tenantId || user.tenantId));
-    if (tenantEventsList.length > 0 && (!currentEventId || !tenantEventsList.some(e => e.id === currentEventId))) {
-      setCurrentEventId(tenantEventsList[0].id);
+    if ((events || []).length > 0 && (!currentEventId || !events.some(e => e.id === currentEventId))) {
+      setCurrentEventId(events[0].id);
     }
-  }, [events, tenantId, user.tenantId, currentEventId]);
+  }, [events, currentEventId]);
 
   // 2. CONDITIONAL RETURNS HAPPEN AFTER ALL HOOKS
   if (loading) {
@@ -204,13 +190,9 @@ export default function App() {
     return <LoginScreen />;
   }
 
-  // Tenant-scoped data
-  const currentTenantId = tenantId || user.tenantId;
-  const currentTenant = tenants.find(t => t.id === currentTenantId);
-  const tenantEvents = (events || []).filter(e => e.tenantId === currentTenantId);
-  const currentEvent = tenantEvents.find(e => e.id === currentEventId) || tenantEvents[0] || {
+  const currentEvent = (events || []).find(e => e.id === currentEventId) || (events && events[0]) || {
     id: 'evt-default',
-    tenantId: currentTenantId,
+    tenantId: 'main-workspace',
     userId: user.id,
     name: 'Tukio Langu',
     eventType: 'Harusi',
@@ -225,6 +207,8 @@ export default function App() {
     qrCodeUrl: 'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=KADI_EXPRESS_DEFAULT'
   };
 
+  const currentTenantId = currentEvent.tenantId || user.tenantId || 'main-workspace';
+
   // Helper to deduplicate array by item id
   const dedupeById = <T extends Record<string, any>>(arr: T[]): T[] => {
     const map = new Map<string, T>();
@@ -237,17 +221,17 @@ export default function App() {
     return Array.from(map.values());
   };
 
-  // Filter tenant-scoped items
-  const tenantContributors = dedupeById((contributors || []).filter(c => c.eventId === currentEvent.id || c.tenantId === currentTenantId));
-  const tenantPayments = dedupeById((payments || []).filter(p => p.eventId === currentEvent.id || p.tenantId === currentTenantId));
-  const tenantCommittee = dedupeById((committee || []).filter(m => m.eventId === currentEvent.id || m.tenantId === currentTenantId));
-  const tenantMeetings = dedupeById((meetings || []).filter(m => m.eventId === currentEvent.id || m.tenantId === currentTenantId));
-  const tenantTasks = dedupeById((tasks || []).filter(t => t.eventId === currentEvent.id || t.tenantId === currentTenantId));
-  const tenantBudget = dedupeById((budget || []).filter(b => b.eventId === currentEvent.id || b.tenantId === currentTenantId));
-  const tenantAnnouncements = dedupeById((announcements || []).filter(a => a.eventId === currentEvent.id || a.tenantId === currentTenantId));
-  const tenantAuditLogs = dedupeById((auditLogs || []).filter(a => a.tenantId === currentTenantId));
-  const tenantNotifications = dedupeById((notifications || []).filter(n => n.tenantId === currentTenantId));
-  const tenantSmsCampaigns = dedupeById((smsCampaigns || []).filter(s => s.eventId === currentEvent.id || s.tenantId === currentTenantId));
+  // Scoped items for the current selected event
+  const tenantContributors = dedupeById((contributors || []).filter(c => c.eventId === currentEvent.id || !c.eventId));
+  const tenantPayments = dedupeById((payments || []).filter(p => p.eventId === currentEvent.id || !p.eventId));
+  const tenantCommittee = dedupeById((committee || []).filter(m => m.eventId === currentEvent.id || !m.eventId));
+  const tenantMeetings = dedupeById((meetings || []).filter(m => m.eventId === currentEvent.id || !m.eventId));
+  const tenantTasks = dedupeById((tasks || []).filter(t => t.eventId === currentEvent.id || !t.eventId));
+  const tenantBudget = dedupeById((budget || []).filter(b => b.eventId === currentEvent.id || !b.eventId));
+  const tenantAnnouncements = dedupeById((announcements || []).filter(a => a.eventId === currentEvent.id || !a.eventId));
+  const tenantAuditLogs = dedupeById(auditLogs || []);
+  const tenantNotifications = dedupeById(notifications || []);
+  const tenantSmsCampaigns = dedupeById((smsCampaigns || []).filter(s => s.eventId === currentEvent.id || !s.eventId));
 
   // Financial calculations
   const totalPledged = tenantContributors.reduce((acc, c) => acc + (Number(c.pledgedAmount) || 0), 0);
@@ -331,66 +315,24 @@ export default function App() {
     }
   };
 
-  const handleSelectTenant = (targetTenantId: string) => {
-    setUser(prev => ({ ...prev, tenantId: targetTenantId }));
-    const tenantEvts = (events || []).filter(e => e.tenantId === targetTenantId);
-    if (tenantEvts.length > 0) {
-      setCurrentEventId(tenantEvts[0].id);
-    }
-    setUserMode('TENANT');
-    setActiveTab('dashboard');
-  };
-
   return (
     <div className="min-h-screen bg-[#07111F] flex flex-col font-sans text-gray-100">
       {/* Navbar */}
       <Navbar
-        user={{
-          ...user,
-          systemRole: isSuperAdmin ? 'SUPER_ADMIN' : 'TENANT'
-        }}
+        user={user}
         userName={user.name}
         currentEvent={currentEvent}
-        events={isSuperAdmin ? (events || []) : tenantEvents}
-        tenants={tenants}
+        events={events || []}
         theme={theme}
         onToggleTheme={toggleTheme}
-        onSelectEvent={(eventId) => {
-          const selectedEvt = (events || []).find(e => e.id === eventId);
-          if (selectedEvt) {
-            setCurrentEventId(eventId);
-            setUser(prev => ({ ...prev, tenantId: selectedEvt.tenantId }));
-          }
-        }}
-        userMode={userMode}
-        setUserMode={setUserMode}
+        onSelectEvent={(eventId) => setCurrentEventId(eventId)}
         notifications={tenantNotifications}
-        smsBalance={currentTenant?.smsBalance || 500}
+        smsBalance={user.smsBalance || 500}
         onOpenCreateEvent={() => setShowCreateEventModal(true)}
         onCreateEventClick={() => setShowCreateEventModal(true)}
         onLogout={logout}
         onToggleMobileMenu={() => setMobileMenuOpen(prev => !prev)}
       />
-
-      {/* Super Admin Support Mode Banner */}
-      {isSuperAdmin && userMode === 'TENANT' && (
-        <div className="bg-gradient-to-r from-[#F58220] via-[#FF9A3D] to-[#F58220] text-white px-4 py-2 flex items-center justify-between text-xs font-bold shadow-md z-30 border-b border-orange-600/30">
-          <div className="flex items-center gap-2 min-w-0">
-            <ShieldCheck className="w-4 h-4 animate-pulse shrink-0 text-white" />
-            <span className="truncate">
-              SUPER ADMIN SUPPORT MODE — Workspace: <strong className="underline font-mono">{currentTenant?.name || currentTenantId}</strong> | Event: <strong className="underline">{currentEvent?.name}</strong>
-            </span>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              onClick={() => setUserMode('SUPER_ADMIN')}
-              className="bg-black/40 hover:bg-black/60 px-3 py-1 rounded-lg text-white text-[11px] font-bold transition border border-white/20 shadow-sm"
-            >
-              Command Center (Global Admin)
-            </button>
-          </div>
-        </div>
-      )}
 
       <div className="flex-1 flex min-w-0 relative">
         {/* Sidebar (Desktop Persistent & Mobile Drawer) */}
@@ -398,22 +340,10 @@ export default function App() {
           activeTab={activeTab}
           onTabChange={setActiveTab}
           setActiveTab={setActiveTab}
-          systemRole={isSuperAdmin ? 'SUPER_ADMIN' : 'TENANT'}
-          userMode={userMode}
-          setUserMode={setUserMode}
-          onToggleUserMode={setUserMode}
-          superAdminTab={superAdminTab}
-          setSuperAdminTab={setSuperAdminTab}
-          onSuperAdminTabChange={setSuperAdminTab}
-          events={isSuperAdmin ? (events || []) : tenantEvents}
+          isAdmin={isAdmin}
+          events={events || []}
           currentEventId={currentEventId}
-          setCurrentEventId={(eventId) => {
-            const selectedEvt = (events || []).find(e => e.id === eventId);
-            if (selectedEvt) {
-              setCurrentEventId(eventId);
-              setUser(prev => ({ ...prev, tenantId: selectedEvt.tenantId }));
-            }
-          }}
+          setCurrentEventId={setCurrentEventId}
           onOpenCreateEvent={() => setShowCreateEventModal(true)}
           isMobileOpen={mobileMenuOpen}
           onCloseMobile={() => setMobileMenuOpen(false)}
@@ -421,111 +351,16 @@ export default function App() {
 
         {/* Main Content Area */}
         <div className="flex-1 flex flex-col min-w-0 bg-[#07111F]">
-
-        {/* Super Admin View Mode */}
-        {isSuperAdmin && userMode === 'SUPER_ADMIN' ? (
           <main className="flex-1 p-4 lg:p-8 overflow-y-auto">
-            {superAdminTab === 'dashboard' && (
-              <SuperAdminDashboardView
-                tenants={tenants}
-                events={events}
-                contributors={contributors}
-                payments={payments}
-                smsCampaigns={smsCampaigns}
-                auditLogs={auditLogs}
-                onSelectTenant={(targetTenantId) => handleSelectTenant(targetTenantId)}
-              />
-            )}
-            {superAdminTab === 'tenants' && (
-              <SuperAdminTenantsView
-                tenants={tenants}
-                events={events}
-                onToggleTenantStatus={(tenantIdToToggle) => {
-                  setTenants(prev => {
-                    const updated = prev.map(t => t.id === tenantIdToToggle ? { ...t, status: (t.status === 'ACTIVE' ? 'SUSPENDED' : 'ACTIVE') as any } : t);
-                    localStorage.setItem('kadi_tenants', JSON.stringify(updated));
-                    return updated;
-                  });
-                }}
-                onSelectTenant={(targetTenantId) => handleSelectTenant(targetTenantId)}
-              />
-            )}
-            {superAdminTab === 'events' && (
-              <SuperAdminEventsView
-                events={events}
-                tenants={tenants}
-                contributors={contributors}
-                payments={payments}
+            {activeTab === 'clients' && isAdmin && (
+              <ClientAccountsView
+                events={events || []}
                 onSelectEvent={(eventId) => {
-                  const selectedEvt = (events || []).find(e => e.id === eventId);
-                  if (selectedEvt) {
-                    setCurrentEventId(eventId);
-                    setUser(prev => ({ ...prev, tenantId: selectedEvt.tenantId }));
-                    setUserMode('TENANT');
-                    setActiveTab('dashboard');
-                  }
-                }}
-                onUpdateEventStatus={async (eventId, status) => {
-                  await updateEvent(eventId, { status });
-                }}
-                onDeleteEvent={async (eventId) => {
-                  await removeEvent(eventId);
-                }}
-                onOpenCreateEvent={() => setShowCreateEventModal(true)}
-              />
-            )}
-            {superAdminTab === 'sms' && (
-              <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Matumizi ya Meseji za SMS (Meseji Gateway)</h2>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-                  <div className="bg-emerald-50 p-6 rounded-2xl border border-emerald-100">
-                    <p className="text-sm font-medium text-emerald-800">Jumla ya SMS Zilizotumwa</p>
-                    <p className="text-3xl font-extrabold text-emerald-900 mt-2">14,850</p>
-                  </div>
-                  <div className="bg-blue-50 p-6 rounded-2xl border border-blue-100">
-                    <p className="text-sm font-medium text-blue-800">Salio la Kampuni (API)</p>
-                    <p className="text-3xl font-extrabold text-blue-900 mt-2">85,150 SMS</p>
-                  </div>
-                  <div className="bg-purple-50 p-6 rounded-2xl border border-purple-100">
-                    <p className="text-sm font-medium text-purple-800">Kampeni Zinazofanya Kazi</p>
-                    <p className="text-3xl font-extrabold text-purple-900 mt-2">32</p>
-                  </div>
-                </div>
-              </div>
-            )}
-            {superAdminTab === 'sync-report' && (
-              <SyncReportView
-                contributors={contributors}
-                payments={payments}
-                events={events}
-                tenants={tenants}
-                onUpdateContributor={async (id, updates, eventId) => {
-                  await updateContributor(id, updates, eventId);
-                }}
-                onUpdatePayment={async (id, updates, eventId) => {
-                  await updatePayment(id, updates, eventId);
+                  setCurrentEventId(eventId);
+                  setActiveTab('dashboard');
                 }}
               />
             )}
-            {superAdminTab === 'audit' && (
-              <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Kumbukumbu za Mfumo (Audit Logs)</h2>
-                <div className="space-y-3">
-                  {(auditLogs || []).slice(-10).map((log, idx) => (
-                    <div key={log.id || idx} className="p-4 bg-gray-50 rounded-xl flex items-center justify-between text-sm">
-                      <div>
-                        <span className="font-semibold text-gray-900">{log.user || 'Admin'}</span>: {log.action} - <span className="text-gray-600">{log.details}</span>
-                      </div>
-                      <span className="text-xs text-gray-400">{log.timestamp}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </main>
-        ) : (
-          /* Tenant User Workspace Mode */
-          <main className="flex-1 p-4 lg:p-8 overflow-y-auto">
             {activeTab === 'dashboard' && (
               <DashboardView
                 event={currentEvent}
@@ -832,7 +667,6 @@ export default function App() {
               />
             )}
           </main>
-        )}
       </div>
     </div>
 
