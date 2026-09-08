@@ -312,7 +312,20 @@ export const Navbar: React.FC<NavbarProps> = ({
               <div className="absolute right-0 mt-2 w-56 bg-[#0B1B2D] border border-gray-700 rounded-xl shadow-2xl py-2 z-50">
                 <div className="px-4 py-2 border-b border-gray-800">
                   <p className="text-xs font-semibold text-white">{displayUserName}</p>
-                  <p className="text-[11px] text-gray-400 mt-0.5">Msimamizi Mkuu</p>
+                  <div className="text-[11px] mt-0.5">
+                    {user?.systemRole === 'SUPER_ADMIN' ? (
+                      <span className="text-amber-400 font-semibold flex items-center gap-1">
+                        <ShieldCheck className="w-3.5 h-3.5" /> Msimamizi Mkuu (Super Admin)
+                      </span>
+                    ) : (
+                      <span className="text-emerald-400 font-medium">
+                        Mtumiaji wa Kawaida (Normal User)
+                      </span>
+                    )}
+                  </div>
+                  {user?.email && (
+                    <p className="text-[10px] text-gray-400 truncate mt-0.5 font-mono">{user.email}</p>
+                  )}
                 </div>
                 <div className="py-1">
                   <div className="px-4 py-2 text-xs text-gray-300 flex items-center justify-between md:hidden">

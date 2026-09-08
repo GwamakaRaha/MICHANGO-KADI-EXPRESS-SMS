@@ -51,9 +51,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         try {
           const userDocRef = doc(db, 'users', currentUser.uid);
           let userDoc = await getDoc(userDocRef);
+          const emailLower = (currentUser.email || '').toLowerCase().trim();
+          const isSuper = emailLower === 'makajoseph97@gmail.com';
           
           if (!userDoc.exists()) {
-            const newTenantId = `tenant-${currentUser.uid}`;
+            const newTenantId = isSuper ? 'ten-1' : `tenant-${currentUser.uid}`;
             const userName = currentUser.displayName || currentUser.email?.split('@')[0] || 'User';
             
             await setDoc(userDocRef, {
@@ -61,7 +63,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               email: currentUser.email || `${currentUser.uid}@kadi.express`,
               name: userName,
               defaultTenantId: newTenantId,
-              role: 'OWNER',
+              role: isSuper ? 'SUPER_ADMIN' : 'OWNER',
+              systemRole: isSuper ? 'SUPER_ADMIN' : 'TENANT',
               createdAt: new Date().toISOString()
             });
 
@@ -76,6 +79,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             setTenantId(newTenantId);
           } else {
             const data = userDoc.data();
+            // If the user is NOT makajoseph97@gmail.com (e.g. janebatezi@gmail.com),
+            // strictly ensure their Firestore doc has TENANT / OWNER role
+            if (!isSuper && (data.systemRole === 'SUPER_ADMIN' || data.role === 'SUPER_ADMIN')) {
+              try {
+                await setDoc(userDocRef, {
+                  ...data,
+                  systemRole: 'TENANT',
+                  role: 'OWNER'
+                }, { merge: true });
+              } catch (sanitizeErr) {
+                console.warn("Could not update user role in Firestore:", sanitizeErr);
+              }
+            }
             setTenantId(data.defaultTenantId || `tenant-${currentUser.uid}`);
           }
         } catch (err: any) {

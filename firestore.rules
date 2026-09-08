@@ -6,13 +6,9 @@ service cloud.firestore {
     }
 
     function isSuperAdmin() {
-      return isSignedIn() && (
-        request.auth.token.email == "makajoseph97@gmail.com" ||
-        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
-         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.systemRole == 'SUPER_ADMIN') ||
-        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
-         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'SUPER_ADMIN')
-      );
+      return isSignedIn() && 
+        request.auth.token.email.lower() == "makajoseph97@gmail.com" &&
+        request.auth.token.email.lower() != "janebatezi@gmail.com";
     }
 
     match /users/{userId} {

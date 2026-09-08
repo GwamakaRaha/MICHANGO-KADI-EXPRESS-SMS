@@ -90,7 +90,8 @@ export default function App() {
     setTheme(prev => prev === 'dark' ? 'light' : 'dark');
   };
 
-  const isSuperAdmin = authUser?.email === "makajoseph97@gmail.com";
+  const userEmail = authUser?.email?.toLowerCase().trim();
+  const isSuperAdmin = userEmail === "makajoseph97@gmail.com";
       
   const [tenants, setTenants] = useState<Tenant[]>(() => {
     const saved = localStorage.getItem('kadi_tenants');
@@ -162,15 +163,22 @@ export default function App() {
 
   // Sync tenantId and systemRole from auth user
   useEffect(() => {
-    if (tenantId) {
-      const isSuper = authUser?.email === "makajoseph97@gmail.com";
+    if (authUser) {
+      const email = authUser.email?.toLowerCase().trim() || '';
+      const isSuper = email === "makajoseph97@gmail.com";
+      const resolvedTenantId = tenantId || (isSuper ? 'ten-1' : `tenant-${authUser.uid}`);
       setUser(prev => ({
         ...prev,
-        tenantId,
-        email: authUser?.email || prev.email,
-        name: authUser?.displayName || prev.name,
+        tenantId: resolvedTenantId,
+        email: authUser.email || prev.email,
+        name: authUser.displayName || prev.name || (email ? email.split('@')[0] : 'Mtumiaji'),
         systemRole: isSuper ? 'SUPER_ADMIN' : 'TENANT'
       }));
+
+      // Non-super-admin users (such as janebatezi@gmail.com) are strictly locked to TENANT mode
+      if (!isSuper) {
+        setUserMode('TENANT');
+      }
     }
   }, [tenantId, authUser]);
 
@@ -337,7 +345,10 @@ export default function App() {
     <div className="min-h-screen bg-[#07111F] flex flex-col font-sans text-gray-100">
       {/* Navbar */}
       <Navbar
-        user={user}
+        user={{
+          ...user,
+          systemRole: isSuperAdmin ? 'SUPER_ADMIN' : 'TENANT'
+        }}
         userName={user.name}
         currentEvent={currentEvent}
         events={isSuperAdmin ? (events || []) : tenantEvents}
@@ -387,7 +398,7 @@ export default function App() {
           activeTab={activeTab}
           onTabChange={setActiveTab}
           setActiveTab={setActiveTab}
-          systemRole={user?.systemRole || 'TENANT'}
+          systemRole={isSuperAdmin ? 'SUPER_ADMIN' : 'TENANT'}
           userMode={userMode}
           setUserMode={setUserMode}
           onToggleUserMode={setUserMode}
@@ -412,7 +423,7 @@ export default function App() {
         <div className="flex-1 flex flex-col min-w-0 bg-[#07111F]">
 
         {/* Super Admin View Mode */}
-        {userMode === 'SUPER_ADMIN' ? (
+        {isSuperAdmin && userMode === 'SUPER_ADMIN' ? (
           <main className="flex-1 p-4 lg:p-8 overflow-y-auto">
             {superAdminTab === 'dashboard' && (
               <SuperAdminDashboardView

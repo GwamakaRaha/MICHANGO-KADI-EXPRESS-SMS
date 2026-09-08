@@ -156,7 +156,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       )}
 
       <div className="p-4 flex-1 space-y-1.5 overflow-y-auto">
-        {userMode === 'SUPER_ADMIN' ? (
+        {systemRole === 'SUPER_ADMIN' && userMode === 'SUPER_ADMIN' ? (
           <>
             <div className="px-3 py-2 text-[10px] font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" /> Super Admin Menu
